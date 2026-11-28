@@ -265,7 +265,8 @@
       "copiedPin": "PIN skopiowany",
       "pinClearOnSave": "PIN karty zostanie usunięty podczas zapisywania",
       "pinKeepHint": "Pozostaw puste, aby zachować obecny PIN",
-      "notesLabel": "Dodatkowe notatki"
+      "notesLabel": "Dodatkowe notatki",
+      "enterNumberError": "Wpisz numer karty"
     },
     "login": {
       "label": "Etykieta konta",
@@ -485,7 +486,8 @@
     "hideKey": "Ukryj klucz odzyskiwania",
     "submit": "Odzyskaj i odblokuj sejf",
     "success": "Sejf pomyślnie odzyskany za pomocą klucza! Zaleca się ustawienie nowego kodu w Ustawieniach.",
-    "failed": "Odzyskiwanie nie powiodło się: klucz jest nieprawidłowy lub nie pasuje"
+    "failed": "Odzyskiwanie nie powiodło się: klucz jest nieprawidłowy lub nie pasuje",
+    "enterKeyError": "Wpisz swój awaryjny klucz odzyskiwania"
   },
   "importModal": {
     "title": "Importuj i zastąp sejf",

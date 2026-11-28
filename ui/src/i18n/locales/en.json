@@ -265,7 +265,8 @@
       "copiedPin": "PIN copied",
       "pinClearOnSave": "Card PIN will be removed when saved",
       "pinKeepHint": "Leave blank to keep the current PIN",
-      "notesLabel": "Additional Notes"
+      "notesLabel": "Additional Notes",
+      "enterNumberError": "Please enter the card number"
     },
     "login": {
       "label": "Account Label",
@@ -485,7 +486,8 @@
     "hideKey": "Hide Recovery Key",
     "submit": "Recover & Unlock Vault",
     "success": "Vault recovered successfully via recovery key! Setting a new passcode in Settings is recommended.",
-    "failed": "Recovery failed: the recovery key is invalid or does not match"
+    "failed": "Recovery failed: the recovery key is invalid or does not match",
+    "enterKeyError": "Please enter your emergency recovery key"
   },
   "importModal": {
     "title": "Import & Replace Vault",

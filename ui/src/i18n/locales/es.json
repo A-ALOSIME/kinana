@@ -265,7 +265,8 @@
       "copiedPin": "PIN copiado",
       "pinClearOnSave": "El PIN de la tarjeta se eliminará al guardar",
       "pinKeepHint": "Dejar en blanco para mantener el PIN actual",
-      "notesLabel": "Notas adicionales"
+      "notesLabel": "Notas adicionales",
+      "enterNumberError": "Introduce el número de la tarjeta"
     },
     "login": {
       "label": "Etiqueta de la cuenta",
@@ -485,7 +486,8 @@
     "hideKey": "Ocultar clave de recuperación",
     "submit": "Recuperar y desbloquear bóveda",
     "success": "¡Bóveda recuperada correctamente mediante clave de recuperación! Se recomienda configurar un nuevo código de acceso en Ajustes.",
-    "failed": "Error de recuperación: la clave de recuperación no es válida o no coincide"
+    "failed": "Error de recuperación: la clave de recuperación no es válida o no coincide",
+    "enterKeyError": "Introduce tu clave de recuperación de emergencia"
   },
   "importModal": {
     "title": "Importar y reemplazar bóveda",

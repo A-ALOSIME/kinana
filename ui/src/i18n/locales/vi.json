@@ -265,7 +265,8 @@
       "copiedPin": "Đã sao chép PIN",
       "pinClearOnSave": "Mã PIN thẻ sẽ bị xóa khi lưu",
       "pinKeepHint": "Để trống để giữ nguyên mã PIN hiện tại",
-      "notesLabel": "Ghi chú bổ sung"
+      "notesLabel": "Ghi chú bổ sung",
+      "enterNumberError": "Vui lòng nhập số thẻ"
     },
     "login": {
       "label": "Nhãn tài khoản",
@@ -485,7 +486,8 @@
     "hideKey": "Ẩn khóa khôi phục",
     "submit": "Khôi phục & Mở khóa",
     "success": "Đã khôi phục két sắt thành công bằng khóa khôi phục! Khuyến nghị đặt mật mã mới trong phần Cài đặt.",
-    "failed": "Khôi phục thất bại: khóa khôi phục không hợp lệ hoặc không khớp"
+    "failed": "Khôi phục thất bại: khóa khôi phục không hợp lệ hoặc không khớp",
+    "enterKeyError": "Vui lòng nhập khóa khôi phục khẩn cấp của bạn"
   },
   "importModal": {
     "title": "Nhập & Thay thế Két sắt",

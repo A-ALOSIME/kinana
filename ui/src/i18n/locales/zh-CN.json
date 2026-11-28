@@ -265,7 +265,8 @@
       "copiedPin": "PIN 码已复制",
       "pinClearOnSave": "保存时将移除卡片 PIN 码",
       "pinKeepHint": "留空以保留当前 PIN 码",
-      "notesLabel": "附加备注"
+      "notesLabel": "附加备注",
+      "enterNumberError": "请输入银行卡号"
     },
     "login": {
       "label": "账户标签",
@@ -485,7 +486,8 @@
     "hideKey": "隐藏恢复密钥",
     "submit": "恢复并解锁密码库",
     "success": "已成功通过恢复密钥恢复密码库！建议在设置中设置新密码。",
-    "failed": "恢复失败: 恢复密钥无效或不匹配"
+    "failed": "恢复失败: 恢复密钥无效或不匹配",
+    "enterKeyError": "请输入您的紧急恢复密钥"
   },
   "importModal": {
     "title": "导入并替换密码库",

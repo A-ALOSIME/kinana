@@ -265,7 +265,8 @@
       "copiedPin": "PIN이 복사되었습니다",
       "pinClearOnSave": "저장 시 카드 PIN이 제거됩니다",
       "pinKeepHint": "현재 PIN을 유지하려면 비워 두세요",
-      "notesLabel": "추가 메모"
+      "notesLabel": "추가 메모",
+      "enterNumberError": "카드 번호를 입력해 주세요"
     },
     "login": {
       "label": "계정 라벨",
@@ -485,7 +486,8 @@
     "hideKey": "복구 키 숨기기",
     "submit": "보관함 복구 및 잠금 해제",
     "success": "복구 키를 통해 보관함이 성공적으로 복구되었습니다! 설정에서 새 암호를 지정하는 것을 권장합니다.",
-    "failed": "복구 실패: 복구 키가 유효하지 않거나 일치하지 않습니다"
+    "failed": "복구 실패: 복구 키가 유효하지 않거나 일치하지 않습니다",
+    "enterKeyError": "비상 복구 키를 입력해 주세요"
   },
   "importModal": {
     "title": "보관함 가져오기 및 교체",

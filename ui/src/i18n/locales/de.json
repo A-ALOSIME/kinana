@@ -265,7 +265,8 @@
       "copiedPin": "PIN kopiert",
       "pinClearOnSave": "Karten-PIN wird beim Speichern entfernt",
       "pinKeepHint": "Leer lassen, um aktuelle PIN beizubehalten",
-      "notesLabel": "Zusätzliche Notizen"
+      "notesLabel": "Zusätzliche Notizen",
+      "enterNumberError": "Bitte geben Sie die Kartennummer ein"
     },
     "login": {
       "label": "Kontobezeichnung",
@@ -485,7 +486,8 @@
     "hideKey": "Wiederherstellungsschlüssel ausblenden",
     "submit": "Tresor wiederherstellen & entsperren",
     "success": "Tresor erfolgreich über Wiederherstellungsschlüssel wiederhergestellt! Es wird empfohlen, in den Einstellungen einen neuen Code festzulegen.",
-    "failed": "Wiederherstellung fehlgeschlagen: Der Wiederherstellungsschlüssel ist ungültig oder stimmt nicht überein"
+    "failed": "Wiederherstellung fehlgeschlagen: Der Wiederherstellungsschlüssel ist ungültig oder stimmt nicht überein",
+    "enterKeyError": "Bitte geben Sie Ihren Notfall-Wiederherstellungsschlüssel ein"
   },
   "importModal": {
     "title": "Tresor importieren & ersetzen",

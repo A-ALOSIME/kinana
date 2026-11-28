@@ -265,7 +265,8 @@
       "copiedPin": "PIN copié",
       "pinClearOnSave": "Le PIN de la carte sera supprimé lors de l'enregistrement",
       "pinKeepHint": "Laisser vide pour conserver le PIN actuel",
-      "notesLabel": "Remarques supplémentaires"
+      "notesLabel": "Remarques supplémentaires",
+      "enterNumberError": "Veuillez saisir le numéro de carte"
     },
     "login": {
       "label": "Libellé du compte",
@@ -485,7 +486,8 @@
     "hideKey": "Masquer la clé de récupération",
     "submit": "Récupérer et déverrouiller le coffre",
     "success": "Coffre-fort récupéré avec succès grâce à la clé de récupération ! Il est recommandé de définir un nouveau code dans les paramètres.",
-    "failed": "Échec de la récupération : la clé de récupération est invalide ou ne correspond pas"
+    "failed": "Échec de la récupération : la clé de récupération est invalide ou ne correspond pas",
+    "enterKeyError": "Veuillez saisir votre clé de récupération d'urgence"
   },
   "importModal": {
     "title": "Importer et remplacer le coffre-fort",

@@ -265,7 +265,8 @@
       "copiedPin": "PIN disalin",
       "pinClearOnSave": "PIN kartu akan dihapus saat disimpan",
       "pinKeepHint": "Biarkan kosong untuk mempertahankan PIN saat ini",
-      "notesLabel": "Catatan Tambahan"
+      "notesLabel": "Catatan Tambahan",
+      "enterNumberError": "Masukkan nomor kartu"
     },
     "login": {
       "label": "Label Akun",
@@ -485,7 +486,8 @@
     "hideKey": "Sembunyikan Kunci Pemulihan",
     "submit": "Pulihkan & Buka Kunci Brankas",
     "success": "Brankas berhasil dipulihkan melalui kunci pemulihan! Disarankan untuk mengatur kode sandi baru di Pengaturan.",
-    "failed": "Pemulihan gagal: kunci pemulihan tidak valid atau tidak cocok"
+    "failed": "Pemulihan gagal: kunci pemulihan tidak valid atau tidak cocok",
+    "enterKeyError": "Masukkan kunci pemulihan darurat Anda"
   },
   "importModal": {
     "title": "Impor & Ganti Brankas",

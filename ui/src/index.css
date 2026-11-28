@@ -74,6 +74,20 @@
   textarea {
     line-height: 2;
   }
+  /* Hide Edge WebView2 native password reveal/clear icons so only Kinana's SecretInput toggle renders */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none !important;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  input::-webkit-credentials-auto-fill-button,
+  input::-webkit-contacts-auto-fill-button {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
   input::placeholder,
   textarea::placeholder {
     font-family: 'Thamaniah', 'thmanyah sans', 'Noto Sans Arabic', 'SF Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Thai', 'Leelawadee UI', 'Noto Sans Hebrew', 'Arial Hebrew', 'Noto Nastaliq Urdu', 'Urdu Typesetting', 'Tahoma', sans-serif;

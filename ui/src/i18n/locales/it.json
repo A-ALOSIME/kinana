@@ -265,7 +265,8 @@
       "copiedPin": "PIN copiato",
       "pinClearOnSave": "Il PIN della carta verrà rimosso al salvataggio",
       "pinKeepHint": "Lascia vuoto per mantenere l'attuale PIN",
-      "notesLabel": "Note aggiuntive"
+      "notesLabel": "Note aggiuntive",
+      "enterNumberError": "Inserisci il numero della carta"
     },
     "login": {
       "label": "Etichetta dell'account",
@@ -485,7 +486,8 @@
     "hideKey": "Nascondi chiave di recupero",
     "submit": "Recupera e sblocca cassaforte",
     "success": "Cassaforte recuperata con successo tramite chiave di recupero! Si consiglia di impostare un nuovo codice nelle Impostazioni.",
-    "failed": "Recupero non riuscito: la chiave di recupero non è valida o non corrisponde"
+    "failed": "Recupero non riuscito: la chiave di recupero non è valida o non corrisponde",
+    "enterKeyError": "Inserisci la chiave di recupero di emergenza"
   },
   "importModal": {
     "title": "Importa e sostituisci cassaforte",

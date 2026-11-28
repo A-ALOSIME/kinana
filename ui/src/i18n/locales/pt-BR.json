@@ -265,7 +265,8 @@
       "copiedPin": "PIN copiado",
       "pinClearOnSave": "O PIN do cartão será removido ao salvar",
       "pinKeepHint": "Deixe em branco para manter o PIN atual",
-      "notesLabel": "Notas adicionais"
+      "notesLabel": "Notas adicionais",
+      "enterNumberError": "Digite o número do cartão"
     },
     "login": {
       "label": "Rótulo da conta",
@@ -485,7 +486,8 @@
     "hideKey": "Ocultar chave de recuperação",
     "submit": "Recuperar e desbloquear cofre",
     "success": "Cofre recuperado com sucesso pela chave de recuperação! É recomendável definir um novo código nas Configurações.",
-    "failed": "Falha na recuperação: a chave de recuperação é inválida ou não corresponde"
+    "failed": "Falha na recuperação: a chave de recuperação é inválida ou não corresponde",
+    "enterKeyError": "Digite sua chave de recuperação de emergência"
   },
   "importModal": {
     "title": "Importar e substituir cofre",

@@ -469,3 +469,44 @@ test("PlaceholderOverlay helpers extract horizontal padding and text sizes for c
   assert.equal(extractHorizontalPaddingClasses("min-h-12 text-base font-bold rounded-xl"), "px-4");
   assert.equal(extractHorizontalPaddingClasses("rtl:pl-14 rtl:pr-4 ltr:pr-14 ltr:pl-4"), "rtl:pl-14 rtl:pr-4 ltr:pr-14 ltr:pl-4");
 });
+
+test("index.css suppresses native WebView2 password reveal and clear pseudo-elements", () => {
+  const css = fs.readFileSync(path.join(uiRoot, "src/index.css"), "utf8");
+  assert.ok(css.includes("input::-ms-reveal"), "index.css must suppress native Edge ::-ms-reveal button");
+  assert.ok(css.includes("input::-ms-clear"), "index.css must suppress native Edge ::-ms-clear button");
+  assert.ok(
+    !css.includes("input::-ms-reveal,\r\n  input::-webkit-") &&
+      !css.includes("input::-ms-reveal,\n  input::-webkit-") &&
+      !css.includes("input::-ms-clear,\r\n  input::-webkit-") &&
+      !css.includes("input::-ms-clear,\n  input::-webkit-"),
+    "::-ms-reveal/::-ms-clear rule must stay separate from ::-webkit-* rules to avoid selector list invalidation"
+  );
+});
+
+test("Floating toast notification renders localized detail copy in standard sans typography without mid-word breaks", () => {
+  const appSrc = fs.readFileSync(path.join(uiRoot, "src/App.tsx"), "utf8");
+  const toastMarker = "{/* Floating Centered Toast Notification";
+  const authMarker = "{!unlocked ? (";
+  const start = appSrc.indexOf(toastMarker);
+  const end = appSrc.indexOf(authMarker, start);
+  assert.ok(start !== -1 && end !== -1, "Toast notification block must exist in App.tsx");
+  const toastBlock = appSrc.slice(start, end);
+  assert.ok(!toastBlock.includes("font-mono"), "Toast detail text must use UI sans font, not monospace");
+  assert.ok(!toastBlock.includes("break-all"), "Toast detail text must wrap on word boundaries, not split Arabic words mid-letter");
+  assert.ok(!toastBlock.includes('dir="ltr"'), "Toast detail text must not force LTR direction onto RTL locales");
+  assert.ok(!toastBlock.includes("backdrop-blur-xl"), "Toast container must stay opaque and avoid backdrop-blur corner artifacts");
+});
+
+test("Every HTML form sets noValidate so native WebView2 English validation bubbles never appear", () => {
+  const srcFiles = [
+    path.join(uiRoot, "src/App.tsx"),
+    path.join(uiRoot, "src/components/ExternalImportDialog.tsx"),
+  ];
+  for (const file of srcFiles) {
+    const content = fs.readFileSync(file, "utf8");
+    const forms = content.match(/<form\b[^>]*>/g) ?? [];
+    for (const tag of forms) {
+      assert.ok(tag.includes("noValidate"), `Form must include noValidate in ${path.basename(file)}: ${tag}`);
+    }
+  }
+});

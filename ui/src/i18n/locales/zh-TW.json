@@ -265,7 +265,8 @@
       "copiedPin": "PIN 碼已複製",
       "pinClearOnSave": "儲存時將移除卡片 PIN 碼",
       "pinKeepHint": "留空以保留目前的 PIN 碼",
-      "notesLabel": "附加備註"
+      "notesLabel": "附加備註",
+      "enterNumberError": "請輸入卡片號碼"
     },
     "login": {
       "label": "帳戶標籤",
@@ -485,7 +486,8 @@
     "hideKey": "隱藏復原金鑰",
     "submit": "復原並解鎖密碼庫",
     "success": "已成功透過復原金鑰復原密碼庫！建議在「設定」中設定新密碼。",
-    "failed": "復原失敗：復原金鑰無效或不相符"
+    "failed": "復原失敗：復原金鑰無效或不相符",
+    "enterKeyError": "請輸入您的緊急復原金鑰"
   },
   "importModal": {
     "title": "匯入並取代密碼庫",

@@ -411,6 +411,8 @@ export default function App() {
   const [clearRecoveryKey, setClearRecoveryKey] = useState<boolean>(false);
   const [clearCardPin, setClearCardPin] = useState<boolean>(false);
   const sessionGuardRef = useRef<SessionGuard>(new SessionGuard());
+  const unlockPasswordInputRef = useRef<HTMLInputElement>(null);
+  const recoveryKeyInputRef = useRef<HTMLInputElement>(null);
   const [savedPasswordHint, setSavedPasswordHint] = useState<string | null>(null);
   const [showSavedPassword, setShowSavedPassword] = useState<boolean>(false);
   const [showAutoUnlockModal, setShowAutoUnlockModal] = useState<boolean>(false);
@@ -1906,7 +1908,11 @@ export default function App() {
 
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!password) return;
+    if (!password) {
+      setError(t("autoUnlockModal.enterPinError"));
+      unlockPasswordInputRef.current?.focus();
+      return;
+    }
     try {
       setError(null);
       await unlockWithPassword(sessionGuardRef.current, invoke, password, async () => {
@@ -2095,7 +2101,11 @@ export default function App() {
   // Recover Vault with Emergency Key
   const handleRecoverVault = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputRecoveryKey.trim()) return;
+    if (!inputRecoveryKey.trim()) {
+      setError(t("recoveryModal.enterKeyError"));
+      recoveryKeyInputRef.current?.focus();
+      return;
+    }
     try {
       setError(null);
       await unlockWithRecoveryKey(sessionGuardRef.current, invoke, inputRecoveryKey, async () => {
@@ -2429,6 +2439,11 @@ export default function App() {
   const handleAddAccount = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedServiceId || isSavingAccount) return;
+    if (accountFormMode === "card" && !cardNumber.trim()) {
+      setAddAccountError(t("accountForm.card.enterNumberError"));
+      document.getElementById("add-card-number")?.focus();
+      return;
+    }
     try {
       setIsSavingAccount(true);
       setAddAccountError(null);
@@ -2883,10 +2898,10 @@ export default function App() {
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-full max-w-lg px-4 pointer-events-auto animate-in fade-in slide-in-from-top-4 duration-300">
           <div
             className={cn(
-              "backdrop-blur-xl border-2 rounded-2xl shadow-2xl p-4 flex items-start justify-between gap-3 text-start",
-              notification.type === "success" && "bg-emerald-500/15 border-emerald-500/40 text-emerald-100",
-              notification.type === "warning" && "bg-amber-500/15 border-amber-500/40 text-amber-100",
-              notification.type === "error" && "bg-destructive/15 border-destructive/40 text-destructive-foreground"
+              "border rounded-xl shadow-2xl p-4 flex items-start justify-between gap-3 text-start",
+              notification.type === "success" && "bg-[#0c1c17] border-emerald-500/45 text-emerald-100",
+              notification.type === "warning" && "bg-[#1f1709] border-amber-500/45 text-amber-100",
+              notification.type === "error" && "bg-[#220d11] border-destructive/55 text-destructive-foreground"
             )}
           >
             <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -2895,14 +2910,14 @@ export default function App() {
                 {notification.type === "warning" && <AlertTriangle className="w-5 h-5 text-amber-400" />}
                 {notification.type === "error" && <ShieldAlert className="w-5 h-5 text-destructive" />}
               </div>
-              <div className="flex-1 min-w-0 space-y-1">
-                <p className="text-sm font-bold leading-normal [overflow-wrap:anywhere] break-words">
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <p className="text-sm font-bold leading-relaxed break-words">
                   {notification.message}
                 </p>
                 {notification.detail && (
                   <p
-                    className="text-xs font-mono opacity-85 mt-1 [overflow-wrap:anywhere] break-all max-h-24 overflow-y-auto bg-black/20 p-2 rounded-lg border border-white/10 text-left ltr"
-                    dir="ltr"
+                    dir="auto"
+                    className="text-xs sm:text-sm font-sans leading-relaxed opacity-90 max-h-24 overflow-y-auto break-words text-start"
                   >
                     {notification.detail}
                   </p>
@@ -2954,7 +2969,7 @@ export default function App() {
                   isSubmitting: isCreatingVault,
                 });
                 return (
-                <form onSubmit={handleCreate} autoComplete="off" className="space-y-4">
+                <form onSubmit={handleCreate} autoComplete="off" noValidate className="space-y-4">
                   <div>
                     <FormLabel htmlFor="create-vault-password" required className="mb-2">
                       {t("auth.create.passwordLabel")}
@@ -3038,12 +3053,13 @@ export default function App() {
                 </form>
                 );
               })() : (
-                <form onSubmit={handleUnlock} autoComplete="off" className="space-y-6">
+                <form onSubmit={handleUnlock} autoComplete="off" noValidate className="space-y-6">
                   <div>
                     <FormLabel htmlFor="unlock-vault-password" centered required className="mb-2.5">
                       {t("auth.unlock.passwordLabel")}
                     </FormLabel>
                     <SecretInput
+                      ref={unlockPasswordInputRef}
                       id="unlock-vault-password"
                       buttonSize="lg"
                       centered
@@ -4926,7 +4942,7 @@ export default function App() {
             </div>
           )}
 
-          <form onSubmit={handleAddService} autoComplete="off" className="space-y-6 pt-2">
+          <form onSubmit={handleAddService} autoComplete="off" noValidate className="space-y-6 pt-2">
             {/* Quick Presets Section */}
             <div className="space-y-3 p-4 rounded-2xl bg-muted/30 border border-border/60">
               <div className="flex items-center justify-between">
@@ -5217,7 +5233,7 @@ export default function App() {
             </div>
           )}
 
-          <form onSubmit={handleUpdateService} autoComplete="off" className="space-y-6 pt-2">
+          <form onSubmit={handleUpdateService} autoComplete="off" noValidate className="space-y-6 pt-2">
             {/* Quick Presets Section */}
             <div className="space-y-3 p-4 rounded-2xl bg-muted/30 border border-border/60">
               <div className="flex items-center justify-between">
@@ -5547,7 +5563,7 @@ export default function App() {
             </div>
           )}
 
-          <form onSubmit={handleAddAccount} autoComplete="off" className="space-y-4 pt-2">
+          <form onSubmit={handleAddAccount} autoComplete="off" noValidate className="space-y-4 pt-2">
             <AccountFormFields
               mode={accountFormMode}
               isEdit={false}
@@ -5694,7 +5710,7 @@ export default function App() {
             </div>
           )}
 
-          <form onSubmit={handleUpdateAccount} autoComplete="off" className="space-y-4 pt-2">
+          <form onSubmit={handleUpdateAccount} autoComplete="off" noValidate className="space-y-4 pt-2">
             <AccountFormFields
               mode={accountFormMode}
               isEdit
@@ -6228,7 +6244,7 @@ export default function App() {
                   isSubmitting: isChangingMasterPassword,
                 });
                 return (
-              <form onSubmit={handleChangeMasterPassword} autoComplete="off" className="space-y-4">
+              <form onSubmit={handleChangeMasterPassword} autoComplete="off" noValidate className="space-y-4">
                 <div>
                   <FormLabel htmlFor="settings-new-password" required className="text-sm">
                     {t("settings.changePassword.newLabel")}
@@ -6594,7 +6610,7 @@ export default function App() {
             </div>
           )}
 
-          <form onSubmit={handleConfirmEnableAutoUnlock} autoComplete="off" className="space-y-4 pt-2">
+          <form onSubmit={handleConfirmEnableAutoUnlock} autoComplete="off" noValidate className="space-y-4 pt-2">
             <div>
               <FormLabel htmlFor="auto-unlock-password" required className="text-xs">
                 {t("autoUnlockModal.label")}
@@ -6679,7 +6695,7 @@ export default function App() {
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleRecoverVault} autoComplete="off" className="space-y-6 pt-4">
+          <form onSubmit={handleRecoverVault} autoComplete="off" noValidate className="space-y-6 pt-4">
             <div>
               <FormLabel htmlFor="recovery-key-input" required className="mb-2">
                 {isRtl ? (
@@ -6691,6 +6707,7 @@ export default function App() {
                 )}
               </FormLabel>
               <SecretInput
+                ref={recoveryKeyInputRef}
                 id="recovery-key-input"
                 revealed={showInputRecoveryKey}
                 onToggleReveal={() => setShowInputRecoveryKey((prev) => !prev)}
@@ -6898,7 +6915,7 @@ export default function App() {
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handlePerformImport} autoComplete="off" className="space-y-6 pt-4">
+          <form onSubmit={handlePerformImport} autoComplete="off" noValidate className="space-y-6 pt-4">
             {importModalError && (
               <div className="p-4 rounded-xl bg-destructive/15 border border-destructive/30 text-destructive text-sm font-bold flex items-center gap-2 text-start">
                 <ShieldAlert className="w-5 h-5 flex-shrink-0" />
