@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.19] - 2026-11-28
+
+### Added
+- **External Password & Account Importer (CSV / JSON)**: Added offline, zero-network credential importing from unencrypted browser and password manager exports (`pick_and_preview_external_import`, `commit_external_import`, `cancel_external_import`, `reveal_last_external_import_file`). Automatically detects source formats, cleans up service titles and technical URIs, groups entries by brand/domain (including multi-TLD preset service matching), and keeps plaintext passwords strictly inside zeroized Rust memory until committed or cleared.
+- **Interactive Import Preview Modal**: Built a desktop-scaled review modal (`max-w-4xl` with an expandable full-viewport mode for longer lists) featuring live search across services, identifiers, emails, and URLs, quick status filters (`All`, `New`, `Duplicates`), sticky opaque service headers while scrolling large groups, custom tri-state checkboxes (`unchecked`, `indeterminate`, `checked`), unified duplicate-status pills (`Duplicate in File` / `Already in Vault`), WCAG AA contrast compliance, and a secure completion warning with direct access to the plaintext source folder.
+- **Desktop Keyboard Navigation & Shortcut Guide**: Added comprehensive cross-layout keyboard shortcuts supporting both Latin and Arabic keyboard layouts (`Ctrl/Cmd+F`, `1`, `2`, `T`, `Shift+S`, `=`, `-`, `0`, `N`, `F2`, `B`, `A`, `Delete`, `Esc`, `F11`, `,`, `E`, `O`, `I`, `Shift+O`, `L`) along with a dedicated single-column Keyboard Shortcuts Guide in Settings with enlarged `<kbd>` badges.
+- **Unified Action Tooltips**: Introduced `ActionTooltip` (`@base-ui/react/tooltip`) matching Kinana's dark theme across main toolbar actions, bulk selection bar controls, search close, and service detail headers with OS-aware shortcut hints (`Ctrl` / `Cmd`).
+
+### Changed
+- **Responsive Multi-Column Vault Grid**: Expanded service card gallery max-width (`144rem` with centered layout) so 1080p, 2K, and ultrawide displays utilize available horizontal space smoothly alongside monotonic zoom scaling.
+- **WebView & Browser Shortcut Hardening**: Disabled native browser accelerators (`F3`, `F5`, `F7`, `F12`, `Ctrl/Cmd+R/P/S/U/G/H/J/K/D/W`, `Alt+ArrowLeft/ArrowRight`), WebView2 status bar, and release-mode DevTools while preserving standard text-editing shortcuts (`Ctrl/Cmd+C/V/X/A/Z/Y`).
+- **UI & Localization Polish**: Refined toolbar search pill and floating selection bar surfaces (`rounded-xl`), expanded External Import localization across all 22 supported languages, resolved RTL Arabic descender clipping on expandable controls, and eliminated nested parentheses in localized OS credential-store descriptions.
+
+---
+
 ## [0.1.18] - 2026-11-19
 
 ### Fixed
