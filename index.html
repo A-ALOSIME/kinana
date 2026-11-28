@@ -101,7 +101,7 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="#features" data-i18n="nav.features">المزايا</a>
       <a href="./security.html" data-i18n="nav.security">الأمان</a>
-      <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
+      <a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
       <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
         <span data-i18n="nav.github">المستودع على GitHub</span>
@@ -173,24 +173,30 @@
         <div class="proof-grid">
           <div class="proof-item">
             <div class="proof-val"><bdi dir="ltr">AES-256-GCM</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.aes">تشفير مصادق عليه يحمي بيانات الخزنة من التلاعب</div>
+            <div class="proof-lbl" data-i18n="proof.aes">تشفير مصادق عليه للخزنة</div>
           </div>
           <div class="proof-item">
             <div class="proof-val"><bdi dir="ltr">Argon2id</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.argon">اشتقاق مفاتيح بذاكرة 64 MiB يصعّب التخمين</div>
+            <div class="proof-lbl" data-i18n-html="proof.argon">اشتقاق مفاتيح بذاكرة <bdi dir="ltr">64 MiB</bdi></div>
           </div>
           <div class="proof-item">
-            <div class="proof-val" data-i18n="proof.zeroTitle">صفر اتصالات خارجية</div>
-            <div class="proof-lbl" data-i18n="proof.network">يعمل بدون خوادم أو تتبع أو مزامنة سحابية</div>
+            <div class="proof-val" data-i18n="proof.zeroTitle">صفر اتصالات</div>
+            <div class="proof-lbl" data-i18n="proof.network">دون خوادم أو تتبع</div>
           </div>
           <div class="proof-item">
-            <div class="proof-val" data-i18n="proof.ramVal">نحو 42 MB</div>
-            <div class="proof-lbl" data-i18n="proof.ram">في الخلفية على ويندوز</div>
+            <div class="proof-val" data-i18n-html="proof.ramVal">نحو <bdi dir="ltr">42 MB</bdi></div>
+            <div class="proof-lbl" data-i18n-html="proof.ram">في الخلفية على <bdi dir="ltr">Windows</bdi></div>
           </div>
         </div>
         <div class="proof-actions">
-          <a href="./security.html" class="content-link" data-i18n="proof.securityLink">تفاصيل الأمان</a>
-          <a href="./benchmarks.html" class="content-link" data-i18n="proof.benchmarksLink">قياسات الأداء</a>
+          <a href="./security.html" class="content-link">
+            <span data-i18n="proof.securityLink">تفاصيل الأمان</span>
+            <svg class="icon-xs link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="./benchmarks.html" class="content-link">
+            <span data-i18n="proof.benchmarksLink">قياسات الأداء</span>
+            <svg class="icon-xs link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -296,11 +302,11 @@
           <div class="spotlight-copy">
             <h3 data-i18n="features.f5Title">القفل التلقائي وحماية الذاكرة</h3>
             <p data-i18n="features.f5Body">
-              تقفل الخزنة تلقائياً عند الخمول من دقيقة إلى 60 دقيقة وتفرغ المفاتيح الحساسة من الذاكرة، مع خيار الفتح السريع عبر مخزن النظام الآمن.
+              قفل تلقائي للخزنة عند الخمول بين دقيقة و60 دقيقة، مع إيقاف المؤقت تلقائياً أثناء كتابتك داخل أي نموذج حتى لا يضيع عملك.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f5Li1">يتوقف مؤقت القفل التلقائي أثناء كتابتك حتى لا يضيع عملك</li>
-              <li data-i18n="features.f5Li2">مسح فوري للمفاتيح من الذاكرة مع خيار فتح اختياري عبر مخزن النظام</li>
+              <li data-i18n-html="features.f5Li1">مسح فوري لمفاتيح التشفير والبيانات الحساسة من الذاكرة (<bdi dir="ltr">Zeroize</bdi>) بمجرد القفل، مع تحرير الذاكرة الخاملة على <bdi dir="ltr">Windows</bdi>.</li>
+              <li data-i18n-html="features.f5Li2">خيار الفتح السريع الاختياري (معطّل افتراضياً): متاح عبر مخزن النظام على <bdi dir="ltr">Windows</bdi> و<bdi dir="ltr">Linux</bdi> فقط، ومعطّل حالياً على <bdi dir="ltr">macOS</bdi>.</li>
             </ul>
           </div>
           <figure class="spotlight-media spotlight-media-compact app-frame">

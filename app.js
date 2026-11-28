@@ -224,12 +224,12 @@ const I18N = {
     "hero.downloadBtn": "تنزيل كنانة",
     "hero.viewGithub": "المشروع على GitHub",
     "hero.platforms": "متاح لأنظمة <bdi dir=\"ltr\">Windows · macOS · Linux</bdi>",
-    "proof.aes": "تشفير مصادق عليه يحمي بيانات الخزنة من التلاعب",
-    "proof.argon": "اشتقاق مفاتيح بذاكرة 64 MiB يصعّب التخمين",
-    "proof.zeroTitle": "صفر اتصالات خارجية",
-    "proof.network": "يعمل بدون خوادم أو تتبع أو مزامنة سحابية",
-    "proof.ramVal": "نحو 42 MB",
-    "proof.ram": "في الخلفية على ويندوز",
+    "proof.aes": "تشفير مصادق عليه للخزنة",
+    "proof.argon": "اشتقاق مفاتيح بذاكرة <bdi dir=\"ltr\">64 MiB</bdi>",
+    "proof.zeroTitle": "صفر اتصالات",
+    "proof.network": "دون خوادم أو تتبع",
+    "proof.ramVal": "نحو <bdi dir=\"ltr\">42 MB</bdi>",
+    "proof.ram": "في الخلفية على <bdi dir=\"ltr\">Windows</bdi>",
     "proof.securityLink": "تفاصيل الأمان",
     "proof.benchmarksLink": "قياسات الأداء",
     "shot.zoomCue": "تكبير",
@@ -252,9 +252,9 @@ const I18N = {
     "features.f4Li1": "مفتاح استرداد خاص بفتح الخزنة منفصل عن رموز حسابات <bdi dir=\"ltr\">2FA</bdi>",
     "features.f4Li2": "حفظ ذري يمنع تلف ملف الخزنة عند انقطاع الطاقة المفاجئ",
     "features.f5Title": "القفل التلقائي وحماية الذاكرة",
-    "features.f5Body": "تقفل الخزنة تلقائياً عند الخمول من دقيقة إلى 60 دقيقة وتفرغ المفاتيح الحساسة من الذاكرة، مع خيار الفتح السريع عبر مخزن النظام الآمن.",
-    "features.f5Li1": "يتوقف مؤقت القفل التلقائي أثناء كتابتك حتى لا يضيع عملك",
-    "features.f5Li2": "مسح فوري للمفاتيح من الذاكرة مع خيار فتح اختياري عبر مخزن النظام",
+    "features.f5Body": "قفل تلقائي للخزنة عند الخمول بين دقيقة و60 دقيقة، مع إيقاف المؤقت تلقائياً أثناء كتابتك داخل أي نموذج حتى لا يضيع عملك.",
+    "features.f5Li1": "مسح فوري لمفاتيح التشفير والبيانات الحساسة من الذاكرة (<bdi dir=\"ltr\">Zeroize</bdi>) بمجرد القفل، مع تحرير الذاكرة الخاملة على <bdi dir=\"ltr\">Windows</bdi>.",
+    "features.f5Li2": "خيار الفتح السريع الاختياري (معطّل افتراضياً): متاح عبر مخزن النظام على <bdi dir=\"ltr\">Windows</bdi> و<bdi dir=\"ltr\">Linux</bdi> فقط، ومعطّل حالياً على <bdi dir=\"ltr\">macOS</bdi>.",
     "start.heading": "ابدأ بثلاث خطوات",
     "start.subheading": "إعداد مباشر على جهازك بدون إنشاء حساب سحابي أو ربط بريد إلكتروني.",
     "start.s1Title": "نزّل التطبيق لنظامك",
@@ -273,6 +273,7 @@ const I18N = {
     "downloads.verifyIntro": "للتحقق من سلامة الملفات ومطابقتها للنسخة الرسمية على GitHub قبل التشغيل.",
     "downloads.helpSummary": "مساعدة التثبيت",
     "downloads.installGuideLink": "دليل التثبيت الكامل",
+    "docs.mobileNavBtn": "المستندات والأقسام",
     "faq.heading": "الأسئلة الشائعة",
     "faq.subheading": "إجابات مباشرة حول التشفير المحلي، استرداد الخزنة، نقل البيانات، وتثبيت التطبيق.",
     "footer.desc": "مدير كلمات مرور محلي بالكامل، مفتوح المصدر، يحفظ خصوصية بياناتك على جهازك.",
@@ -297,12 +298,12 @@ const I18N = {
     "hero.downloadBtn": "Download Kinana",
     "hero.viewGithub": "View on GitHub",
     "hero.platforms": "Available for Windows, macOS, and Linux",
-    "proof.aes": "Authenticated encryption protecting vault integrity",
-    "proof.argon": "64 MiB memory-hard key derivation against brute-force",
-    "proof.zeroTitle": "Zero outbound connections",
-    "proof.network": "Runs without servers, telemetry, or cloud sync",
+    "proof.aes": "Authenticated vault cipher",
+    "proof.argon": "64 MiB memory-hard KDF",
+    "proof.zeroTitle": "Zero network calls",
+    "proof.network": "No servers or telemetry",
     "proof.ramVal": "About 42 MB",
-    "proof.ram": "Idle in background on Windows",
+    "proof.ram": "Background on Windows",
     "proof.securityLink": "Security details",
     "proof.benchmarksLink": "Performance benchmarks",
     "shot.zoomCue": "Enlarge",
@@ -325,9 +326,9 @@ const I18N = {
     "features.f4Li1": "Dedicated Vault Recovery Key distinct from per-account 2FA codes",
     "features.f4Li2": "Atomic writes protect against vault corruption during power loss",
     "features.f5Title": "Auto-Lock and memory protection",
-    "features.f5Body": "Lock your vault automatically after 1 to 60 minutes of inactivity and clear keys from RAM on lock, with optional OS Auto-Unlock.",
-    "features.f5Li1": "Auto-Lock pauses cleanly while you are actively typing",
-    "features.f5Li2": "Immediate key memory wipe on lock, plus optional OS credential store unlock",
+    "features.f5Body": "Automatically lock your vault after 1 to 60 minutes of inactivity, pausing the timer whenever you are typing in a form.",
+    "features.f5Li1": "Zeroes sensitive keys from RAM immediately on lock, plus idle working-set trimming on Windows",
+    "features.f5Li2": "Optional Auto-Unlock (off by default): uses the OS credential store on Windows and Linux only, and is disabled on macOS",
     "start.heading": "Start in three steps",
     "start.subheading": "Straightforward local setup with zero cloud accounts.",
     "start.s1Title": "Download for your system",
@@ -346,6 +347,7 @@ const I18N = {
     "downloads.verifyIntro": "Compare checksums to confirm your installer matches the official GitHub release.",
     "downloads.helpSummary": "Installation Help",
     "downloads.installGuideLink": "Full installation guide",
+    "docs.mobileNavBtn": "Docs & Sections",
     "faq.heading": "Frequently Asked Questions",
     "faq.subheading": "Clear answers on offline privacy, vault recovery, encrypted backups, and installation.",
     "footer.desc": "Offline-first, open-source desktop password manager keeping your data on your device.",
@@ -359,6 +361,63 @@ const I18N = {
     "footer.issues": "Report an Issue",
   },
 };
+
+const DOCS_NAV = [
+  {
+    pageKey: "installation",
+    href: "./installation.html",
+    titleAr: "دليل التثبيت",
+    titleEn: "Installation Guide",
+    sections: [
+      { id: "win", titleAr: "Windows", titleEn: "Windows" },
+      { id: "mac", titleAr: "macOS", titleEn: "macOS" },
+      {
+        id: "linux",
+        titleAr: "Linux",
+        titleEn: "Linux",
+        children: [
+          { id: "linux-deb", titleAr: "حزمة .deb", titleEn: ".deb Package" },
+          { id: "linux-appimage", titleAr: "نسخة AppImage", titleEn: "AppImage" },
+        ],
+      },
+      { id: "verify", titleAr: "التحقق من الملفات", titleEn: "Verify Downloads" },
+      { id: "help", titleAr: "مساعدة التثبيت", titleEn: "Installation Help" },
+    ],
+  },
+  {
+    pageKey: "security",
+    href: "./security.html",
+    titleAr: "تفاصيل الأمان",
+    titleEn: "Security Details",
+    sections: [
+      { id: "sec-principles", titleAr: "1. المبادئ الأساسية", titleEn: "1. Core Principles" },
+      {
+        id: "sec-crypto",
+        titleAr: "2. التصميم التشفيري",
+        titleEn: "2. Cryptographic Design",
+        children: [
+          { id: "sec-argon2", titleAr: "Argon2id", titleEn: "Argon2id" },
+          { id: "sec-aes", titleAr: "AES-256-GCM", titleEn: "AES-256-GCM" },
+          { id: "sec-format", titleAr: "صيغة PORTVLT1", titleEn: "PORTVLT1 Format" },
+        ],
+      },
+      { id: "sec-recovery", titleAr: "3. الاسترداد ونظافة الذاكرة", titleEn: "3. Recovery & Memory" },
+      { id: "sec-boundaries", titleAr: "4. مخزن النظام والحدود", titleEn: "4. Store & Boundaries" },
+    ],
+  },
+  {
+    pageKey: "benchmarks",
+    href: "./benchmarks.html",
+    titleAr: "قياسات الأداء",
+    titleEn: "Performance Benchmarks",
+    sections: [
+      { id: "bench-arch", titleAr: "نظرة معمارية", titleEn: "Architecture" },
+      { id: "bench-memory", titleAr: "قياسات الذاكرة", titleEn: "Memory Footprint" },
+      { id: "bench-opt", titleAr: "استراتيجيات التحسين", titleEn: "Optimizations" },
+      { id: "bench-crypto", titleAr: "سرعة التشفير", titleEn: "Crypto Performance" },
+    ],
+  },
+];
 
 const DOWNLOAD_OS_DATA = {
   windows: {
@@ -378,28 +437,34 @@ const DOWNLOAD_OS_DATA = {
       },
     ],
     stepsAr: [
-      "<strong>شغّل المثبّت</strong>افتح ملف <bdi dir=\"ltr\">.exe</bdi> واتبع خطوات الإعداد حتى يظهر التطبيق في قائمة ابدأ.",
-      "<strong>تجاوز SmartScreen إن ظهر</strong>إذا ظهر تنبيه على النسخة غير الموقّعة تجارياً، اختر <bdi dir=\"ltr\">More info</bdi> ثم <bdi dir=\"ltr\">Run anyway</bdi>.",
+      "<strong>تنزيل المثبّت</strong>نزّل ملف <bdi dir=\"ltr\">kinana-windows-x64-setup.exe</bdi> من البطاقة المقابلة.",
+      "<strong>تشغيل المثبّت</strong>افتح ملف <bdi dir=\"ltr\">.exe</bdi> واتبع خطوات معالج التثبيت المعتادة.",
+      "<strong>إكمال الإعداد</strong>بعد انتهاء التثبيت، افتح كنانة من قائمة ابدأ.",
     ],
     stepsEn: [
-      "<strong>Run the installer</strong>Open the <bdi dir=\"ltr\">.exe</bdi> file and follow the setup wizard.",
-      "<strong>If SmartScreen appears</strong>Click <em>More info</em> and then <em>Run anyway</em> after confirming the file came from GitHub.",
+      "<strong>Download the installer</strong>Download <bdi dir=\"ltr\">kinana-windows-x64-setup.exe</bdi> from the card above.",
+      "<strong>Run setup</strong>Open the downloaded <bdi dir=\"ltr\">.exe</bdi> file and follow the standard setup wizard.",
+      "<strong>Complete setup</strong>Once setup finishes, launch Kinana from the Start menu.",
     ],
+    stepsHelpAr: "ظهر تحذير أثناء التثبيت؟",
+    stepsHelpEn: "Seen a warning while installing?",
     helpAr: [
-      "<div class=\"dl-help-callout\"><strong>تنبيه Windows SmartScreen:</strong> مشروع كنانة مفتوح المصدر ولا يحمل شهادة توقيع تجارية مدفوعة حالياً، لذلك قد يعرض النظام تنبيهاً على الملفات الجديدة غير الموقعة. تأكد من تنزيل الملف من GitHub والتحقق من بصمته عند الحاجة، ولا تعطّل حماية Windows Defender.</div>",
+      "<div class=\"dl-help-callout\"><strong>تنبيه Windows SmartScreen:</strong> لأن كنانة مشروع مفتوح المصدر يُوزّع حالياً دون شهادة توقيع تجارية مدفوعة، قد يعرض نظام Windows رسالة «Windows protected your PC» لبعض المستخدمين. لا يظهر هذا التنبيه للجميع، وإذا ظهر فتحقق أولاً أن الملف من صفحة الإصدارات الرسمية على <bdi dir=\"ltr\">GitHub</bdi> وطابق بصمة <bdi dir=\"ltr\">SHA-256</bdi> في قسم التحقق أعلاه، ثم اختر <bdi dir=\"ltr\">More info ← Run anyway</bdi>. لا تعطّل حماية النظام أو <bdi dir=\"ltr\">Windows Defender</bdi>.</div>",
     ],
     helpEn: [
-      "<div class=\"dl-help-callout\"><strong>Windows SmartScreen notice:</strong> Kinana is currently distributed without a paid commercial code-signing certificate, so Windows may flag new unsigned installers. Only accept if downloaded from official GitHub releases and never disable Windows Defender.</div>",
+      "<div class=\"dl-help-callout\"><strong>Windows SmartScreen notice:</strong> Because Kinana is an open-source project distributed without a paid commercial code-signing certificate, Windows may display \"Windows protected your PC\" on some devices. First confirm you downloaded the file from official GitHub Releases and verify its SHA-256 hash above, then click <em>More info → Run anyway</em>. Never disable Windows Defender.</div>",
     ],
     commands: [
       {
-        labelAr: "أمر التحقق في <bdi dir=\"ltr\">PowerShell</bdi>",
-        labelEn: "PowerShell SHA-256 verify",
+        labelAr: "التحقق من مثبت <bdi dir=\"ltr\">Windows</bdi>",
+        labelEn: "Verify Windows installer",
+        env: "PowerShell",
         code: "Get-FileHash -Algorithm SHA256 .\\kinana-windows-x64-setup.exe",
       },
       {
-        labelAr: "البصمة المتوقعة (<bdi dir=\"ltr\">SHA-256</bdi>)",
-        labelEn: "Expected SHA-256 checksum",
+        labelAr: "البصمة المتوقعة",
+        labelEn: "Expected checksum",
+        env: "SHA-256",
         assetHashKey: "kinana-windows-x64-setup.exe",
       },
     ],
@@ -437,6 +502,8 @@ const DOWNLOAD_OS_DATA = {
       "<strong>Copy to Applications</strong>Open the <bdi dir=\"ltr\">.dmg</bdi>, drag Kinana to Applications, then eject the disk image.",
       "<strong>Open from Applications</strong>Do not launch from inside the mounted disk image. In Applications, right-click Kinana and select Open on first launch.",
     ],
+    stepsHelpAr: "ظهر تحذير أثناء التثبيت؟",
+    stepsHelpEn: "Blocked by Gatekeeper on launch?",
     helpAr: [
       "<div class=\"dl-help-callout\"><strong>ملاحظة مهمة:</strong> تشغيل التطبيق مباشرة من داخل نافذة <bdi dir=\"ltr\">.dmg</bdi> يؤدي لرسالة خطأ مضللة تفيد بتلف الملف بسبب نظام القراءة فقط في macOS. انقله إلى Applications أولاً دائماً.</div>",
       "<p>إذا استمر حظر <strong>Gatekeeper</strong> لأن الحزمة غير موثقة لدى Apple، افتح <em>System Settings → Privacy &amp; Security → Open Anyway</em>. أما إذا تعذر الفتح تماماً عبر الواجهة، يمكن للمستخدمين المتقدمين إزالة سمة الحجر عن <strong>Kinana.app فقط</strong> عبر الطرفية (لا تعطل Gatekeeper للنظام):</p>",
@@ -448,22 +515,26 @@ const DOWNLOAD_OS_DATA = {
     helpCommand: {
       labelAr: "عند تعذر الفتح: إزالة الحجر عن <bdi dir=\"ltr\">Kinana.app</bdi> فقط",
       labelEn: "Troubleshooting only: clear quarantine on Kinana.app",
+      env: "Terminal",
       code: "xattr -d com.apple.quarantine /Applications/Kinana.app",
     },
     commands: [
       {
-        labelAr: "التحقق عبر <bdi dir=\"ltr\">shasum</bdi>",
-        labelEn: "Verify with shasum",
+        labelAr: "التحقق من حزمة <bdi dir=\"ltr\">macOS</bdi>",
+        labelEn: "Verify macOS image",
+        env: "Terminal",
         code: "shasum -a 256 kinana-macos-arm64.dmg",
       },
       {
-        labelAr: "بصمة <bdi dir=\"ltr\">Apple Silicon (SHA-256)</bdi>",
-        labelEn: "Apple Silicon SHA-256",
+        labelAr: "بصمة <bdi dir=\"ltr\">Apple Silicon</bdi>",
+        labelEn: "Apple Silicon checksum",
+        env: "SHA-256",
         assetHashKey: "kinana-macos-arm64.dmg",
       },
       {
-        labelAr: "بصمة <bdi dir=\"ltr\">Intel x86_64 (SHA-256)</bdi>",
-        labelEn: "Intel x86_64 SHA-256",
+        labelAr: "بصمة <bdi dir=\"ltr\">Intel x86_64</bdi>",
+        labelEn: "Intel x86_64 checksum",
+        env: "SHA-256",
         assetHashKey: "kinana-macos-x64.dmg",
       },
     ],
@@ -494,23 +565,33 @@ const DOWNLOAD_OS_DATA = {
     stepsAr: [
       {
         text: "<strong>لتثبيت حزمة <bdi dir=\"ltr\">.deb</bdi></strong>نفّذ أمر <bdi dir=\"ltr\">apt</bdi> لجلب الاعتماديات تلقائياً:",
+        label: "تثبيت حزمة .deb",
+        env: "Bash",
         code: "sudo apt install ./kinana-linux-x64.deb",
       },
       {
         text: "<strong>لتشغيل <bdi dir=\"ltr\">.AppImage</bdi></strong>امنح الملف صلاحية التنفيذ ثم شغّله:",
-        code: "chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage",
+        label: "تشغيل AppImage",
+        env: "Bash",
+        code: "chmod +x kinana-linux-x64.AppImage\n./kinana-linux-x64.AppImage",
       },
     ],
     stepsEn: [
       {
         text: "<strong>To install the .deb package</strong>Run via apt to resolve libraries automatically:",
+        label: "Install .deb package",
+        env: "Bash",
         code: "sudo apt install ./kinana-linux-x64.deb",
       },
       {
         text: "<strong>To run .AppImage</strong>Mark as executable and run directly:",
-        code: "chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage",
+        label: "Run AppImage",
+        env: "Bash",
+        code: "chmod +x kinana-linux-x64.AppImage\n./kinana-linux-x64.AppImage",
       },
     ],
+    stepsHelpAr: "واجهت مشكلة أثناء التثبيت؟",
+    stepsHelpEn: "Trouble installing?",
     helpAr: [
       "<div class=\"dl-help-callout\"><strong>ملاحظة لنظام Linux Mint:</strong> قد تتوقف نافذة المثبّت الرسومي <bdi dir=\"ltr\">gdebi-gtk</bdi> عن الاستجابة بسبب خلل في واجهة النظام نفسها. التثبيت عبر الطرفية (<bdi dir=\"ltr\">sudo apt install</bdi>) يتجنب هذه المشكلة تماماً.</div>",
     ],
@@ -521,16 +602,19 @@ const DOWNLOAD_OS_DATA = {
       {
         labelAr: "التحقق من البصمة عبر <bdi dir=\"ltr\">sha256sum</bdi>",
         labelEn: "Verify with sha256sum",
+        env: "Terminal",
         code: "sha256sum -c SHA256SUMS.txt --ignore-missing",
       },
       {
-        labelAr: "بصمة حزمة <bdi dir=\"ltr\">.deb (SHA-256)</bdi>",
-        labelEn: "DEB SHA-256",
+        labelAr: "بصمة حزمة <bdi dir=\"ltr\">.deb</bdi>",
+        labelEn: "DEB checksum",
+        env: "SHA-256",
         assetHashKey: "kinana-linux-x64.deb",
       },
       {
-        labelAr: "بصمة <bdi dir=\"ltr\">.AppImage (SHA-256)</bdi>",
-        labelEn: "AppImage SHA-256",
+        labelAr: "بصمة <bdi dir=\"ltr\">.AppImage</bdi>",
+        labelEn: "AppImage checksum",
+        env: "SHA-256",
         assetHashKey: "kinana-linux-x64.AppImage",
       },
     ],
@@ -562,10 +646,40 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
+const COPY_ICON_SVG =
+  '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_ICON_SVG =
+  '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const ALERT_ICON_SVG =
+  '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function ensureToastEl() {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    toast.id = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.setAttribute("aria-atomic", "true");
+    toast.hidden = true;
+    toast.innerHTML = `${CHECK_ICON_SVG.replace('class="icon-xs"', 'class="icon-sm toast-icon" id="toast-icon"')}<span id="toast-msg" dir="auto"></span>`;
+    document.body.appendChild(toast);
+  } else {
+    toast.setAttribute("aria-atomic", "true");
+  }
+  return toast;
+}
+
+function showToast(msg, variant = "ok") {
+  const toast = ensureToastEl();
   const msgEl = document.getElementById("toast-msg");
   if (!toast || !msgEl) return;
+  toast.dataset.variant = variant;
   msgEl.textContent = msg;
   toast.hidden = false;
   clearTimeout(showToast._timer);
@@ -574,57 +688,312 @@ function showToast(msg) {
   }, 3800);
 }
 
-function copyTextWithFeedback(text, btn) {
-  if (!navigator.clipboard || !text) return;
-  navigator.clipboard.writeText(text).then(() => {
-    showToast(state.lang === "ar" ? "تم النسخ إلى الحافظة" : "Copied to clipboard");
+async function copyCodeToClipboard(rawText, btn) {
+  const isAr = state.lang === "ar";
+  const showFailure = () => {
+    showToast(
+      isAr ? "تعذر النسخ التلقائي؛ حدّد النص وانسخه يدوياً" : "Copy failed. Please copy the command manually.",
+      "error"
+    );
     if (!btn) return;
     const origHtml = btn.getAttribute("data-orig-html") || btn.innerHTML;
     if (!btn.getAttribute("data-orig-html")) btn.setAttribute("data-orig-html", origHtml);
-    btn.classList.add("copied");
-    btn.innerHTML = `<svg class="icon-xs copy-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${state.lang === "ar" ? "نُسخ" : "Copied"}</span>`;
+    btn.classList.remove("is-copied");
+    btn.classList.add("is-failed");
+    btn.innerHTML = ALERT_ICON_SVG;
     clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(() => {
-      btn.classList.remove("copied");
+      btn.classList.remove("is-failed");
       btn.innerHTML = origHtml;
-    }, 1800);
-  }).catch(() => {});
+    }, 2200);
+  };
+
+  if (typeof rawText !== "string" || rawText.length === 0 || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+    showFailure();
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(rawText);
+  } catch {
+    showFailure();
+    return;
+  }
+
+  showToast(isAr ? "تم النسخ إلى الحافظة" : "Copied to clipboard", "ok");
+  if (!btn) return;
+  const origHtml = btn.getAttribute("data-orig-html") || btn.innerHTML;
+  if (!btn.getAttribute("data-orig-html")) btn.setAttribute("data-orig-html", origHtml);
+  btn.classList.remove("is-failed");
+  btn.classList.add("is-copied");
+  btn.innerHTML = CHECK_ICON_SVG;
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    btn.classList.remove("is-copied");
+    btn.innerHTML = origHtml;
+  }, 1800);
 }
 
-function makeCopyIconBtn(textToCopy) {
+function createCodeBlock({ labelHtml, env, code, compact = false, showCaption = true }) {
+  const isAr = state.lang === "ar";
+  const outer = document.createElement("div");
+  outer.className = compact ? "code-block-wrap code-block-compact" : "code-block-wrap";
+
+  let captionText = "";
+  if (labelHtml || env) {
+    const caption = document.createElement("div");
+    caption.className = "code-caption";
+    if (labelHtml) {
+      const lbl = document.createElement("span");
+      lbl.innerHTML = labelHtml;
+      caption.appendChild(lbl);
+    }
+    if (env) {
+      const badge = document.createElement("span");
+      badge.className = "code-block-env";
+      badge.textContent = env;
+      caption.appendChild(badge);
+    }
+    captionText = caption.textContent.trim();
+    if (!compact && showCaption) {
+      outer.appendChild(caption);
+    }
+  }
+
+  const row = document.createElement("div");
+  row.className = code.includes("\n") ? "code-block is-multiline" : "code-block";
+  row.setAttribute("dir", "ltr");
+
+  const pre = document.createElement("pre");
+  pre.className = "code-block-pre";
+  pre.setAttribute("dir", "ltr");
+
+  const codeEl = document.createElement("code");
+  codeEl.textContent = code;
+  pre.appendChild(codeEl);
+
   const copyBtn = document.createElement("button");
   copyBtn.type = "button";
-  copyBtn.className = "copy-mini-btn";
-  copyBtn.setAttribute("aria-label", state.lang === "ar" ? "نسخ الأمر" : "Copy command");
-  copyBtn.innerHTML = '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  copyBtn.addEventListener("click", () => copyTextWithFeedback(textToCopy, copyBtn));
-  return copyBtn;
+  copyBtn.className = "copy-code-btn";
+  const ariaLabel = captionText
+    ? isAr
+      ? `نسخ الكود: ${captionText}`
+      : `Copy code: ${captionText}`
+    : isAr
+      ? "نسخ الكود"
+      : "Copy code";
+  copyBtn.setAttribute("aria-label", ariaLabel);
+  copyBtn.innerHTML = COPY_ICON_SVG;
+
+  copyBtn.addEventListener("click", () => {
+    copyCodeToClipboard(codeEl.textContent, copyBtn);
+  });
+
+  row.appendChild(pre);
+  row.appendChild(copyBtn);
+  outer.appendChild(row);
+  return outer;
 }
 
 function renderCommandCard(c) {
-  const card = document.createElement("div");
-  card.className = "dl-cmd-card";
   const isAr = state.lang === "ar";
   const codeValue = c.assetHashKey ? (state.assets[c.assetHashKey]?.sha256 || "") : c.code;
+  return createCodeBlock({
+    labelHtml: isAr ? c.labelAr : c.labelEn,
+    env: c.env || "",
+    code: codeValue,
+  });
+}
 
-  const head = document.createElement("div");
-  head.className = "dl-cmd-head";
+function upgradeStaticCodeBlocks() {
+  const isAr = state.lang === "ar";
+  document.querySelectorAll("[data-code-block]").forEach((host) => {
+    if (host.dataset.rawCode === undefined) {
+      const srcCode = host.querySelector("code");
+      if (!srcCode) return;
+      host.dataset.rawCode = srcCode.textContent;
+    }
+    const labelHtml = isAr ? (host.getAttribute("data-code-label-ar") || "") : (host.getAttribute("data-code-label-en") || "");
+    const env = host.getAttribute("data-code-env") || "";
+    const showCaption = host.getAttribute("data-code-caption") !== "false";
+    host.innerHTML = "";
+    host.appendChild(createCodeBlock({ labelHtml, env, code: host.dataset.rawCode, showCaption }));
+  });
+}
 
-  const lbl = document.createElement("span");
-  lbl.className = "dl-cmd-label";
-  lbl.innerHTML = isAr ? c.labelAr : c.labelEn;
+function syncDocSectionIds() {
+  document.querySelectorAll("[data-lang-block]").forEach((block) => {
+    const isVisible = block.getAttribute("data-lang-block") === state.lang;
+    block.querySelectorAll("[id], [data-doc-id]").forEach((el) => {
+      if (el.id && !el.hasAttribute("data-doc-id")) {
+        el.setAttribute("data-doc-id", el.id);
+      }
+      const canonical = el.getAttribute("data-doc-id");
+      if (!canonical) return;
+      if (isVisible) {
+        el.id = canonical;
+      } else {
+        el.removeAttribute("id");
+      }
+    });
+  });
+}
 
-  head.appendChild(lbl);
-  head.appendChild(makeCopyIconBtn(codeValue));
+function setDocDrawerOpen(isOpen, { returnFocus = false } = {}) {
+  const panel = document.getElementById("doc-sidebar-panel");
+  const toggleBtn = document.getElementById("doc-mobile-toggle");
+  if (!panel || !toggleBtn) return;
+  panel.classList.toggle("is-open", isOpen);
+  toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  if (!isOpen && returnFocus) {
+    toggleBtn.focus();
+  }
+}
 
-  const codeEl = document.createElement("code");
-  codeEl.className = "dl-cmd-code";
-  codeEl.setAttribute("dir", "ltr");
-  codeEl.textContent = codeValue;
+function scrollToDocTarget(id, { updateHash = true } = {}) {
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  if (updateHash && history.replaceState) {
+    history.replaceState(null, "", `#${id}`);
+  }
+  const behavior = prefersReducedMotion() ? "auto" : "smooth";
+  target.scrollIntoView({ behavior, block: "start" });
+}
 
-  card.appendChild(head);
-  card.appendChild(codeEl);
-  return card;
+function ensureSidebarItemVisible(sidebarEl, itemEl) {
+  if (!sidebarEl || !itemEl || sidebarEl.scrollHeight <= sidebarEl.clientHeight) return;
+  const itemTop = itemEl.offsetTop;
+  const itemBottom = itemTop + itemEl.offsetHeight;
+  const viewTop = sidebarEl.scrollTop;
+  const viewBottom = viewTop + sidebarEl.clientHeight;
+  if (itemTop < viewTop + 8) {
+    sidebarEl.scrollTop = Math.max(0, itemTop - 8);
+  } else if (itemBottom > viewBottom - 8) {
+    sidebarEl.scrollTop = itemBottom - sidebarEl.clientHeight + 8;
+  }
+}
+
+let activeDocSectionIds = [];
+
+function updateScrollSpy() {
+  const navEl = document.getElementById("doc-sidebar-nav");
+  const sidebarEl = document.getElementById("doc-sidebar-panel");
+  if (!navEl || !activeDocSectionIds.length) return;
+
+  const doc = document.documentElement;
+  const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 16;
+  let currentId = activeDocSectionIds[0];
+
+  if (atBottom) {
+    for (let i = activeDocSectionIds.length - 1; i >= 0; i--) {
+      if (document.getElementById(activeDocSectionIds[i])) {
+        currentId = activeDocSectionIds[i];
+        break;
+      }
+    }
+  } else if (window.scrollY >= 32) {
+    const threshold = 136;
+    for (const id of activeDocSectionIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= threshold) {
+        currentId = id;
+      }
+    }
+  }
+
+  let matchedLink = null;
+  navEl.querySelectorAll(".doc-sec-link").forEach((a) => {
+    const isMatch = a.getAttribute("data-doc-sec") === currentId;
+    a.classList.toggle("is-active", isMatch);
+    if (isMatch) {
+      a.setAttribute("aria-current", "location");
+      matchedLink = a;
+    } else {
+      a.removeAttribute("aria-current");
+    }
+  });
+
+  if (matchedLink && window.innerWidth > 960) {
+    ensureSidebarItemVisible(sidebarEl, matchedLink);
+  }
+}
+
+function renderDocsSidebar() {
+  const navEl = document.getElementById("doc-sidebar-nav");
+  const panelEl = document.getElementById("doc-sidebar-panel");
+  if (!navEl) return;
+
+  const isAr = state.lang === "ar";
+  const currentPage = document.body.getAttribute("data-page") || "";
+  if (panelEl) panelEl.setAttribute("aria-label", isAr ? "قائمة المستندات والأقسام" : "Documentation navigation");
+  navEl.setAttribute("aria-label", isAr ? "التنقل داخل المستندات" : "Document sections");
+
+  navEl.innerHTML = "";
+  activeDocSectionIds = [];
+
+  const heading = document.createElement("div");
+  heading.className = "doc-sidebar-group-title";
+  heading.textContent = isAr ? "المستندات" : "Documentation";
+  navEl.appendChild(heading);
+
+  const pageList = document.createElement("ul");
+  pageList.className = "doc-nav-list";
+
+  DOCS_NAV.forEach((docPage) => {
+    const li = document.createElement("li");
+    const isCurrent = docPage.pageKey === currentPage;
+
+    const pageLink = document.createElement("a");
+    pageLink.href = docPage.href;
+    pageLink.className = isCurrent ? "doc-nav-page is-current-page" : "doc-nav-page";
+    pageLink.textContent = isAr ? docPage.titleAr : docPage.titleEn;
+    if (isCurrent) {
+      pageLink.setAttribute("aria-current", "page");
+    }
+    li.appendChild(pageLink);
+
+    if (isCurrent && docPage.sections.length) {
+      const secList = document.createElement("ul");
+      secList.className = "doc-sec-list";
+
+      const appendSecLink = (sec, isSub = false) => {
+        const secLi = document.createElement("li");
+        if (isSub) secLi.className = "doc-subsec-item";
+        const a = document.createElement("a");
+        a.href = `#${sec.id}`;
+        a.className = "doc-sec-link";
+        a.setAttribute("data-doc-sec", sec.id);
+        a.textContent = isAr ? sec.titleAr : sec.titleEn;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const isMobile = window.innerWidth <= 960;
+          if (isMobile) setDocDrawerOpen(false);
+          requestAnimationFrame(() => {
+            scrollToDocTarget(sec.id, { updateHash: true });
+            updateScrollSpy();
+          });
+        });
+        secLi.appendChild(a);
+        secList.appendChild(secLi);
+        activeDocSectionIds.push(sec.id);
+      };
+
+      docPage.sections.forEach((sec) => {
+        appendSecLink(sec, false);
+        if (sec.children) {
+          sec.children.forEach((child) => appendSecLink(child, true));
+        }
+      });
+
+      li.appendChild(secList);
+    }
+
+    pageList.appendChild(li);
+  });
+
+  navEl.appendChild(pageList);
+  updateScrollSpy();
 }
 
 function renderI18n() {
@@ -704,6 +1073,9 @@ function renderI18n() {
   const toastEl = document.getElementById("toast");
   if (toastEl) toastEl.hidden = true;
 
+  syncDocSectionIds();
+  upgradeStaticCodeBlocks();
+  renderDocsSidebar();
   renderFooterBottom();
   renderReleaseMetadata();
   renderDownloadsPage();
@@ -713,7 +1085,8 @@ function renderI18n() {
 function renderFooterBottom() {
   const el = document.getElementById("footer-bottom-text");
   if (!el) return;
-  const link = `<a href="https://github.com/A-ALOSIME" target="_blank" rel="noopener noreferrer" class="footer-author-link">${state.lang === "ar" ? "أحمد" : "Ahmad"}</a>`;
+  const extIcon = '<svg class="icon-xs link-external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  const link = `<a href="https://github.com/A-ALOSIME" target="_blank" rel="noopener noreferrer" class="footer-author-link"><span>${state.lang === "ar" ? "أحمد" : "Ahmad"}</span>${extIcon}</a>`;
   el.innerHTML =
     state.lang === "ar"
       ? `مفتوح المصدر برخصة MIT. تطوير ${link}`
@@ -726,6 +1099,9 @@ function renderDownloadsPage() {
   const stepsContainer = document.getElementById("dl-steps-list");
   const reqEl = document.getElementById("dl-requirements");
   const macHelperEl = document.getElementById("dl-mac-helper");
+  const stepHelpWrap = document.getElementById("dl-step-help-wrap");
+  const stepHelpText = document.getElementById("dl-step-help-text");
+  const osPanelEl = document.getElementById("dl-os-panel");
   const verifyCommandsEl = document.getElementById("dl-verify-commands");
   const helpContentEl = document.getElementById("dl-help-content");
   const checksumLinkEl = document.getElementById("dl-checksums-file");
@@ -739,6 +1115,10 @@ function renderDownloadsPage() {
     const active = btn.getAttribute("data-dl-os") === state.selectedOs;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-selected", active ? "true" : "false");
+    btn.setAttribute("tabindex", active ? "0" : "-1");
+    if (active && osPanelEl && btn.id) {
+      osPanelEl.setAttribute("aria-labelledby", btn.id);
+    }
   });
 
   if (subEl) {
@@ -819,20 +1199,25 @@ function renderDownloadsPage() {
       span.innerHTML = step.text;
       li.appendChild(span);
 
-      const codeRow = document.createElement("div");
-      codeRow.className = "dl-step-code-row";
-      const codeEl = document.createElement("code");
-      codeEl.className = "dl-cmd-code";
-      codeEl.setAttribute("dir", "ltr");
-      codeEl.textContent = step.code;
-      codeRow.appendChild(codeEl);
-      codeRow.appendChild(makeCopyIconBtn(step.code));
-      li.appendChild(codeRow);
+      li.appendChild(
+        createCodeBlock({
+          labelHtml: step.label || "",
+          env: step.env || "",
+          code: step.code,
+          compact: true,
+        })
+      );
     }
     ol.appendChild(li);
   });
   panel.appendChild(ol);
   stepsContainer.appendChild(panel);
+
+  if (stepHelpWrap && stepHelpText) {
+    const helpPrompt = isAr ? osSpec.stepsHelpAr : osSpec.stepsHelpEn;
+    stepHelpWrap.hidden = !helpPrompt;
+    if (helpPrompt) stepHelpText.textContent = helpPrompt;
+  }
 
   // Separate Expandable 1: Verify Downloads
   if (checksumLinkEl) {
@@ -1050,6 +1435,80 @@ function initEvents() {
     });
   });
 
+  const tabList = document.querySelector('.dl-tabs[role="tablist"]');
+  tabList?.addEventListener("keydown", (e) => {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    const currentTab = e.target.closest('[role="tab"]');
+    if (!currentTab) return;
+
+    const byVisualX = [...tabs].sort(
+      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left
+    );
+    const visualIdx = byVisualX.indexOf(currentTab);
+    let targetTab = null;
+
+    if (e.key === "ArrowRight") {
+      targetTab = byVisualX[(visualIdx + 1) % byVisualX.length];
+    } else if (e.key === "ArrowLeft") {
+      targetTab = byVisualX[(visualIdx - 1 + byVisualX.length) % byVisualX.length];
+    } else if (e.key === "Home") {
+      targetTab = tabs[0];
+    } else if (e.key === "End") {
+      targetTab = tabs[tabs.length - 1];
+    } else {
+      return;
+    }
+
+    e.preventDefault();
+    state.selectedOs = targetTab.getAttribute("data-dl-os") || "windows";
+    renderDownloadsPage();
+    targetTab.focus();
+  });
+
+  document.getElementById("dl-step-help-link")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const helpBox = document.getElementById("dl-help-box");
+    if (!helpBox) return;
+    helpBox.open = true;
+    helpBox.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    helpBox.querySelector("summary")?.focus({ preventScroll: true });
+  });
+
+  const docToggleBtn = document.getElementById("doc-mobile-toggle");
+  const docSidebarPanel = document.getElementById("doc-sidebar-panel");
+  docToggleBtn?.addEventListener("click", () => {
+    const nextOpen = !docSidebarPanel?.classList.contains("is-open");
+    setDocDrawerOpen(nextOpen);
+    if (nextOpen) {
+      docSidebarPanel?.querySelector("a")?.focus();
+    }
+  });
+
+  if (docSidebarPanel) {
+    let scrollSpyScheduled = false;
+    const scheduleScrollSpy = () => {
+      if (scrollSpyScheduled) return;
+      scrollSpyScheduled = true;
+      requestAnimationFrame(() => {
+        scrollSpyScheduled = false;
+        updateScrollSpy();
+      });
+    };
+    window.addEventListener("scroll", scheduleScrollSpy, { passive: true });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) setDocDrawerOpen(false);
+      scheduleScrollSpy();
+    });
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (id && document.getElementById(id)) {
+        scrollToDocTarget(id, { updateHash: false });
+        updateScrollSpy();
+      }
+    });
+  }
+
   const mobileBtn = document.getElementById("mobile-menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   mobileBtn?.addEventListener("click", () => {
@@ -1072,7 +1531,7 @@ function initEvents() {
       state.lang === "ar"
         ? `بدأ تنزيل ${file} (${state.releaseTag}) مباشرة من GitHub...`
         : `Starting direct download of ${file} (${state.releaseTag}) from GitHub...`;
-    showToast(msg);
+    showToast(msg, "ok");
   });
 
   document.getElementById("hero-frame-zoom")?.addEventListener("click", (e) => {
@@ -1093,37 +1552,55 @@ function initEvents() {
 
   document.addEventListener("keydown", (e) => {
     const lb = document.getElementById("lightbox");
-    if (!lb || lb.hidden) return;
+    if (lb && !lb.hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
 
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closeLightbox();
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => !el.hidden && el.getClientRects().length > 0);
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       return;
     }
 
-    if (e.key === "Tab") {
-      const focusables = Array.from(
-        lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
-      ).filter((el) => !el.hidden && el.getClientRects().length > 0);
-      if (focusables.length === 0) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first || !lb.contains(document.activeElement)) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last || !lb.contains(document.activeElement)) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+    if (e.key === "Escape" && docSidebarPanel?.classList.contains("is-open") && window.innerWidth <= 960) {
+      e.preventDefault();
+      setDocDrawerOpen(false, { returnFocus: true });
     }
   });
 }
 
 renderI18n();
 initEvents();
+if (document.getElementById("doc-sidebar-nav") && window.location.hash) {
+  const initId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+  if (initId && document.getElementById(initId)) {
+    requestAnimationFrame(() => {
+      const target = document.getElementById(initId);
+      if (target) {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        updateScrollSpy();
+      }
+    });
+  }
+}
 hydrateFromGitHub();

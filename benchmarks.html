@@ -101,7 +101,7 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="./index.html#features" data-i18n="nav.features">المزايا</a>
       <a href="./security.html" data-i18n="nav.security">الأمان</a>
-      <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
+      <a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
       <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
         <span data-i18n="nav.github">المستودع على GitHub</span>
@@ -111,107 +111,121 @@
   </header>
 
   <main id="main-content" class="subpage-main">
-    <div data-lang-block="ar">
-      <section class="page-header">
-        <div class="container doc-container">
-          <h1 class="page-title">اختبارات الأداء واستهلاك الموارد</h1>
-          <p class="page-lead">القياسات الموثقة لاستهلاك الذاكرة وسرعة التشفير وتقليص حجم الحزم في كنانة.</p>
-        </div>
-      </section>
-
-      <div class="container doc-container">
-        <section class="doc-section">
-          <h2>نظرة معمارية</h2>
-          <p>يجمع كنانة بين نواة Rust أصلية خفيفة وطبقة عرض مبنية على Tauri ومحرّك عرض النظام (Edge WebView2 على ويندوز، وWebKit على ماك، وWebKitGTK على لينكس)، مع تحسينات نشطة لتقليل الذاكرة عند التصغير أو القفل.</p>
-        </section>
-
-        <section class="doc-section">
-          <h2>قياسات الذاكرة المسجلة (Windows 11 x86_64)</h2>
-          <div class="doc-table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr><th>حالة التطبيق</th><th>Working Set</th><th>Private Bytes</th><th>التوضيح</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>في الخلفية / مصغّر / مقفل</strong></td><td><bdi dir="ltr">42.27 MB</bdi></td><td><bdi dir="ltr">186.70 MB</bdi></td><td>تحرير الصفحات غير النشطة تلقائياً عبر Win32</td></tr>
-                <tr><td><strong>الواجهة النشطة</strong></td><td><bdi dir="ltr">398.89 MB</bdi></td><td><bdi dir="ltr">220.23 MB</bdi></td><td>تسريع الرسوميات الكامل وعرض الواجهة</td></tr>
-                <tr><td><strong>عملية نواة Rust المستقلة</strong></td><td><bdi dir="ltr">3.02 MB</bdi></td><td><bdi dir="ltr">8.48 MB</bdi></td><td>تكلفة تشغيل المنطق والتشفير بدون WebView</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="doc-note-neutral">
-            <strong>ملاحظة التوثيق:</strong> القيم أعلاه منقولة كما هي من ملف قياسات المشروع لبيئة <bdi dir="ltr">Windows 11 x86_64</bdi> (مع تفعيل تقسيم الكتالوج بدءاً من الإصدار <bdi dir="ltr">0.1.1+</bdi>). لا يوثّق المستودع حالياً مواصفات عتاد جهاز القياس أو أداة القياس الدقيقة أو تاريخ تسجيل الأرقام الفعلي.
-          </div>
-        </section>
-
-        <section class="doc-section">
-          <h2>استراتيجيات التحسين</h2>
-          <ul class="doc-list">
-            <li><strong>التحميل الكسول لأغلفة الخدمات:</strong> فصل أغلفة الـ 128 خدمة في حزمة مستقلة تُحمّل عند الطلب فقط (منذ الإصدار <bdi dir="ltr">0.1.1+</bdi>)، مما خفّض حجم ملف JavaScript الأولي من <bdi dir="ltr">1.25 MB</bdi> إلى <bdi dir="ltr">448 KB</bdi> (تقليص 64%).</li>
-            <li><strong>ضغط الخطوط:</strong> تحويل خط ثمانية إلى صيغة WOFF2 خفّض حجم الخطوط من <bdi dir="ltr">1.2 MB</bdi> إلى <bdi dir="ltr">156 KB</bdi> دون فقدان للجودة.</li>
-            <li><strong>تقليم الذاكرة التلقائي:</strong> عند فقدان التركيز أو التصغير أو القفل، يطلب كنانة من نظام ويندوز تحرير الذاكرة غير المستخدمة فوراً، ليهبط استهلاك العمل في الخلفية إلى نحو <bdi dir="ltr">42 MB</bdi>.</li>
-          </ul>
-        </section>
-
-        <section class="doc-section">
-          <h2>سرعة التشفير</h2>
-          <ul class="doc-list">
-            <li>اشتقاق المفتاح عبر Argon2id (<bdi dir="ltr">64 MiB / 3 iter / 4 threads</bdi>) يعمل في مسار خلفي حتى لا تتجمد الواجهة، ويستغرق نحو <bdi dir="ltr">280ms - 450ms</bdi> على المعالجات الحديثة.</li>
-            <li>فك تشفير AES-256-GCM وقراءة مئات الحسابات يكتملان في أقل من <bdi dir="ltr">5ms</bdi>.</li>
-          </ul>
-        </section>
+    <div class="container doc-shell-wrap">
+      <div class="doc-mobile-bar">
+        <button type="button" class="doc-mobile-toggle" id="doc-mobile-toggle" aria-expanded="false" aria-controls="doc-sidebar-panel">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span data-i18n="docs.mobileNavBtn">المستندات والأقسام</span>
+          <svg class="icon-sm doc-mobile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
       </div>
-    </div>
 
-    <div data-lang-block="en" hidden>
-      <section class="page-header">
-        <div class="container doc-container">
-          <h1 class="page-title">Performance & Resource Benchmarks</h1>
-          <p class="page-lead">Documented memory footprint, bundle optimization, and cryptographic timings in Kinana.</p>
+      <div class="doc-shell">
+        <aside class="doc-sidebar" id="doc-sidebar-panel" aria-label="قائمة المستندات والأقسام">
+          <nav id="doc-sidebar-nav" aria-label="التنقل داخل المستندات"></nav>
+        </aside>
+
+        <div class="doc-article">
+          <div data-lang-block="ar">
+            <header class="doc-page-head">
+              <h1 class="page-title">اختبارات الأداء واستهلاك الموارد</h1>
+              <p class="page-lead">القياسات الموثقة لاستهلاك الذاكرة وسرعة التشفير وتقليص حجم الحزم في كنانة.</p>
+            </header>
+
+            <section class="doc-section" id="bench-arch">
+              <h2>نظرة معمارية</h2>
+              <p>يجمع كنانة بين نواة Rust أصلية خفيفة وطبقة عرض مبنية على Tauri ومحرّك عرض النظام (Edge WebView2 على ويندوز، وWebKit على ماك، وWebKitGTK على لينكس)، مع تحسينات نشطة لتقليل الذاكرة عند التصغير أو القفل.</p>
+            </section>
+
+            <section class="doc-section" id="bench-memory">
+              <h2>قياسات الذاكرة المسجلة (Windows 11 x86_64)</h2>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>حالة التطبيق</th><th>Working Set</th><th>Private Bytes</th><th>التوضيح</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>في الخلفية / مصغّر / مقفل</strong></td><td><bdi dir="ltr">42.27 MB</bdi></td><td><bdi dir="ltr">186.70 MB</bdi></td><td>تحرير الصفحات غير النشطة تلقائياً عبر Win32</td></tr>
+                    <tr><td><strong>الواجهة النشطة</strong></td><td><bdi dir="ltr">398.89 MB</bdi></td><td><bdi dir="ltr">220.23 MB</bdi></td><td>تسريع الرسوميات الكامل وعرض الواجهة</td></tr>
+                    <tr><td><strong>عملية نواة Rust المستقلة</strong></td><td><bdi dir="ltr">3.02 MB</bdi></td><td><bdi dir="ltr">8.48 MB</bdi></td><td>تكلفة تشغيل المنطق والتشفير بدون WebView</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="doc-note-neutral">
+                <strong>ملاحظة التوثيق:</strong> القيم أعلاه منقولة كما هي من ملف قياسات المشروع لبيئة <bdi dir="ltr">Windows 11 x86_64</bdi> (مع تفعيل تقسيم الكتالوج بدءاً من الإصدار <bdi dir="ltr">0.1.1+</bdi>). لا يوثّق المستودع حالياً مواصفات عتاد جهاز القياس أو أداة القياس الدقيقة أو تاريخ تسجيل الأرقام الفعلي.
+              </div>
+            </section>
+
+            <section class="doc-section" id="bench-opt">
+              <h2>استراتيجيات التحسين</h2>
+              <ul class="doc-list">
+                <li><strong>التحميل الكسول لأغلفة الخدمات:</strong> فصل أغلفة الـ 128 خدمة في حزمة مستقلة تُحمّل عند الطلب فقط (منذ الإصدار <bdi dir="ltr">0.1.1+</bdi>)، مما خفّض حجم ملف JavaScript الأولي من <bdi dir="ltr">1.25 MB</bdi> إلى <bdi dir="ltr">448 KB</bdi> (تقليص 64%).</li>
+                <li><strong>ضغط الخطوط:</strong> تحويل خط ثمانية إلى صيغة WOFF2 خفّض حجم الخطوط من <bdi dir="ltr">1.2 MB</bdi> إلى <bdi dir="ltr">156 KB</bdi> دون فقدان للجودة.</li>
+                <li><strong>تقليم الذاكرة التلقائي:</strong> عند فقدان التركيز أو التصغير أو القفل، يطلب كنانة من نظام ويندوز تحرير الذاكرة غير المستخدمة فوراً، ليهبط استهلاك العمل في الخلفية إلى نحو <bdi dir="ltr">42 MB</bdi>.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section" id="bench-crypto">
+              <h2>سرعة التشفير</h2>
+              <ul class="doc-list">
+                <li>اشتقاق المفتاح عبر Argon2id (<bdi dir="ltr">64 MiB / 3 iter / 4 threads</bdi>) يعمل في مسار خلفي حتى لا تتجمد الواجهة، ويستغرق نحو <bdi dir="ltr">280ms - 450ms</bdi> على المعالجات الحديثة.</li>
+                <li>فك تشفير AES-256-GCM وقراءة مئات الحسابات يكتملان في أقل من <bdi dir="ltr">5ms</bdi>.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div data-lang-block="en" hidden>
+            <header class="doc-page-head">
+              <h1 class="page-title">Performance & Resource Benchmarks</h1>
+              <p class="page-lead">Documented memory footprint, bundle optimization, and cryptographic timings in Kinana.</p>
+            </header>
+
+            <section class="doc-section" data-doc-id="bench-arch">
+              <h2>Architecture Overview</h2>
+              <p>Kinana pairs a lightweight native Rust core with a Tauri presentation layer powered by the system webview (Edge WebView2 on Windows, WebKit on macOS, WebKitGTK on Linux), applying active memory trimming when idle or locked.</p>
+            </section>
+
+            <section class="doc-section" data-doc-id="bench-memory">
+              <h2>Memory Measurements (Windows 11 x86_64)</h2>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Application State</th><th>Total Working Set</th><th>Private Bytes</th><th>Description</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Background / Minimized / Locked</strong></td><td>42.27 MB</td><td>186.70 MB</td><td>Win32 working set trimming flushes inactive pages</td></tr>
+                    <tr><td><strong>Active Interface (Foreground)</strong></td><td>398.89 MB</td><td>220.23 MB</td><td>Full GPU composition and active DOM tree</td></tr>
+                    <tr><td><strong>Native Rust Core Process</strong></td><td>3.02 MB</td><td>8.48 MB</td><td>Isolated Rust logic cost without Webview overhead</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="doc-note-neutral">
+                <strong>Documentation Note:</strong> Figures match the project benchmark table for Windows 11 x86_64 (lazy service covers introduced in Kinana 0.1.1+). Exact hardware specs, capture date, release build tag during memory profiling, and measurement tool details are not specified in the upstream benchmark file.
+              </div>
+            </section>
+
+            <section class="doc-section" data-doc-id="bench-opt">
+              <h2>Optimization Strategies</h2>
+              <ul class="doc-list">
+                <li><strong>Lazy-Loaded Service Catalog:</strong> Isolating all 128 service cover profiles into a dynamic chunk (Kinana 0.1.1+) reduced the primary JS bundle from 1.25 MB down to 448 KB (a 64% reduction).</li>
+                <li><strong>WOFF2 Font Compression:</strong> Converting Thmanyah Sans from OTF to WOFF2 reduced font asset overhead from 1.2 MB down to 156 KB.</li>
+                <li><strong>Automatic Working Set Trimming:</strong> Minimizing or locking triggers Win32 working-set trimming, dropping background usage to ~42 MB.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section" data-doc-id="bench-crypto">
+              <h2>Cryptographic Performance</h2>
+              <ul class="doc-list">
+                <li>Argon2id derivation (<code class="doc-inline-code">64 MiB / 3 iter / 4 threads</code>) runs on a background thread and completes in roughly 280ms to 450ms on modern desktop CPUs.</li>
+                <li>AES-256-GCM symmetric decryption and JSON parsing finish in under 5ms for vaults with hundreds of credentials.</li>
+              </ul>
+            </section>
+          </div>
         </div>
-      </section>
-
-      <div class="container doc-container">
-        <section class="doc-section">
-          <h2>Architecture Overview</h2>
-          <p>Kinana pairs a lightweight native Rust core with a Tauri presentation layer powered by the system webview (Edge WebView2 on Windows, WebKit on macOS, WebKitGTK on Linux), applying active memory trimming when idle or locked.</p>
-        </section>
-
-        <section class="doc-section">
-          <h2>Memory Measurements (Windows 11 x86_64)</h2>
-          <div class="doc-table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr><th>Application State</th><th>Total Working Set</th><th>Private Bytes</th><th>Description</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Background / Minimized / Locked</strong></td><td>42.27 MB</td><td>186.70 MB</td><td>Win32 working set trimming flushes inactive pages</td></tr>
-                <tr><td><strong>Active Interface (Foreground)</strong></td><td>398.89 MB</td><td>220.23 MB</td><td>Full GPU composition and active DOM tree</td></tr>
-                <tr><td><strong>Native Rust Core Process</strong></td><td>3.02 MB</td><td>8.48 MB</td><td>Isolated Rust logic cost without Webview overhead</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="doc-note-neutral">
-            <strong>Documentation Note:</strong> Figures match the project benchmark table for Windows 11 x86_64 (lazy service covers introduced in Kinana 0.1.1+). Exact hardware specs, capture date, release build tag during memory profiling, and measurement tool details are not specified in the upstream benchmark file.
-          </div>
-        </section>
-
-        <section class="doc-section">
-          <h2>Optimization Strategies</h2>
-          <ul class="doc-list">
-            <li><strong>Lazy-Loaded Service Catalog:</strong> Isolating all 128 service cover profiles into a dynamic chunk (Kinana 0.1.1+) reduced the primary JS bundle from 1.25 MB down to 448 KB (a 64% reduction).</li>
-            <li><strong>WOFF2 Font Compression:</strong> Converting Thmanyah Sans from OTF to WOFF2 reduced font asset overhead from 1.2 MB down to 156 KB.</li>
-            <li><strong>Automatic Working Set Trimming:</strong> Minimizing or locking triggers Win32 working-set trimming, dropping background usage to ~42 MB.</li>
-          </ul>
-        </section>
-
-        <section class="doc-section">
-          <h2>Cryptographic Performance</h2>
-          <ul class="doc-list">
-            <li>Argon2id derivation (<code class="doc-inline-code">64 MiB / 3 iter / 4 threads</code>) runs on a background thread and completes in roughly 280ms to 450ms on modern desktop CPUs.</li>
-            <li>AES-256-GCM symmetric decryption and JSON parsing finish in under 5ms for vaults with hundreds of credentials.</li>
-          </ul>
-        </section>
       </div>
     </div>
   </main>

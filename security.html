@@ -101,7 +101,7 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="./index.html#features" data-i18n="nav.features">المزايا</a>
       <a href="./security.html" class="nav-active" aria-current="page" data-i18n="nav.security">الأمان</a>
-      <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
+      <a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
       <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
         <span data-i18n="nav.github">المستودع على GitHub</span>
@@ -111,151 +111,165 @@
   </header>
 
   <main id="main-content" class="subpage-main">
-    <div data-lang-block="ar">
-      <section class="page-header">
-        <div class="container doc-container">
-          <h1 class="page-title">بنية الأمان ونموذج الحماية</h1>
-          <p class="page-lead">تفاصيل التصميم التشفيري وضمانات الحماية المحلية داخل تطبيق كنانة وحدودها العملية.</p>
-        </div>
-      </section>
-
-      <div class="container doc-container">
-        <section class="doc-section">
-          <h2>1. المبادئ الأساسية</h2>
-          <ul class="doc-list">
-            <li><strong>بلا سحابة وبلا شبكة:</strong> لا يتصل التطبيق بأي خادم خارجي ولا يضم أدوات تحليلات، ولا يفتح أي منفذ استماع أو طلب HTTP/HTTPS.</li>
-            <li><strong>تشفير محلي بالكامل:</strong> كل عمليات اشتقاق المفاتيح والتشفير وفك التشفير تتم داخل ذاكرة جهازك فقط.</li>
-            <li><strong>حماية متعددة الطبقات:</strong> من مسح الذاكرة إلى سجل المعاملات الذري والتشفير المصادق عليه لمنع التسريب أو العبث.</li>
-          </ul>
-        </section>
-
-        <section class="doc-section">
-          <h2>2. التصميم التشفيري</h2>
-          <h3>اشتقاق المفتاح عبر Argon2id</h3>
-          <p>يعتمد كنانة على خوارزمية <code class="doc-inline-code">Argon2id</code> (RFC 9106) لاشتقاق مفتاح تشفير بطول 256 بت من كلمة المرور الرئيسية:</p>
-          <ul class="doc-list">
-            <li><strong>تكلفة الذاكرة:</strong> <bdi dir="ltr">64 MiB (65,536 KiB)</bdi></li>
-            <li><strong>عدد الدورات:</strong> 3 دورات</li>
-            <li><strong>التوازي:</strong> 4 مسارات</li>
-            <li><strong>الملح العشوائي (Salt):</strong> 32 بايت مولدة عبر <code class="doc-inline-code">OsRng</code></li>
-          </ul>
-
-          <h3>التشفير المصادق عليه AES-256-GCM</h3>
-          <p>يتم تشفير محتوى الخزنة بمفتاح 256 بت، ورقم عشوائي (Nonce) بطول 96 بت يتجدد في كل عملية حفظ، ووسم مصادقة بطول 128 بت للتحقق من عدم تعديل البيانات.</p>
-
-          <h3>صيغة ملف الخزنة الثنائية (<code class="doc-inline-code">PORTVLT1</code>)</h3>
-          <div class="doc-table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr><th>الإزاحة</th><th>الطول</th><th>الحقل</th><th>الوصف</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>0</td><td>8 بايت</td><td><code class="doc-inline-code">PORTVLT1</code></td><td>التوقيع التعريفي للملف</td></tr>
-                <tr><td>8</td><td>2 بايت</td><td>الإصدار</td><td>رقم إصدار الصيغة (حالياً 1)</td></tr>
-                <tr><td>10</td><td>4 بايت</td><td><code class="doc-inline-code">m_cost</code></td><td>تكلفة ذاكرة Argon2 بالكيلوبايت</td></tr>
-                <tr><td>14</td><td>4 بايت</td><td><code class="doc-inline-code">t_cost</code></td><td>عدد الدورات</td></tr>
-                <tr><td>18</td><td>4 بايت</td><td><code class="doc-inline-code">p_cost</code></td><td>عدد المسارات</td></tr>
-                <tr><td>22</td><td>32 بايت</td><td>Salt</td><td>ملح اشتقاق المفتاح الرئيسي</td></tr>
-                <tr><td>54</td><td>12 بايت</td><td>Nonce</td><td>متجه التهيئة العشوائي لتشفير AES-GCM</td></tr>
-                <tr><td>66</td><td>متغير</td><td>النص المشفر + الوسم</td><td>بيانات الخزنة المشفرة متبوعة بوسم تحقق 16 بايت</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>تُمرّر الترويسة الكاملة (66 بايت) كبيانات مصادق عليها إضافية (<code class="doc-inline-code">AAD</code>) داخل AES-256-GCM، بحيث يفشل فك التشفير فوراً عند أي تعديل على المعاملات أو الملح.</p>
-        </section>
-
-        <section class="doc-section">
-          <h2>3. الاسترداد وسجل المعاملات ونظافة الذاكرة</h2>
-          <ul class="doc-list">
-            <li><strong>مفتاح استرداد الخزنة للطوارئ:</strong> يُولّد مفتاح عشوائي بطول 256 بت لفتح الخزنة إذا نسيت كلمة المرور الرئيسية (وهو منفصل تماماً عن رموز استرداد حسابات الخدمات 2FA)، ويبقى مقنّعاً (<code class="doc-inline-code">KN-••••</code>) حتى تطلب إظهاره أو نسخه.</li>
-            <li><strong>بدء خزنة جديدة:</strong> عند فقدان كلمة المرور الرئيسية ومفتاح استرداد الخزنة معاً، يتيح التطبيق حذف الخزنة المحلية المقفلة بعد كتابة <code class="doc-inline-code">RESET</code> بالأحرف الكبيرة دون مساس بالنسخ الاحتياطية الخارجية (<code class="doc-inline-code">.dat</code>).</li>
-            <li><strong>سجل المعاملات الذري:</strong> يحفظ التطبيق ملف سجل (<code class="doc-inline-code">.journal</code>) ونسختي أمان (<code class="doc-inline-code">.vbak</code> و<code class="doc-inline-code">.rbak</code>) للتراجع التلقائي عند انقطاع الكهرباء.</li>
-            <li><strong>نظافة الذاكرة:</strong> جميع المفاتيح والنصوص الحساسة تستخدم <code class="doc-inline-code">Zeroize</code> لمسح الذاكرة عند القفل، مع تقليم ذاكرة Win32 على ويندوز.</li>
-          </ul>
-        </section>
-
-        <section class="doc-section">
-          <h2>4. مخزن النظام، الحافظة، وحدود الحماية</h2>
-          <ul class="doc-list">
-            <li><strong>الفتح التلقائي (اختياري):</strong> معطل افتراضياً. عند تفعيله يُحفظ الرمز في Windows Credential Manager (محمياً بـ DPAPI) أو Freedesktop Secret Service على لينكس (غير متاح على ماك). يمكن لأي تطبيق يعمل بصلاحيات حساب المستخدم نفسه قراءة بيانات اعتماد الجلسة على النظام، لذا يُنصح بتركه معطلاً على الأجهزة المشتركة.</li>
-            <li><strong>حماية الحافظة:</strong> تُفرغ الحافظة بعد نحو 15 ثانية على كل الأنظمة. على ويندوز يُسجّل التطبيق علامات استبعاد الأسرار من سجل Win+V والمزامنة السحابية (دون إمكانية إلزام تطبيقات الطرف الثالث التي تتجاهل هذه العلامات). على لينكس، برامج تاريخ الحافظة المستقلة مثل CopyQ أو GPaste تلتقط النسخ بشكل منفصل ما لم تُستثنَ.</li>
-            <li><strong>حدود التهديد:</strong> يحمي كنانة بقوة من سرقة الجهاز، وفحص القرص، والتخمين، والعبث بالملفات؛ لكنه لا يستطيع حماية نظام مصاب ببرمجيات تجسس أو صلاحيات مدير مخترقة أثناء فتح الخزنة.</li>
-          </ul>
-        </section>
+    <div class="container doc-shell-wrap">
+      <div class="doc-mobile-bar">
+        <button type="button" class="doc-mobile-toggle" id="doc-mobile-toggle" aria-expanded="false" aria-controls="doc-sidebar-panel">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span data-i18n="docs.mobileNavBtn">المستندات والأقسام</span>
+          <svg class="icon-sm doc-mobile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
       </div>
-    </div>
 
-    <div data-lang-block="en" hidden>
-      <section class="page-header">
-        <div class="container doc-container">
-          <h1 class="page-title">Security Architecture & Threat Model</h1>
-          <p class="page-lead">Cryptographic layout, memory hygiene, and operational boundaries behind Kinana.</p>
-        </div>
-      </section>
+      <div class="doc-shell">
+        <aside class="doc-sidebar" id="doc-sidebar-panel" aria-label="قائمة المستندات والأقسام">
+          <nav id="doc-sidebar-nav" aria-label="التنقل داخل المستندات"></nav>
+        </aside>
 
-      <div class="container doc-container">
-        <section class="doc-section">
-          <h2>1. Core Principles</h2>
-          <ul class="doc-list">
-            <li><strong>Zero Cloud & Zero Network Activity:</strong> Kinana opens zero network listeners and sends zero outbound HTTP/HTTPS requests, telemetry, or analytics.</li>
-            <li><strong>Local-Only Cryptography:</strong> Key derivation, encryption, and decryption run strictly in local memory on your machine.</li>
-            <li><strong>Defense in Depth:</strong> Memory zeroization, write-ahead journaling, and AAD-authenticated encryption protect against leakage and tampering.</li>
-          </ul>
-        </section>
+        <div class="doc-article">
+          <div data-lang-block="ar">
+            <header class="doc-page-head">
+              <h1 class="page-title">بنية الأمان ونموذج الحماية</h1>
+              <p class="page-lead">تفاصيل التصميم التشفيري وضمانات الحماية المحلية داخل تطبيق كنانة وحدودها العملية.</p>
+            </header>
 
-        <section class="doc-section">
-          <h2>2. Cryptographic Architecture</h2>
-          <h3>Key Derivation (Argon2id)</h3>
-          <p>Kinana uses <code class="doc-inline-code">Argon2id</code> (RFC 9106) to derive 256-bit keys from master passwords:</p>
-          <ul class="doc-list">
-            <li><strong>Memory Cost:</strong> 64 MiB (65,536 KiB)</li>
-            <li><strong>Time Cost:</strong> 3 iterations</li>
-            <li><strong>Parallelism:</strong> 4 threads</li>
-            <li><strong>Salt:</strong> 32 bytes generated via <code class="doc-inline-code">OsRng</code></li>
-          </ul>
+            <section class="doc-section" id="sec-principles">
+              <h2>1. المبادئ الأساسية</h2>
+              <ul class="doc-list">
+                <li><strong>بلا سحابة وبلا شبكة:</strong> لا يتصل التطبيق بأي خادم خارجي ولا يضم أدوات تحليلات، ولا يفتح أي منفذ استماع أو طلب HTTP/HTTPS.</li>
+                <li><strong>تشفير محلي بالكامل:</strong> كل عمليات اشتقاق المفاتيح والتشفير وفك التشفير تتم داخل ذاكرة جهازك فقط.</li>
+                <li><strong>حماية متعددة الطبقات:</strong> من مسح الذاكرة إلى سجل المعاملات الذري والتشفير المصادق عليه لمنع التسريب أو العبث.</li>
+              </ul>
+            </section>
 
-          <h3>Authenticated Encryption (AES-256-GCM)</h3>
-          <p>Vault payloads use 256-bit keys, a fresh 96-bit CSPRNG nonce per save operation, and a 128-bit authentication tag verifying data integrity.</p>
+            <section class="doc-section" id="sec-crypto">
+              <h2>2. التصميم التشفيري</h2>
+              <h3 id="sec-argon2">اشتقاق المفتاح عبر Argon2id</h3>
+              <p>يعتمد كنانة على خوارزمية <code class="doc-inline-code">Argon2id</code> (RFC 9106) لاشتقاق مفتاح تشفير بطول 256 بت من كلمة المرور الرئيسية:</p>
+              <ul class="doc-list">
+                <li><strong>تكلفة الذاكرة:</strong> <bdi dir="ltr">64 MiB (65,536 KiB)</bdi></li>
+                <li><strong>عدد الدورات:</strong> 3 دورات</li>
+                <li><strong>التوازي:</strong> 4 مسارات</li>
+                <li><strong>الملح العشوائي (Salt):</strong> 32 بايت مولدة عبر <code class="doc-inline-code">OsRng</code></li>
+              </ul>
 
-          <h3>Binary Vault Format (<code class="doc-inline-code">PORTVLT1</code>)</h3>
-          <div class="doc-table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr><th>Offset</th><th>Length</th><th>Field</th><th>Description</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>0</td><td>8 bytes</td><td>Magic Bytes</td><td>ASCII <code class="doc-inline-code">PORTVLT1</code></td></tr>
-                <tr><td>8</td><td>2 bytes</td><td>Version</td><td>Unsigned 16-bit integer (currently 1)</td></tr>
-                <tr><td>10</td><td>4 bytes</td><td><code class="doc-inline-code">m_cost</code></td><td>Argon2 memory cost in KiB</td></tr>
-                <tr><td>14</td><td>4 bytes</td><td><code class="doc-inline-code">t_cost</code></td><td>Argon2 iterations</td></tr>
-                <tr><td>18</td><td>4 bytes</td><td><code class="doc-inline-code">p_cost</code></td><td>Argon2 threads</td></tr>
-                <tr><td>22</td><td>32 bytes</td><td>Salt</td><td>Cryptographic key derivation salt</td></tr>
-                <tr><td>54</td><td>12 bytes</td><td>Nonce</td><td>AES-GCM 96-bit initialization vector</td></tr>
-                <tr><td>66</td><td>Variable</td><td>Ciphertext + Tag</td><td>Encrypted payload with 16-byte auth tag</td></tr>
-              </tbody>
-            </table>
+              <h3 id="sec-aes">التشفير المصادق عليه AES-256-GCM</h3>
+              <p>يتم تشفير محتوى الخزنة بمفتاح 256 بت، ورقم عشوائي (Nonce) بطول 96 بت يتجدد في كل عملية حفظ، ووسم مصادقة بطول 128 بت للتحقق من عدم تعديل البيانات.</p>
+
+              <h3 id="sec-format">صيغة ملف الخزنة الثنائية (<code class="doc-inline-code">PORTVLT1</code>)</h3>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>الإزاحة</th><th>الطول</th><th>الحقل</th><th>الوصف</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>0</td><td>8 بايت</td><td><code class="doc-inline-code">PORTVLT1</code></td><td>التوقيع التعريفي للملف</td></tr>
+                    <tr><td>8</td><td>2 بايت</td><td>الإصدار</td><td>رقم إصدار الصيغة (حالياً 1)</td></tr>
+                    <tr><td>10</td><td>4 بايت</td><td><code class="doc-inline-code">m_cost</code></td><td>تكلفة ذاكرة Argon2 بالكيلوبايت</td></tr>
+                    <tr><td>14</td><td>4 بايت</td><td><code class="doc-inline-code">t_cost</code></td><td>عدد الدورات</td></tr>
+                    <tr><td>18</td><td>4 بايت</td><td><code class="doc-inline-code">p_cost</code></td><td>عدد المسارات</td></tr>
+                    <tr><td>22</td><td>32 بايت</td><td>Salt</td><td>ملح اشتقاق المفتاح الرئيسي</td></tr>
+                    <tr><td>54</td><td>12 بايت</td><td>Nonce</td><td>متجه التهيئة العشوائي لتشفير AES-GCM</td></tr>
+                    <tr><td>66</td><td>متغير</td><td>النص المشفر + الوسم</td><td>بيانات الخزنة المشفرة متبوعة بوسم تحقق 16 بايت</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>تُمرّر الترويسة الكاملة (66 بايت) كبيانات مصادق عليها إضافية (<code class="doc-inline-code">AAD</code>) داخل AES-256-GCM، بحيث يفشل فك التشفير فوراً عند أي تعديل على المعاملات أو الملح.</p>
+            </section>
+
+            <section class="doc-section" id="sec-recovery">
+              <h2>3. الاسترداد وسجل المعاملات ونظافة الذاكرة</h2>
+              <ul class="doc-list">
+                <li><strong>مفتاح استرداد الخزنة للطوارئ:</strong> يُولّد مفتاح عشوائي بطول 256 بت لفتح الخزنة إذا نسيت كلمة المرور الرئيسية (وهو منفصل تماماً عن رموز استرداد حسابات الخدمات 2FA)، ويبقى مقنّعاً (<code class="doc-inline-code">KN-••••</code>) حتى تطلب إظهاره أو نسخه.</li>
+                <li><strong>بدء خزنة جديدة:</strong> عند فقدان كلمة المرور الرئيسية ومفتاح استرداد الخزنة معاً، يتيح التطبيق حذف الخزنة المحلية المقفلة بعد كتابة <code class="doc-inline-code">RESET</code> بالأحرف الكبيرة دون مساس بالنسخ الاحتياطية الخارجية (<code class="doc-inline-code">.dat</code>).</li>
+                <li><strong>سجل المعاملات الذري:</strong> يحفظ التطبيق ملف سجل (<code class="doc-inline-code">.journal</code>) ونسختي أمان (<code class="doc-inline-code">.vbak</code> و<code class="doc-inline-code">.rbak</code>) للتراجع التلقائي عند انقطاع الكهرباء.</li>
+                <li><strong>نظافة الذاكرة:</strong> جميع المفاتيح والنصوص الحساسة تستخدم <code class="doc-inline-code">Zeroize</code> لمسح الذاكرة عند القفل، مع تقليم ذاكرة Win32 على ويندوز.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section" id="sec-boundaries">
+              <h2>4. مخزن النظام، الحافظة، وحدود الحماية</h2>
+              <ul class="doc-list">
+                <li><strong>الفتح التلقائي (اختياري):</strong> معطل افتراضياً. عند تفعيله يُحفظ الرمز في Windows Credential Manager (محمياً بـ DPAPI) أو Freedesktop Secret Service على لينكس (غير متاح على ماك). يمكن لأي تطبيق يعمل بصلاحيات حساب المستخدم نفسه قراءة بيانات اعتماد الجلسة على النظام، لذا يُنصح بتركه معطلاً على الأجهزة المشتركة.</li>
+                <li><strong>حماية الحافظة:</strong> تُفرغ الحافظة بعد نحو 15 ثانية على كل الأنظمة. على ويندوز يُسجّل التطبيق علامات استبعاد الأسرار من سجل Win+V والمزامنة السحابية (دون إمكانية إلزام تطبيقات الطرف الثالث التي تتجاهل هذه العلامات). على لينكس، برامج تاريخ الحافظة المستقلة مثل CopyQ أو GPaste تلتقط النسخ بشكل منفصل ما لم تُستثنَ.</li>
+                <li><strong>حدود التهديد:</strong> يحمي كنانة بقوة من سرقة الجهاز، وفحص القرص، والتخمين، والعبث بالملفات؛ لكنه لا يستطيع حماية نظام مصاب ببرمجيات تجسس أو صلاحيات مدير مخترقة أثناء فتح الخزنة.</li>
+              </ul>
+            </section>
           </div>
-          <p>The entire 66-byte header is passed as Additional Authenticated Data (<code class="doc-inline-code">AAD</code>) to AES-256-GCM so any tampering with header parameters or salt causes verification to fail immediately.</p>
-        </section>
 
-        <section class="doc-section">
-          <h2>3. Recovery, Journaling & Memory Hygiene</h2>
-          <ul class="doc-list">
-            <li><strong>Vault Emergency Recovery Key:</strong> Generated as an independent 256-bit key to unlock Kinana if you forget your master password (distinct from per-account 2FA recovery codes). Kept masked (<code class="doc-inline-code">KN-••••</code>) until explicitly revealed or copied.</li>
-            <li><strong>Start a New Vault:</strong> If both master password and vault recovery key are lost, typing <code class="doc-inline-code">RESET</code> purges the locked local vault without touching external <code class="doc-inline-code">.dat</code> backups.</li>
-            <li><strong>Crash-Safe Journal:</strong> Atomic <code class="doc-inline-code">.journal</code> logs and <code class="doc-inline-code">.vbak</code> / <code class="doc-inline-code">.rbak</code> snapshots roll back interrupted writes automatically.</li>
-            <li><strong>Zeroize & Memory Trimming:</strong> Rust <code class="doc-inline-code">Zeroize</code> overwrites sensitive buffers on lock/drop, paired with Win32 working-set trimming on Windows.</li>
-          </ul>
-        </section>
+          <div data-lang-block="en" hidden>
+            <header class="doc-page-head">
+              <h1 class="page-title">Security Architecture & Threat Model</h1>
+              <p class="page-lead">Cryptographic layout, memory hygiene, and operational boundaries behind Kinana.</p>
+            </header>
 
-        <section class="doc-section">
-          <h2>4. Platform Credentials, Clipboard & Threat Boundaries</h2>
-          <ul class="doc-list">
-            <li><strong>Optional Auto-Unlock:</strong> Off by default. Uses DPAPI-backed Windows Credential Manager on Windows and <code class="doc-inline-code">org.freedesktop.secrets</code> on Linux (disabled on macOS). Because processes running under the same OS user session may read credential store entries, keep Auto-Unlock disabled on shared accounts.</li>
-            <li><strong>Clipboard Scrubbing:</strong> Clears copied secrets after ~15 seconds across platforms and registers Windows Win+V/cloud clipboard exclusion flags (third-party utilities may ignore these flags). On Linux, standalone clipboard daemons like CopyQ or GPaste require their own exclusion rules.</li>
-            <li><strong>Threat Boundaries:</strong> Strongly protects against stolen devices, disk inspection, brute-force attacks, and file tampering. Cannot defend against active keyloggers or compromised root/admin OS sessions while unlocked.</li>
-          </ul>
-        </section>
+            <section class="doc-section" data-doc-id="sec-principles">
+              <h2>1. Core Principles</h2>
+              <ul class="doc-list">
+                <li><strong>Zero Cloud & Zero Network Activity:</strong> Kinana opens zero network listeners and sends zero outbound HTTP/HTTPS requests, telemetry, or analytics.</li>
+                <li><strong>Local-Only Cryptography:</strong> Key derivation, encryption, and decryption run strictly in local memory on your machine.</li>
+                <li><strong>Defense in Depth:</strong> Memory zeroization, write-ahead journaling, and AAD-authenticated encryption protect against leakage and tampering.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section" data-doc-id="sec-crypto">
+              <h2>2. Cryptographic Architecture</h2>
+              <h3 data-doc-id="sec-argon2">Key Derivation (Argon2id)</h3>
+              <p>Kinana uses <code class="doc-inline-code">Argon2id</code> (RFC 9106) to derive 256-bit keys from master passwords:</p>
+              <ul class="doc-list">
+                <li><strong>Memory Cost:</strong> 64 MiB (65,536 KiB)</li>
+                <li><strong>Time Cost:</strong> 3 iterations</li>
+                <li><strong>Parallelism:</strong> 4 threads</li>
+                <li><strong>Salt:</strong> 32 bytes generated via <code class="doc-inline-code">OsRng</code></li>
+              </ul>
+
+              <h3 data-doc-id="sec-aes">Authenticated Encryption (AES-256-GCM)</h3>
+              <p>Vault payloads use 256-bit keys, a fresh 96-bit CSPRNG nonce per save operation, and a 128-bit authentication tag verifying data integrity.</p>
+
+              <h3 data-doc-id="sec-format">Binary Vault Format (<code class="doc-inline-code">PORTVLT1</code>)</h3>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Offset</th><th>Length</th><th>Field</th><th>Description</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>0</td><td>8 bytes</td><td>Magic Bytes</td><td>ASCII <code class="doc-inline-code">PORTVLT1</code></td></tr>
+                    <tr><td>8</td><td>2 bytes</td><td>Version</td><td>Unsigned 16-bit integer (currently 1)</td></tr>
+                    <tr><td>10</td><td>4 bytes</td><td><code class="doc-inline-code">m_cost</code></td><td>Argon2 memory cost in KiB</td></tr>
+                    <tr><td>14</td><td>4 bytes</td><td><code class="doc-inline-code">t_cost</code></td><td>Argon2 iterations</td></tr>
+                    <tr><td>18</td><td>4 bytes</td><td><code class="doc-inline-code">p_cost</code></td><td>Argon2 threads</td></tr>
+                    <tr><td>22</td><td>32 bytes</td><td>Salt</td><td>Cryptographic key derivation salt</td></tr>
+                    <tr><td>54</td><td>12 bytes</td><td>Nonce</td><td>AES-GCM 96-bit initialization vector</td></tr>
+                    <tr><td>66</td><td>Variable</td><td>Ciphertext + Tag</td><td>Encrypted payload with 16-byte auth tag</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The entire 66-byte header is passed as Additional Authenticated Data (<code class="doc-inline-code">AAD</code>) to AES-256-GCM so any tampering with header parameters or salt causes verification to fail immediately.</p>
+            </section>
+
+            <section class="doc-section" data-doc-id="sec-recovery">
+              <h2>3. Recovery, Journaling & Memory Hygiene</h2>
+              <ul class="doc-list">
+                <li><strong>Vault Emergency Recovery Key:</strong> Generated as an independent 256-bit key to unlock Kinana if you forget your master password (distinct from per-account 2FA recovery codes). Kept masked (<code class="doc-inline-code">KN-••••</code>) until explicitly revealed or copied.</li>
+                <li><strong>Start a New Vault:</strong> If both master password and vault recovery key are lost, typing <code class="doc-inline-code">RESET</code> purges the locked local vault without touching external <code class="doc-inline-code">.dat</code> backups.</li>
+                <li><strong>Crash-Safe Journal:</strong> Atomic <code class="doc-inline-code">.journal</code> logs and <code class="doc-inline-code">.vbak</code> / <code class="doc-inline-code">.rbak</code> snapshots roll back interrupted writes automatically.</li>
+                <li><strong>Zeroize & Memory Trimming:</strong> Rust <code class="doc-inline-code">Zeroize</code> overwrites sensitive buffers on lock/drop, paired with Win32 working-set trimming on Windows.</li>
+              </ul>
+            </section>
+
+            <section class="doc-section" data-doc-id="sec-boundaries">
+              <h2>4. Platform Credentials, Clipboard & Threat Boundaries</h2>
+              <ul class="doc-list">
+                <li><strong>Optional Auto-Unlock:</strong> Off by default. Uses DPAPI-backed Windows Credential Manager on Windows and <code class="doc-inline-code">org.freedesktop.secrets</code> on Linux (disabled on macOS). Because processes running under the same OS user session may read credential store entries, keep Auto-Unlock disabled on shared accounts.</li>
+                <li><strong>Clipboard Scrubbing:</strong> Clears copied secrets after ~15 seconds across platforms and registers Windows Win+V/cloud clipboard exclusion flags (third-party utilities may ignore these flags). On Linux, standalone clipboard daemons like CopyQ or GPaste require their own exclusion rules.</li>
+                <li><strong>Threat Boundaries:</strong> Strongly protects against stolen devices, disk inspection, brute-force attacks, and file tampering. Cannot defend against active keyloggers or compromised root/admin OS sessions while unlocked.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
       </div>
     </div>
   </main>
