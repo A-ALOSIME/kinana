@@ -2,6 +2,7 @@ pub mod account_ops;
 pub mod benchmark;
 pub mod crypto;
 pub mod error;
+pub mod external_import;
 pub mod journal;
 pub mod models;
 pub mod storage;
