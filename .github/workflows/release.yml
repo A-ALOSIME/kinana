@@ -361,9 +361,9 @@ jobs:
             Kinana is an offline-first, local desktop password manager built with Rust, Tauri 2, and React. All sensitive data is encrypted locally using AES-256-GCM and Argon2id key derivation, with zero external server telemetry or cloud synchronization.
 
             #### What is New in This Release:
-            - External Password & Account Importer (CSV & JSON): Added secure, offline importing from browser and password manager exports with automatic format detection, smart service grouping and preset matching, case-insensitive deduplication, RAM-only plaintext secret handling, live search and status filters, sticky service headers, tri-state selection checkboxes, unified duplicate indicators, and an expandable preview modal.
-            - Desktop Keyboard Navigation & Shortcut Guide: Added cross-layout global shortcuts (`Ctrl/Cmd+F`, `1`, `2`, `T`, `Shift+S`, `=`, `-`, `0`, `N`, `F2`, `B`, `A`, `Delete`, `Esc`, `F11`, `,`, `E`, `O`, `I`, `Shift+O`, `L`), a clean full-width Keyboard Shortcuts Guide in Settings, unified dark tooltips displaying key bindings, and strict suppression of native browser and WebView accelerator shortcuts (`F3`, `F5`, `F7`, `F12`, `Ctrl/Cmd+R/P/S/U`).
-            - Responsive Desktop Grid & UI Polish: Expanded the vault card gallery for 1080p, 2K, and ultrawide screens while keeping proportional zoom scaling, refined toolbar search and floating selection controls, improved RTL Arabic glyph clearance and translations across all 22 supported languages, and resolved nested parentheses in localized credential-store notices.
+            - Native WebView2 Control Cleanup: Suppressed Microsoft Edge/WebView2's injected native password reveal and clear icons (`::-ms-reveal`, `::-ms-clear`) across all passcode and secret inputs so only Kinana's unified show/hide button appears.
+            - Localized Form Validation: Disabled native HTML5 English validation popups (`"Please fill out this field."`) across all 10 application forms and routed empty-field checks cleanly through Kinana's native localized feedback and field focus across all 22 languages.
+            - Notification Typography & Surface Polish: Updated floating toast details to use standard sans typography, natural Arabic/LTR word wrapping (`break-words` + `dir="auto"`), and clean opaque rounded surfaces.
 
             #### Download Options:
             - Windows (x64): `kinana-windows-x64-setup.exe` (NSIS Installer)

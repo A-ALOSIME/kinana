@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.20] - 2026-11-28
+
+### Fixed
+- **Suppress Native Browser Password Reveal Icons**: Hid WebView2/Microsoft Edge's injected `::-ms-reveal` and `::-ms-clear` password buttons (`ui/src/index.css`) so only Kinana's unified `SecretInput` toggle appears cleanly on dark password and PIN fields.
+- **Toast Notification Typography & Word Wrapping**: Replaced monospace `break-all` / forced-LTR inner boxes on `notification.detail` (`ui/src/App.tsx`) with native UI `font-sans`, natural word wrapping (`break-words`), automatic text direction (`dir="auto"`), and opaque rounded notification surfaces.
+- **Localized Form Validation Across All Forms**: Added `noValidate` to all 10 application forms (`ui/src/App.tsx`) to eliminate Chromium/WebView2's native English `"Please fill out this field."` popup bubbles, routing empty-field feedback cleanly through Kinana's localized notifications and inline errors across all 22 languages.
+
+---
+
 ## [0.1.19] - 2026-11-28
 
 ### Added
