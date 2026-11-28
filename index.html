@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>كنانة | خزنة كلمات المرور المحلية | Kinana</title>
-  <meta name="description" content="كنانة مدير كلمات مرور محلي وآمن لسطح المكتب مبني بـ Rust وTauri 2 وReact، بتشفير AES-256-GCM وArgon2id وبدون أي اتصال بالإنترنت." />
+  <meta name="description" content="احفظ كلمات مرورك وبطاقاتك البنكية مشفرةً على جهازك فقط. تطبيق مكتبي مجاني ومفتوح المصدر يعمل بدون إنترنت وبدون تتبع." />
   <link rel="icon" type="image/png" href="./assets/32x32.png" />
   <link rel="preload" href="./assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,9 +27,9 @@
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">تخطي إلى المحتوى</a>
 
   <header class="navbar" id="navbar" dir="ltr">
-    <nav class="container nav-inner" aria-label="Main navigation">
+    <nav class="container nav-inner" aria-label="التنقل الرئيسي">
       <div class="nav-start">
-        <a href="./index.html" class="brand" aria-label="Kinana Home">
+        <a href="./index.html" class="brand" aria-label="كنانة الرئيسية">
           <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 420" role="img" aria-hidden="true">
             <g fill="currentColor" shape-rendering="geometricPrecision">
               <g transform="translate(535.84 30.00) scale(0.59900166)">
@@ -53,8 +53,8 @@
 
       <ul class="nav-links">
         <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
-        <li><a href="#security" data-i18n="nav.security">الأمان</a></li>
-        <li><a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a></li>
+        <li><a href="./security.html" data-i18n="nav.security">الأمان</a></li>
+        <li><a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a></li>
         <li><a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
       </ul>
 
@@ -64,7 +64,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="gh-pill"
-          aria-label="A-ALOSIME/kinana on GitHub"
+          aria-label="مستودع كنانة على GitHub"
         >
           <svg class="icon-sm gh-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -76,12 +76,12 @@
           <span class="gh-stars-count" id="gh-stars-count">3</span>
         </a>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-opt active" data-set-lang="ar">AR</button>
-          <button type="button" class="lang-opt" data-set-lang="en">EN</button>
+        <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+          <button type="button" class="lang-opt active" data-set-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" class="lang-opt" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="تبديل المظهر الداكن والفاتح">
           <svg class="icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
@@ -90,7 +90,7 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="القائمة">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
@@ -100,9 +100,13 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="#features" data-i18n="nav.features">المزايا</a>
-      <a href="#security" data-i18n="nav.security">الأمان</a>
+      <a href="./security.html" data-i18n="nav.security">الأمان</a>
       <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
+      <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
+        <span data-i18n="nav.github">المستودع على GitHub</span>
+        <span class="pill-tag" id="drawer-stars-count">★ 3</span>
+      </a>
     </div>
   </header>
 
@@ -111,7 +115,7 @@
       <div class="container hero-container">
         <h1 class="hero-title" data-i18n="hero.title">خزنة كلمات مرور محلية. آمنة، سريعة، وبدون سحابة.</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          تطبيق مكتبي مفتوح المصدر مبني بـ Rust وTauri 2 وReact. يحفظ كلمات مرورك وبطاقاتك البنكية مشفرةً على جهازك فقط بتشفير AES-256-GCM وArgon2id، بدون خوادم وبدون تتبع.
+          احفظ كلمات مرورك وبطاقاتك البنكية مشفّرةً على جهازك. تطبيق مكتبي مجاني ومفتوح المصدر، يعمل بدون إنترنت وبدون تتبع.
         </p>
 
         <div class="hero-actions">
@@ -119,7 +123,7 @@
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span data-i18n="hero.downloadBtn">تنزيل التطبيق</span>
+            <span data-i18n="hero.downloadBtn">تنزيل كنانة</span>
           </a>
 
           <a
@@ -136,154 +140,217 @@
           </a>
         </div>
 
+        <p class="hero-platforms" data-i18n-html="hero.platforms">متاح لأنظمة <bdi dir="ltr">Windows · macOS · Linux</bdi></p>
+
         <p class="hero-meta" id="hero-release-meta">
-          <span class="status-dot" aria-hidden="true"></span><span id="hero-meta-text">الإصدار <bdi dir="ltr">v0.1.20</bdi> • مجاني ومفتوح المصدر برخصة MIT</span>
+          <span id="hero-meta-text">الإصدار <bdi dir="ltr">v0.1.20</bdi> · مجاني ومفتوح المصدر برخصة MIT</span>
         </p>
 
         <div class="showcase-shell">
           <figure class="app-frame hero-frame">
-            <button type="button" class="frame-zoom-trigger" id="hero-frame-zoom" aria-label="Enlarge screenshot">
+            <button type="button" class="frame-zoom-trigger" id="hero-frame-zoom" aria-label="تكبير لقطة الشاشة">
               <img
                 id="hero-screenshot-img"
                 data-shot-key="vault"
                 src="./assets/screenshots/vault-ar.png"
                 alt="لقطة شاشة حقيقية لخزنة كنانة تعرض شبكة الخدمات المحلية والعالمية"
                 width="1200"
-                height="800"
+                height="610"
                 loading="eager"
               />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="proof-strip" id="security" aria-label="Security and performance specifications">
-      <div class="container">
+    <section class="proof-strip" id="security" aria-label="Security and performance highlights">
+      <div class="container wide-container">
         <div class="proof-grid">
           <div class="proof-item">
             <div class="proof-val"><bdi dir="ltr">AES-256-GCM</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.aes">تشفير معتمد يحمي بيانات الخزنة وترويستها من أي عبث</div>
+            <div class="proof-lbl" data-i18n="proof.aes">تشفير مصادق عليه يحمي بيانات الخزنة من التلاعب</div>
           </div>
           <div class="proof-item">
             <div class="proof-val"><bdi dir="ltr">Argon2id</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.argon">اشتقاق مفاتيح بذاكرة 64 MiB يصعّب محاولات التخمين</div>
+            <div class="proof-lbl" data-i18n="proof.argon">اشتقاق مفاتيح بذاكرة 64 MiB يصعّب التخمين</div>
           </div>
           <div class="proof-item">
-            <div class="proof-val"><bdi dir="ltr">0</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.network">أي اتصال بالشبكة، لا تتبع، لا إعلانات، ولا رفع للسحابة</div>
+            <div class="proof-val" data-i18n="proof.zeroTitle">صفر اتصالات خارجية</div>
+            <div class="proof-lbl" data-i18n="proof.network">يعمل بدون خوادم أو تتبع أو مزامنة سحابية</div>
           </div>
           <div class="proof-item">
-            <div class="proof-val"><bdi dir="ltr">42.27 MB</bdi></div>
-            <div class="proof-lbl" data-i18n="proof.ram">حجم الذاكرة في الخلفية بفضل التحرير التلقائي على ويندوز</div>
+            <div class="proof-val" data-i18n="proof.ramVal">نحو 42 MB</div>
+            <div class="proof-lbl" data-i18n="proof.ram">في الخلفية على ويندوز</div>
           </div>
+        </div>
+        <div class="proof-actions">
+          <a href="./security.html" class="content-link" data-i18n="proof.securityLink">تفاصيل الأمان</a>
+          <a href="./benchmarks.html" class="content-link" data-i18n="proof.benchmarksLink">قياسات الأداء</a>
         </div>
       </div>
     </section>
 
     <section class="features-section" id="features">
-      <div class="container">
+      <div class="container wide-container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="features.heading">خصوصية كاملة على جهازك. سرعة ووضوح في كل تفصيل.</h2>
+          <h2 class="section-title" data-i18n="features.heading">سهولة في الاستخدام اليومي، وحماية لبياناتك على جهازك.</h2>
           <p class="section-lead" data-i18n="features.subheading">
-            واجهة مصممة للاستخدام اليومي، تدعم العربية من الأساس إلى جانب 21 لغة أخرى.
+            أدوات واضحة لإدارة الحسابات والبطاقات البنكية، تدعم العربية والإنجليزية و20 لغة أخرى محلياً.
           </p>
         </div>
 
         <article class="spotlight">
           <div class="spotlight-copy">
-            <h3 data-i18n="features.f1Title">كل حساباتك مرتبة وواضحة أمامك</h3>
+            <h3 data-i18n="features.f1Title">ترتيب الحسابات والبحث السريع</h3>
             <p data-i18n="features.f1Body">
-              رتّب حساباتك في بطاقات أنيقة تضم 128 خدمة جاهزة محلية وعالمية مثل أبشر ونفاذ وتوكلنا ومصرف الراجحي وGitHub، مع التبديل بين العرض الشبكي والقائمة، والتثبيت، والتكبير، وإعادة الترتيب بالسحب.
+              بدّل بين الشبكة وعرض القائمة المضغوط للوصول إلى حساباتك خلال لحظات، مع 128 خدمة جاهزة مثل أبشر ونفاذ وتوكلنا ومصرف الراجحي وGitHub.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f1Li1">استيراد مباشر لحساباتك من ملفات CSV وJSON بدون إنترنت</li>
-              <li data-i18n="features.f1Li2">فرز تلقائي للخدمات واكتشاف الحسابات المكررة قبل حفظها وتشفيرها</li>
-              <li data-i18n="features.f1Li3">بحث فوري واختصارات لوحة مفاتيح موحدة للعربية والإنجليزية</li>
+              <li data-i18n="features.f1Li1">تثبيت الخدمات المهمة وإعادة ترتيبها مع بحث فوري</li>
+              <li data-i18n="features.f1Li2">اختصارات لوحة مفاتيح موحدة تعمل بالعربية والإنجليزية</li>
             </ul>
           </div>
           <figure class="spotlight-media app-frame">
-            <button type="button" class="frame-zoom-trigger" data-shot-zoom="vault">
-              <img data-shot-key="vault" src="./assets/screenshots/vault-ar.png" alt="واجهة شبكة الخدمات في تطبيق كنانة" />
+            <button type="button" class="frame-zoom-trigger" data-shot-zoom="list" aria-label="تكبير لقطة الشاشة">
+              <img data-shot-key="list" src="./assets/screenshots/list-ar.png" alt="لقطة شاشة لعرض القائمة والبحث الفوري في تطبيق كنانة" width="1200" height="574" />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </article>
 
         <article class="spotlight spotlight-reverse">
           <div class="spotlight-copy">
-            <h3 data-i18n="features.f2Title">بطاقاتك البنكية بتحكم كامل وأمان أعلى</h3>
-            <p data-i18n="features.f2Body">
-              بطاقات دفع مخصصة تتعرف تلقائياً على مدى وVisa وMastercard، مع أزرار منفصلة للإظهار والنسخ لرقم البطاقة، ورمز الأمان CVV، والرقم السري PIN.
+            <h3 data-i18n="features.f2Title">استيراد حساباتك بدون اتصال بالإنترنت</h3>
+            <p data-i18n-html="features.f2Body">
+              انقل حساباتك من ملفات <bdi dir="ltr">CSV</bdi> و<bdi dir="ltr">JSON</bdi> المصدّرة من المتصفحات أو مديري كلمات المرور مع معاينة كاملة قبل حفظها.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f2Li1">تفريغ الحافظة تلقائياً بعد 15 ثانية على جميع الأنظمة</li>
-              <li data-i18n="features.f2Li2">منع تسجيل الأسرار المنسوخة في سجل الحافظة (Win+V) والمزامنة السحابية على ويندوز</li>
-              <li data-i18n="features.f2Li3">مسح المفاتيح الحساسة من الذاكرة فور قفل الخزنة أو إغلاقها</li>
+              <li data-i18n="features.f2Li1">تجميع تلقائي للحسابات تحت خدماتها المطابقة</li>
+              <li data-i18n="features.f2Li2">اكتشاف الحسابات المكررة لتفادي التكرار داخل الخزنة</li>
             </ul>
           </div>
-          <figure class="spotlight-media app-frame">
-            <button type="button" class="frame-zoom-trigger" data-shot-zoom="card">
-              <img data-shot-key="card" src="./assets/screenshots/card-ar.png" alt="عرض البطاقة المصرفية والحساب البنكي داخل كنانة" />
+          <figure class="spotlight-media spotlight-media-compact app-frame">
+            <button type="button" class="frame-zoom-trigger" data-shot-zoom="import" aria-label="تكبير لقطة الشاشة">
+              <img data-shot-key="import" src="./assets/screenshots/import-ar.png" alt="لقطة شاشة لنافذة استيراد الحسابات من ملفات CSV وJSON بدون إنترنت" width="920" height="780" />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </article>
 
         <article class="spotlight">
           <div class="spotlight-copy">
-            <h3 data-i18n="features.f3Title">مفاتيح الاسترداد وحفظ آمن ضد انقطاع الكهرباء</h3>
-            <p data-i18n="features.f3Body">
-              يعتمد كنانة على سجل عمليات ذري ونسخ احتياطية محلية تمنع تلف ملف الخزنة لو انقطع الجهاز فجأة، مع خانة واضحة لمفاتيح الاسترداد (2FA) لكل حساب.
+            <h3 data-i18n="features.f3Title">بطاقاتك البنكية ورموز استرداد الحسابات</h3>
+            <p data-i18n-html="features.f3Body">
+              بطاقات مخصصة تتعرف على مدى وVisa وMastercard، وحقل مستقل لرموز استرداد كل حساب (<bdi dir="ltr">2FA</bdi>)، مع أزرار منفصلة للإظهار والنسخ.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f3Li1">صيغة ملف مشفرة (PORTVLT1) تتحقق من سلامة البيانات قبل فك التشفير</li>
-              <li data-i18n="features.f3Li2">تصدير واستيراد نسخ احتياطية مشفرة بصيغة .dat لنقل بياناتك بين الأجهزة بأمان</li>
-              <li data-i18n="features.f3Li3">مفتاح استرداد طوارئ مقنّع لا يظهر على الشاشة إلا بطلبك</li>
+              <li data-i18n="features.f3Li1">تفريغ الحافظة تلقائياً بعد 15 ثانية على كل الأنظمة</li>
+              <li data-i18n-html="features.f3Li2">استبعاد الأسرار المنسوخة من سجل حافظة ويندوز (<bdi dir="ltr">Win+V</bdi>)</li>
             </ul>
           </div>
           <figure class="spotlight-media app-frame">
-            <button type="button" class="frame-zoom-trigger" data-shot-zoom="login">
-              <img data-shot-key="login" src="./assets/screenshots/login-ar.png" alt="تفاصيل الحساب ومفتاح الاسترداد الثنائي داخل كنانة" />
+            <button type="button" class="frame-zoom-trigger" data-shot-zoom="card" aria-label="تكبير لقطة الشاشة">
+              <img data-shot-key="card" src="./assets/screenshots/card-ar.png" alt="لقطة شاشة لبطاقة الدفع البنكية داخل تطبيق كنانة مع أزرار الإظهار والنسخ" width="856" height="412" />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </article>
 
         <article class="spotlight spotlight-reverse">
           <div class="spotlight-copy">
-            <h3 data-i18n="features.f4Title">قفل تلقائي ذكي وخيار الفتح بدون كلمة مرور</h3>
-            <p data-i18n="features.f4Body">
-              يقفل التطبيق الخزنة تلقائياً عند ترك الجهاز، ويتوقف المؤقت مؤقتاً أثناء كتابتك حتى لا يضيع عملك، مع إمكانية تفعيل الفتح السريع عبر مخزن النظام الآمن.
+            <h3 data-i18n="features.f4Title">النسخ الاحتياطي ونقل الخزنة واستردادها</h3>
+            <p data-i18n-html="features.f4Body">
+              صدّر نسخة مشفرة (<bdi dir="ltr">.dat</bdi>) لنقل خزنتك بين أجهزتك بدون سحابة، واحفظ مفتاح استرداد الخزنة للطوارئ تحسباً لنسيان كلمة المرور الرئيسية.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f4Li1">دعم أصيل لـ 22 لغة باتجاهين كاملين (من اليمين لليسار ومن اليسار لليمين)</li>
-              <li data-i18n="features.f4Li2">تحديد مدة القفل التلقائي من دقيقة إلى 60 دقيقة أو أي مدة تناسبك</li>
-              <li data-i18n="features.f4Li3">يعمل محلياً بالكامل بنواة Rust خفيفة بدون أي اعتماد على الإنترنت</li>
+              <li data-i18n-html="features.f4Li1">مفتاح استرداد خاص بفتح الخزنة منفصل عن رموز حسابات <bdi dir="ltr">2FA</bdi></li>
+              <li data-i18n="features.f4Li2">حفظ ذري يمنع تلف ملف الخزنة عند انقطاع الطاقة المفاجئ</li>
             </ul>
           </div>
-          <figure class="spotlight-media app-frame">
-            <button type="button" class="frame-zoom-trigger" data-shot-zoom="settings">
-              <img data-shot-key="settings" src="./assets/screenshots/settings-ar.png" alt="نافذة إعدادات الأمان واللغة والفتح التلقائي في كنانة" />
+          <figure class="spotlight-media spotlight-media-compact app-frame">
+            <button type="button" class="frame-zoom-trigger" data-shot-zoom="recovery" aria-label="تكبير لقطة الشاشة">
+              <img data-shot-key="recovery" src="./assets/screenshots/recovery-ar.png" alt="لقطة شاشة لقسم مفتاح استرداد الخزنة للطوارئ والنسخ الاحتياطي المشفر" width="736" height="638" />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </article>
 
         <article class="spotlight">
           <div class="spotlight-copy">
-            <h3 data-i18n="features.f5Title">بوابة قفل سريعة بمفتاح طوارئ واستيراد فوري</h3>
+            <h3 data-i18n="features.f5Title">القفل التلقائي وحماية الذاكرة</h3>
             <p data-i18n="features.f5Body">
-              شاشة دخول هادئة تفتح خزنتك خلال أجزاء من الثانية باستخدام Argon2id، وتتيح لك استيراد نسخة .dat أو استعادة الخزنة بمفتاح الطوارئ عند الحاجة.
+              تقفل الخزنة تلقائياً عند الخمول من دقيقة إلى 60 دقيقة وتفرغ المفاتيح الحساسة من الذاكرة، مع خيار الفتح السريع عبر مخزن النظام الآمن.
             </p>
             <ul class="feature-bullets">
-              <li data-i18n="features.f5Li1">إخفاء أيقونات المتصفح الافتراضية داخل حقول كلمات المرور</li>
-              <li data-i18n="features.f5Li2">تنبيهات تحقق مخصصة بكل لغة بدون رسائل المتصفح الإنجليزية</li>
-              <li data-i18n="features.f5Li3">خيار بدء خزنة جديدة محمياً بتأكيد كتابي لمنع الحذف بالخطأ</li>
+              <li data-i18n="features.f5Li1">يتوقف مؤقت القفل التلقائي أثناء كتابتك حتى لا يضيع عملك</li>
+              <li data-i18n="features.f5Li2">مسح فوري للمفاتيح من الذاكرة مع خيار فتح اختياري عبر مخزن النظام</li>
             </ul>
           </div>
-          <figure class="spotlight-media app-frame">
-            <button type="button" class="frame-zoom-trigger" data-shot-zoom="unlock">
-              <img data-shot-key="unlock" src="./assets/screenshots/unlock-ar.png" alt="شاشة القفل الرئيسية لتطبيق كنانة" />
+          <figure class="spotlight-media spotlight-media-compact app-frame">
+            <button type="button" class="frame-zoom-trigger" data-shot-zoom="settings" aria-label="تكبير لقطة الشاشة">
+              <img data-shot-key="settings" src="./assets/screenshots/settings-ar.png" alt="لقطة من واجهة التطبيق لإعدادات القفل التلقائي عند الخمول" width="736" height="321" />
+              <span class="zoom-cue" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="shot.zoomCue">تكبير</span>
+              </span>
             </button>
           </figure>
         </article>
+      </div>
+    </section>
+
+    <section class="start-section" id="start">
+      <div class="container wide-container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="start.heading">ابدأ بثلاث خطوات</h2>
+          <p class="section-lead" data-i18n="start.subheading">إعداد مباشر على جهازك بدون إنشاء حساب سحابي أو ربط بريد إلكتروني.</p>
+        </div>
+
+        <div class="start-grid">
+          <article class="start-card">
+            <span class="start-num" aria-hidden="true">1</span>
+            <h3 data-i18n="start.s1Title">نزّل التطبيق لنظامك</h3>
+            <p data-i18n-html="start.s1Body">اختر نسخة <bdi dir="ltr">Windows</bdi> أو <bdi dir="ltr">macOS</bdi> أو <bdi dir="ltr">Linux</bdi> من صفحة التنزيل.</p>
+          </article>
+          <article class="start-card">
+            <span class="start-num" aria-hidden="true">2</span>
+            <h3 data-i18n="start.s2Title">أنشئ خزنتك الرئيسية</h3>
+            <p data-i18n="start.s2Body">اختر كلمة مرور رئيسية قوية واحفظ مفتاح استرداد الخزنة في مكان آمن.</p>
+          </article>
+          <article class="start-card">
+            <span class="start-num" aria-hidden="true">3</span>
+            <h3 data-i18n="start.s3Title">أضف أو استورد حساباتك</h3>
+            <p data-i18n-html="start.s3Body">أضف حساباتك وبطاقاتك، أو استورد ملف <bdi dir="ltr">CSV/JSON</bdi> محلياً بدون إنترنت.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container closing-cta-inner">
+        <h2 class="closing-cta-title" data-i18n="cta.title">جاهز لتجربة خزنة محلية على جهازك؟</h2>
+        <p class="closing-cta-sub" data-i18n="cta.sub">نزّل أحدث إصدار مجاناً أو اطلع على تفاصيل التشفير الكاملة قبل البدء.</p>
+        <div class="hero-actions">
+          <a href="./downloads.html" class="btn btn-primary btn-lg" data-i18n="cta.download">تنزيل كنانة</a>
+          <a href="./security.html" class="btn btn-secondary btn-lg" data-i18n="cta.security">تفاصيل الأمان</a>
+        </div>
       </div>
     </section>
   </main>
@@ -319,8 +386,8 @@
           <div class="footer-col">
             <h4 data-i18n="footer.colDocs">المستندات</h4>
             <ul>
-              <li><a href="./security.html" data-i18n="footer.securityDoc">بنية الأمان</a></li>
-              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">اختبارات الأداء</a></li>
+              <li><a href="./security.html" data-i18n="footer.securityDoc">تفاصيل الأمان</a></li>
+              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">قياسات الأداء</a></li>
               <li><a href="./installation.html" data-i18n="footer.installDoc">دليل التثبيت</a></li>
             </ul>
           </div>
@@ -341,13 +408,14 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عارض لقطات الشاشة" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق عارض الصور">
       <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
     </button>
     <img id="lightbox-img" alt="" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
   <script src="./app.js"></script>

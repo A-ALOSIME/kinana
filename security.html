@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنية الأمان | كنانة | Kinana</title>
+  <title>بنية الأمان ونموذج الحماية | كنانة | Kinana</title>
   <meta name="description" content="تفاصيل التشفير المحلي في كنانة: Argon2id وAES-256-GCM وصيغة الخزنة PORTVLT1 ونموذج الحماية." />
   <link rel="icon" type="image/png" href="./assets/32x32.png" />
   <link rel="preload" href="./assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,9 +27,9 @@
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">تخطي إلى المحتوى</a>
 
   <header class="navbar" id="navbar" dir="ltr">
-    <nav class="container nav-inner" aria-label="Main navigation">
+    <nav class="container nav-inner" aria-label="التنقل الرئيسي">
       <div class="nav-start">
-        <a href="./index.html" class="brand" aria-label="Kinana Home">
+        <a href="./index.html" class="brand" aria-label="كنانة الرئيسية">
           <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 420" role="img" aria-hidden="true">
             <g fill="currentColor" shape-rendering="geometricPrecision">
               <g transform="translate(535.84 30.00) scale(0.59900166)">
@@ -53,8 +53,8 @@
 
       <ul class="nav-links">
         <li><a href="./index.html#features" data-i18n="nav.features">المزايا</a></li>
-        <li><a href="./index.html#security" data-i18n="nav.security">الأمان</a></li>
-        <li><a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a></li>
+        <li><a href="./security.html" class="nav-active" aria-current="page" data-i18n="nav.security">الأمان</a></li>
+        <li><a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a></li>
         <li><a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
       </ul>
 
@@ -64,7 +64,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="gh-pill"
-          aria-label="A-ALOSIME/kinana on GitHub"
+          aria-label="مستودع كنانة على GitHub"
         >
           <svg class="icon-sm gh-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -76,12 +76,12 @@
           <span class="gh-stars-count" id="gh-stars-count">3</span>
         </a>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-opt active" data-set-lang="ar">AR</button>
-          <button type="button" class="lang-opt" data-set-lang="en">EN</button>
+        <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+          <button type="button" class="lang-opt active" data-set-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" class="lang-opt" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="تبديل المظهر الداكن والفاتح">
           <svg class="icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
@@ -90,7 +90,7 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="القائمة">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
@@ -100,9 +100,13 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="./index.html#features" data-i18n="nav.features">المزايا</a>
-      <a href="./index.html#security" data-i18n="nav.security">الأمان</a>
+      <a href="./security.html" class="nav-active" aria-current="page" data-i18n="nav.security">الأمان</a>
       <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
+      <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
+        <span data-i18n="nav.github">المستودع على GitHub</span>
+        <span class="pill-tag" id="drawer-stars-count">★ 3</span>
+      </a>
     </div>
   </header>
 
@@ -111,7 +115,7 @@
       <section class="page-header">
         <div class="container doc-container">
           <h1 class="page-title">بنية الأمان ونموذج الحماية</h1>
-          <p class="page-lead">تفاصيل التصميم التشفيري وضمانات الحماية المحلية داخل تطبيق كنانة.</p>
+          <p class="page-lead">تفاصيل التصميم التشفيري وضمانات الحماية المحلية داخل تطبيق كنانة وحدودها العملية.</p>
         </div>
       </section>
 
@@ -121,7 +125,7 @@
           <ul class="doc-list">
             <li><strong>بلا سحابة وبلا شبكة:</strong> لا يتصل التطبيق بأي خادم خارجي ولا يضم أدوات تحليلات، ولا يفتح أي منفذ استماع أو طلب HTTP/HTTPS.</li>
             <li><strong>تشفير محلي بالكامل:</strong> كل عمليات اشتقاق المفاتيح والتشفير وفك التشفير تتم داخل ذاكرة جهازك فقط.</li>
-            <li><strong>حماية متعددة الطبقات:</strong> من مسح الذاكرة إلى سجل المعاملات الذري والتشفير المعتمد لمنع التسريب أو التلف.</li>
+            <li><strong>حماية متعددة الطبقات:</strong> من مسح الذاكرة إلى سجل المعاملات الذري والتشفير المصادق عليه لمنع التسريب أو العبث.</li>
           </ul>
         </section>
 
@@ -136,8 +140,8 @@
             <li><strong>الملح العشوائي (Salt):</strong> 32 بايت مولدة عبر <code class="doc-inline-code">OsRng</code></li>
           </ul>
 
-          <h3>التشفير المعتمد AES-256-GCM</h3>
-          <p>يتم تشفير محتوى الخزنة بمفتاح 256 بت، ورقم عشوائي (Nonce) بطول 96 بت يتجدد في كل عملية حفظ، ووسم مصادقة بطول 128 بت.</p>
+          <h3>التشفير المصادق عليه AES-256-GCM</h3>
+          <p>يتم تشفير محتوى الخزنة بمفتاح 256 بت، ورقم عشوائي (Nonce) بطول 96 بت يتجدد في كل عملية حفظ، ووسم مصادقة بطول 128 بت للتحقق من عدم تعديل البيانات.</p>
 
           <h3>صيغة ملف الخزنة الثنائية (<code class="doc-inline-code">PORTVLT1</code>)</h3>
           <div class="doc-table-wrap">
@@ -161,10 +165,10 @@
         </section>
 
         <section class="doc-section">
-          <h2>3. مفتاح الطوارئ وسجل المعاملات</h2>
+          <h2>3. الاسترداد وسجل المعاملات ونظافة الذاكرة</h2>
           <ul class="doc-list">
-            <li><strong>مفتاح استرداد الطوارئ:</strong> يُولّد مفتاح عشوائي بطول 256 بت عند إنشاء الخزنة، ويبقى مقنّعاً في الإعدادات (<code class="doc-inline-code">KN-••••</code>) حتى تطلب إظهاره أو نسخه.</li>
-            <li><strong>بدء خزنة جديدة:</strong> عند فقدان كلمة المرور والمفتاح معاً، يتيح التطبيق حذف الخزنة المحلية بعد كتابة <code class="doc-inline-code">RESET</code> بالأحرف الكبيرة دون مساس بالنسخ الاحتياطية الخارجية (<code class="doc-inline-code">.dat</code>).</li>
+            <li><strong>مفتاح استرداد الخزنة للطوارئ:</strong> يُولّد مفتاح عشوائي بطول 256 بت لفتح الخزنة إذا نسيت كلمة المرور الرئيسية (وهو منفصل تماماً عن رموز استرداد حسابات الخدمات 2FA)، ويبقى مقنّعاً (<code class="doc-inline-code">KN-••••</code>) حتى تطلب إظهاره أو نسخه.</li>
+            <li><strong>بدء خزنة جديدة:</strong> عند فقدان كلمة المرور الرئيسية ومفتاح استرداد الخزنة معاً، يتيح التطبيق حذف الخزنة المحلية المقفلة بعد كتابة <code class="doc-inline-code">RESET</code> بالأحرف الكبيرة دون مساس بالنسخ الاحتياطية الخارجية (<code class="doc-inline-code">.dat</code>).</li>
             <li><strong>سجل المعاملات الذري:</strong> يحفظ التطبيق ملف سجل (<code class="doc-inline-code">.journal</code>) ونسختي أمان (<code class="doc-inline-code">.vbak</code> و<code class="doc-inline-code">.rbak</code>) للتراجع التلقائي عند انقطاع الكهرباء.</li>
             <li><strong>نظافة الذاكرة:</strong> جميع المفاتيح والنصوص الحساسة تستخدم <code class="doc-inline-code">Zeroize</code> لمسح الذاكرة عند القفل، مع تقليم ذاكرة Win32 على ويندوز.</li>
           </ul>
@@ -173,8 +177,8 @@
         <section class="doc-section">
           <h2>4. مخزن النظام، الحافظة، وحدود الحماية</h2>
           <ul class="doc-list">
-            <li><strong>الفتح التلقائي (اختياري):</strong> معطل افتراضياً. عند تفعيله يُحفظ الرمز في Windows Credential Manager (محمياً بـ DPAPI) أو Freedesktop Secret Service على لينكس.</li>
-            <li><strong>حماية الحافظة:</strong> تُفرغ الحافظة بعد نحو 15 ثانية على كل الأنظمة. على ويندوز يُستبعد النص من سجل Win+V والمزامنة السحابية. على لينكس، برامج تاريخ الحافظة المستقلة مثل CopyQ أو GPaste تلتقط النسخ بشكل منفصل ما لم تُستثنَ.</li>
+            <li><strong>الفتح التلقائي (اختياري):</strong> معطل افتراضياً. عند تفعيله يُحفظ الرمز في Windows Credential Manager (محمياً بـ DPAPI) أو Freedesktop Secret Service على لينكس (غير متاح على ماك). يمكن لأي تطبيق يعمل بصلاحيات حساب المستخدم نفسه قراءة بيانات اعتماد الجلسة على النظام، لذا يُنصح بتركه معطلاً على الأجهزة المشتركة.</li>
+            <li><strong>حماية الحافظة:</strong> تُفرغ الحافظة بعد نحو 15 ثانية على كل الأنظمة. على ويندوز يُسجّل التطبيق علامات استبعاد الأسرار من سجل Win+V والمزامنة السحابية (دون إمكانية إلزام تطبيقات الطرف الثالث التي تتجاهل هذه العلامات). على لينكس، برامج تاريخ الحافظة المستقلة مثل CopyQ أو GPaste تلتقط النسخ بشكل منفصل ما لم تُستثنَ.</li>
             <li><strong>حدود التهديد:</strong> يحمي كنانة بقوة من سرقة الجهاز، وفحص القرص، والتخمين، والعبث بالملفات؛ لكنه لا يستطيع حماية نظام مصاب ببرمجيات تجسس أو صلاحيات مدير مخترقة أثناء فتح الخزنة.</li>
           </ul>
         </section>
@@ -185,7 +189,7 @@
       <section class="page-header">
         <div class="container doc-container">
           <h1 class="page-title">Security Architecture & Threat Model</h1>
-          <p class="page-lead">Cryptographic layout, memory hygiene, and operational guarantees behind Kinana.</p>
+          <p class="page-lead">Cryptographic layout, memory hygiene, and operational boundaries behind Kinana.</p>
         </div>
       </section>
 
@@ -194,8 +198,8 @@
           <h2>1. Core Principles</h2>
           <ul class="doc-list">
             <li><strong>Zero Cloud & Zero Network Activity:</strong> Kinana opens zero network listeners and sends zero outbound HTTP/HTTPS requests, telemetry, or analytics.</li>
-            <li><strong>Client-Side Cryptography:</strong> Key derivation, encryption, and decryption run strictly in local memory on your machine.</li>
-            <li><strong>Defense in Depth:</strong> Memory zeroization, write-ahead journaling, and AAD-authenticated encryption protect against leakage and corruption.</li>
+            <li><strong>Local-Only Cryptography:</strong> Key derivation, encryption, and decryption run strictly in local memory on your machine.</li>
+            <li><strong>Defense in Depth:</strong> Memory zeroization, write-ahead journaling, and AAD-authenticated encryption protect against leakage and tampering.</li>
           </ul>
         </section>
 
@@ -211,7 +215,7 @@
           </ul>
 
           <h3>Authenticated Encryption (AES-256-GCM)</h3>
-          <p>Vault payloads use 256-bit keys, a fresh 96-bit CSPRNG nonce per save operation, and a 128-bit authentication tag.</p>
+          <p>Vault payloads use 256-bit keys, a fresh 96-bit CSPRNG nonce per save operation, and a 128-bit authentication tag verifying data integrity.</p>
 
           <h3>Binary Vault Format (<code class="doc-inline-code">PORTVLT1</code>)</h3>
           <div class="doc-table-wrap">
@@ -237,8 +241,8 @@
         <section class="doc-section">
           <h2>3. Recovery, Journaling & Memory Hygiene</h2>
           <ul class="doc-list">
-            <li><strong>Emergency Recovery Key:</strong> Generated as an independent 256-bit key on vault creation and kept masked in Settings until explicitly revealed or copied.</li>
-            <li><strong>Start a New Vault:</strong> If both master password and recovery key are lost, typing <code class="doc-inline-code">RESET</code> purges the locked local vault without touching external <code class="doc-inline-code">.dat</code> backups.</li>
+            <li><strong>Vault Emergency Recovery Key:</strong> Generated as an independent 256-bit key to unlock Kinana if you forget your master password (distinct from per-account 2FA recovery codes). Kept masked (<code class="doc-inline-code">KN-••••</code>) until explicitly revealed or copied.</li>
+            <li><strong>Start a New Vault:</strong> If both master password and vault recovery key are lost, typing <code class="doc-inline-code">RESET</code> purges the locked local vault without touching external <code class="doc-inline-code">.dat</code> backups.</li>
             <li><strong>Crash-Safe Journal:</strong> Atomic <code class="doc-inline-code">.journal</code> logs and <code class="doc-inline-code">.vbak</code> / <code class="doc-inline-code">.rbak</code> snapshots roll back interrupted writes automatically.</li>
             <li><strong>Zeroize & Memory Trimming:</strong> Rust <code class="doc-inline-code">Zeroize</code> overwrites sensitive buffers on lock/drop, paired with Win32 working-set trimming on Windows.</li>
           </ul>
@@ -247,8 +251,8 @@
         <section class="doc-section">
           <h2>4. Platform Credentials, Clipboard & Threat Boundaries</h2>
           <ul class="doc-list">
-            <li><strong>Optional Auto-Unlock:</strong> Off by default. Uses DPAPI-backed Windows Credential Manager on Windows and <code class="doc-inline-code">org.freedesktop.secrets</code> on Linux (disabled on macOS).</li>
-            <li><strong>Clipboard Scrubbing:</strong> Clears copied secrets after ~15 seconds across platforms and registers Windows Win+V/cloud clipboard exclusion flags. On Linux, standalone clipboard daemons like CopyQ or GPaste require their own exclusion rules.</li>
+            <li><strong>Optional Auto-Unlock:</strong> Off by default. Uses DPAPI-backed Windows Credential Manager on Windows and <code class="doc-inline-code">org.freedesktop.secrets</code> on Linux (disabled on macOS). Because processes running under the same OS user session may read credential store entries, keep Auto-Unlock disabled on shared accounts.</li>
+            <li><strong>Clipboard Scrubbing:</strong> Clears copied secrets after ~15 seconds across platforms and registers Windows Win+V/cloud clipboard exclusion flags (third-party utilities may ignore these flags). On Linux, standalone clipboard daemons like CopyQ or GPaste require their own exclusion rules.</li>
             <li><strong>Threat Boundaries:</strong> Strongly protects against stolen devices, disk inspection, brute-force attacks, and file tampering. Cannot defend against active keyloggers or compromised root/admin OS sessions while unlocked.</li>
           </ul>
         </section>
@@ -287,8 +291,8 @@
           <div class="footer-col">
             <h4 data-i18n="footer.colDocs">المستندات</h4>
             <ul>
-              <li><a href="./security.html" data-i18n="footer.securityDoc">بنية الأمان</a></li>
-              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">اختبارات الأداء</a></li>
+              <li><a href="./security.html" data-i18n="footer.securityDoc">تفاصيل الأمان</a></li>
+              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">قياسات الأداء</a></li>
               <li><a href="./installation.html" data-i18n="footer.installDoc">دليل التثبيت</a></li>
             </ul>
           </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل التثبيت | كنانة | Kinana</title>
-  <meta name="description" content="خطوات تثبيت كنانة على ويندوز وماك ولينكس والتحقق من سلامة الملفات عبر SHA-256." />
+  <title>دليل التثبيت والتحقق | كنانة | Kinana</title>
+  <meta name="description" content="خطوات تثبيت كنانة على ويندوز وماك ولينكس وحل تنبيهات التثبيت والتحقق من البصمات." />
   <link rel="icon" type="image/png" href="./assets/32x32.png" />
   <link rel="preload" href="./assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,9 +27,9 @@
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">تخطي إلى المحتوى</a>
 
   <header class="navbar" id="navbar" dir="ltr">
-    <nav class="container nav-inner" aria-label="Main navigation">
+    <nav class="container nav-inner" aria-label="التنقل الرئيسي">
       <div class="nav-start">
-        <a href="./index.html" class="brand" aria-label="Kinana Home">
+        <a href="./index.html" class="brand" aria-label="كنانة الرئيسية">
           <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 420" role="img" aria-hidden="true">
             <g fill="currentColor" shape-rendering="geometricPrecision">
               <g transform="translate(535.84 30.00) scale(0.59900166)">
@@ -53,8 +53,8 @@
 
       <ul class="nav-links">
         <li><a href="./index.html#features" data-i18n="nav.features">المزايا</a></li>
-        <li><a href="./index.html#security" data-i18n="nav.security">الأمان</a></li>
-        <li><a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a></li>
+        <li><a href="./security.html" data-i18n="nav.security">الأمان</a></li>
+        <li><a href="./downloads.html" class="nav-download" data-i18n="nav.downloads">التنزيل</a></li>
         <li><a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
       </ul>
 
@@ -64,7 +64,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="gh-pill"
-          aria-label="A-ALOSIME/kinana on GitHub"
+          aria-label="مستودع كنانة على GitHub"
         >
           <svg class="icon-sm gh-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -76,12 +76,12 @@
           <span class="gh-stars-count" id="gh-stars-count">3</span>
         </a>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-opt active" data-set-lang="ar">AR</button>
-          <button type="button" class="lang-opt" data-set-lang="en">EN</button>
+        <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+          <button type="button" class="lang-opt active" data-set-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" class="lang-opt" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="تبديل المظهر الداكن والفاتح">
           <svg class="icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
@@ -90,7 +90,7 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="القائمة">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
@@ -100,9 +100,13 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="./index.html#features" data-i18n="nav.features">المزايا</a>
-      <a href="./index.html#security" data-i18n="nav.security">الأمان</a>
+      <a href="./security.html" data-i18n="nav.security">الأمان</a>
       <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
       <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
+      <a href="https://github.com/A-ALOSIME/kinana" target="_blank" rel="noopener noreferrer" class="drawer-gh-row">
+        <span data-i18n="nav.github">المستودع على GitHub</span>
+        <span class="pill-tag" id="drawer-stars-count">★ 3</span>
+      </a>
     </div>
   </header>
 
@@ -111,52 +115,65 @@
       <section class="page-header">
         <div class="container doc-container">
           <h1 class="page-title">دليل التثبيت والتحقق</h1>
-          <p class="page-lead">خطوات تثبيت كنانة على أنظمة ويندوز وماك ولينكس، والتحقق من سلامة الملفات عبر SHA-256.</p>
+          <p class="page-lead">خطوات التثبيت المعتادة على ويندوز وماك ولينكس، يليها التحقق من البصمات وحل التنبيهات عند الحاجة.</p>
         </div>
       </section>
 
       <div class="container doc-container">
         <section class="doc-section">
-          <h2>التثبيت على ويندوز</h2>
-          <ul class="doc-list">
-            <li><strong>المتطلبات:</strong> Windows 10 أو Windows 11 (نسخة 64 بت)، وWebView2 (يأتي مثبتاً مسبقاً أو يثبته المثبت تلقائياً).</li>
-            <li>حمّل <code class="doc-inline-code">kinana-windows-x64-setup.exe</code> من صفحة <a href="./downloads.html" class="text-link">التنزيل</a>.</li>
-            <li>تحقق من البصمة عبر PowerShell ومطابقتها مع <code class="doc-inline-code">SHA256SUMS.txt</code>:</li>
-          </ul>
-          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
-          <div class="doc-callout">
-            <strong>ملاحظة Windows SmartScreen:</strong> لأن الملفات التنفيذية لا تحمل شهادة توقيع تجارية مدفوعة، قد يظهر تنبيه "Windows protected your PC". بعد التأكد من مطابقة SHA-256 اختر <strong>More info</strong> ثم <strong>Run anyway</strong>، ولا تعطّل حماية النظام.
-          </div>
+          <h2>طريقة التثبيت على <bdi dir="ltr">Windows</bdi></h2>
+          <ol class="doc-ol">
+            <li><strong>المتطلبات:</strong> <bdi dir="ltr">Windows 10</bdi> أو <bdi dir="ltr">Windows 11</bdi> (64 بت). يتضمن <bdi dir="ltr">WebView2</bdi> مسبقاً أو يثبته المثبّت تلقائياً.</li>
+            <li>حمّل ملف <code class="doc-inline-code">kinana-windows-x64-setup.exe</code> من صفحة <a href="./downloads.html" class="text-link">التنزيل</a>.</li>
+            <li>شغّل ملف المثبت واتبع الخطوات المعتادة حتى يظهر التطبيق في قائمة ابدأ.</li>
+          </ol>
         </section>
 
         <section class="doc-section">
-          <h2>التثبيت على ماك (macOS)</h2>
-          <ul class="doc-list">
-            <li><strong>المتطلبات:</strong> macOS 10.15 أو أحدث (نسخة <code class="doc-inline-code">arm64.dmg</code> لمعالجات M1-M4 و<code class="doc-inline-code">x64.dmg</code> لمعالجات Intel).</li>
+          <h2>طريقة التثبيت على <bdi dir="ltr">macOS</bdi></h2>
+          <ol class="doc-ol">
+            <li><strong>المتطلبات:</strong> <bdi dir="ltr">macOS 10.15 (Catalina)</bdi> أو أحدث. اختر <code class="doc-inline-code">kinana-macos-arm64.dmg</code> لمعالجات <bdi dir="ltr">Apple Silicon</bdi> أو <code class="doc-inline-code">kinana-macos-x64.dmg</code> لمعالجات <bdi dir="ltr">Intel</bdi>.</li>
             <li>افتح ملف <code class="doc-inline-code">.dmg</code> واسحب أيقونة <strong>Kinana</strong> إلى مجلد <strong>Applications</strong>، ثم أخرج صورة القرص.</li>
-          </ul>
-          <div class="doc-callout">
-            <strong>مهم:</strong> لا تشغّل التطبيق من داخل نافذة <code class="doc-inline-code">.dmg</code> مباشرة لأن نظام القراءة فقط يؤدي لرسالة خطأ مضللة تفيد أن التطبيق تالف. شغّله من مجلد Applications بالضغط بالزر الأيمن ثم <strong>Open</strong>، أو عبر System Settings → Privacy & Security → Open Anyway.
+            <li>افتح التطبيق من مجلد Applications (بالضغط بالزر الأيمن ثم <strong>Open</strong> في أول تشغيل).</li>
+          </ol>
+          <div class="doc-note-neutral">
+            <strong>كيف أعرف نوع معالج جهازي؟</strong> افتح قائمة <strong>Apple</strong> أعلى الشاشة ثم اختر <strong>About This Mac</strong>: إذا ظهر بند <strong>Chip</strong> باسم <bdi dir="ltr">Apple M1/M2/M3...</bdi> فاختر نسخة <bdi dir="ltr">Apple Silicon</bdi>، وإذا ظهر بند <strong>Processor</strong> بمعالج <bdi dir="ltr">Intel</bdi> فاختر نسخة <bdi dir="ltr">Intel (x86_64)</bdi>.
           </div>
-          <p>يمكن للمستخدمين المتقدمين إزالة علامة الحجر عن حزمة التطبيق فقط عبر الطرفية:</p>
-          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+          <div class="doc-callout">
+            <strong>مهم:</strong> لا تشغّل التطبيق من داخل نافذة <code class="doc-inline-code">.dmg</code> مباشرة؛ نظام macOS يفرض وضع القراءة فقط هناك مما قد يظهر رسالة خطأ مضللة تفيد بتلف التطبيق. اسحبه إلى Applications أولاً دائماً.
+          </div>
         </section>
 
         <section class="doc-section">
-          <h2>التثبيت على لينكس (Linux)</h2>
-          <h3>حزم Debian وUbuntu (<code class="doc-inline-code">.deb</code>)</h3>
-          <p>تتطلب مكتبات <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (أو 4.0) و<code class="doc-inline-code">libayatana-appindicator3-1</code>، ويُنصح بالتثبيت عبر الطرفية (خاصة على Linux Mint لتجنب تعليق نافذة gdebi-gtk):</p>
+          <h2>طريقة التثبيت على <bdi dir="ltr">Linux</bdi></h2>
+          <h3>حزم Debian وUbuntu وLinux Mint (<code class="doc-inline-code">.deb</code>)</h3>
+          <p>تعتمد على <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (أو 4.0) و<code class="doc-inline-code">libayatana-appindicator3-1</code>، ويتم تثبيتها وجلب اعتمادياتها مباشرة عبر:</p>
           <code class="doc-code" dir="ltr">sudo apt install ./kinana-linux-x64.deb</code>
 
           <h3>النسخة المستقلة (<code class="doc-inline-code">.AppImage</code>)</h3>
-          <p>تعمل مباشرة على أغلب توزيعات 64 بت الحديثة بدون تثبيت (تحتاج <code class="doc-inline-code">libfuse2</code> على Ubuntu 22.04+):</p>
+          <p>تعمل مباشرة على أغلب توزيعات 64 بت الحديثة بدون تثبيت (تحتاج <code class="doc-inline-code">libfuse2</code> على <bdi dir="ltr">Ubuntu 22.04+</bdi>):</p>
           <code class="doc-code" dir="ltr">chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage</code>
         </section>
 
         <section class="doc-section">
-          <h2>أوامر التحقق من بصمة SHA-256</h2>
+          <h2>التحقق من الملفات</h2>
+          <p>للتأكد من سلامة الملفات ومطابقتها لبصمات الإصدار الرسمي في <code class="doc-inline-code">SHA256SUMS.txt</code>:</p>
+          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
           <code class="doc-code" dir="ltr">shasum -a 256 kinana-macos-arm64.dmg</code>
           <code class="doc-code" dir="ltr">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>مساعدة التثبيت</h2>
+          <h3>تنبيه Windows SmartScreen</h3>
+          <p>لأن المشروع مفتوح المصدر بدون شهادة توقيع تجارية مدفوعة، قد يظهر تنبيه "Windows protected your PC". بعد مطابقة بصمة SHA-256 اختر <strong>More info</strong> ثم <strong>Run anyway</strong> دون تعطيل حماية النظام.</p>
+
+          <h3>رسالة Gatekeeper على macOS</h3>
+          <p>إذا لم يكفِ خيار <strong>Open</strong> من قائمة السياق أو <em>System Settings → Privacy &amp; Security → Open Anyway</em> لأن الحزمة موزعة بتوقيع محلي (<bdi dir="ltr">ad-hoc</bdi>) دون توثيق Apple المدفوع، يمكن للمستخدمين المتقدمين إزالة سمة الحجر عن حزمة <strong>Kinana.app فقط</strong> بالأمر التالي عند تعذر الفتح (لا تعطل Gatekeeper للنظام كله):</p>
+          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+
+          <h3>توقف نافذة gdebi-gtk على Linux Mint</h3>
+          <p>قد تتوقف واجهة التثبيت الرسومية <code class="doc-inline-code">gdebi-gtk</code> في Linux Mint بسبب سلوك بالنظام نفسه؛ استخدم أمر <code class="doc-inline-code">sudo apt install ./kinana-linux-x64.deb</code> في الطرفية لتثبيت نظيف ومباشر.</p>
         </section>
       </div>
     </div>
@@ -165,52 +182,65 @@
       <section class="page-header">
         <div class="container doc-container">
           <h1 class="page-title">Installation & Verification Guide</h1>
-          <p class="page-lead">Step-by-step setup and SHA-256 verification across Windows, macOS, and Linux.</p>
+          <p class="page-lead">Standard setup steps for Windows, macOS, and Linux, followed by optional integrity verification and troubleshooting.</p>
         </div>
       </section>
 
       <div class="container doc-container">
         <section class="doc-section">
           <h2>Windows Installation</h2>
-          <ul class="doc-list">
-            <li><strong>Requirements:</strong> Windows 10 or Windows 11 (64-bit) with Edge WebView2 Runtime (auto-installed if missing).</li>
+          <ol class="doc-ol">
+            <li><strong>Requirements:</strong> Windows 10 or Windows 11 (64-bit). Edge WebView2 Runtime is installed automatically if missing.</li>
             <li>Download <code class="doc-inline-code">kinana-windows-x64-setup.exe</code> from the <a href="./downloads.html" class="text-link">Downloads</a> page.</li>
-            <li>Verify the SHA-256 checksum in PowerShell against <code class="doc-inline-code">SHA256SUMS.txt</code>:</li>
-          </ul>
-          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
-          <div class="doc-callout">
-            <strong>SmartScreen Notice:</strong> Because Kinana is an independent open-source project without a commercial code-signing certificate, Windows may show "Windows protected your PC". Verify the SHA-256 hash, then click <strong>More info</strong> followed by <strong>Run anyway</strong>. Never disable system antivirus protection.
-          </div>
+            <li>Double-click the installer and follow the setup wizard to install Kinana.</li>
+          </ol>
         </section>
 
         <section class="doc-section">
           <h2>macOS Installation</h2>
-          <ul class="doc-list">
-            <li><strong>Requirements:</strong> macOS 10.15+ (<code class="doc-inline-code">arm64.dmg</code> for Apple Silicon M1-M4, <code class="doc-inline-code">x64.dmg</code> for Intel).</li>
-            <li>Open the downloaded <code class="doc-inline-code">.dmg</code>, drag <strong>Kinana</strong> into <strong>Applications</strong>, then eject the disk image.</li>
-          </ul>
-          <div class="doc-callout">
-            <strong>Important:</strong> Never launch Kinana directly from inside the mounted read-only <code class="doc-inline-code">.dmg</code> window, as App Translocation triggers a misleading "damaged" dialog. Launch from Applications via right-click → <strong>Open</strong> or System Settings → Privacy & Security → Open Anyway.
+          <ol class="doc-ol">
+            <li><strong>Requirements:</strong> macOS 10.15 (Catalina) or later (<code class="doc-inline-code">arm64.dmg</code> for Apple Silicon, <code class="doc-inline-code">x64.dmg</code> for Intel).</li>
+            <li>Open the downloaded <code class="doc-inline-code">.dmg</code>, drag <strong>Kinana</strong> into <strong>Applications</strong>, and eject the disk image.</li>
+            <li>Launch Kinana from <strong>Applications</strong> (right-click and choose <strong>Open</strong> on first launch).</li>
+          </ol>
+          <div class="doc-note-neutral">
+            <strong>How do I check my Mac's processor?</strong> Open the <strong>Apple menu</strong> and click <strong>About This Mac</strong>: if it lists a <strong>Chip</strong> (such as Apple M1/M2/M3...), choose <strong>Apple Silicon</strong>; if it lists an <strong>Intel Processor</strong>, choose <strong>Intel (x86_64)</strong>.
           </div>
-          <p>Advanced users may clear the quarantine attribute on the Kinana bundle only:</p>
-          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+          <div class="doc-callout">
+            <strong>Important:</strong> Never launch Kinana directly from inside the mounted read-only <code class="doc-inline-code">.dmg</code> window. App Translocation on read-only images triggers a misleading "damaged" error dialog. Always copy to Applications first.
+          </div>
         </section>
 
         <section class="doc-section">
           <h2>Linux Installation</h2>
-          <h3>Debian & Ubuntu (<code class="doc-inline-code">.deb</code>)</h3>
-          <p>Requires <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (or 4.0) and <code class="doc-inline-code">libayatana-appindicator3-1</code>. Installing via terminal is recommended (and avoids upstream <code class="doc-inline-code">gdebi-gtk</code> hangs on Linux Mint):</p>
+          <h3>Debian, Ubuntu, and Linux Mint (<code class="doc-inline-code">.deb</code>)</h3>
+          <p>Requires <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (or 4.0) and <code class="doc-inline-code">libayatana-appindicator3-1</code>. Installing through terminal fetches dependencies automatically:</p>
           <code class="doc-code" dir="ltr">sudo apt install ./kinana-linux-x64.deb</code>
 
-          <h3>Universal Executable (<code class="doc-inline-code">.AppImage</code>)</h3>
-          <p>Runs on modern 64-bit distributions without installing (install <code class="doc-inline-code">libfuse2</code> on Ubuntu 22.04+ if needed):</p>
+          <h3>Universal AppImage (<code class="doc-inline-code">.AppImage</code>)</h3>
+          <p>Runs on most modern 64-bit distributions without installing (install <code class="doc-inline-code">libfuse2</code> on Ubuntu 22.04+ if prompted):</p>
           <code class="doc-code" dir="ltr">chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage</code>
         </section>
 
         <section class="doc-section">
-          <h2>SHA-256 Verification Commands</h2>
+          <h2>Verify Downloads</h2>
+          <p>Compare downloaded packages against official <code class="doc-inline-code">SHA256SUMS.txt</code> checksums:</p>
+          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
           <code class="doc-code" dir="ltr">shasum -a 256 kinana-macos-arm64.dmg</code>
           <code class="doc-code" dir="ltr">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>Installation Help</h2>
+          <h3>Windows SmartScreen Notice</h3>
+          <p>Because Kinana is currently distributed without a commercial code-signing certificate, Windows may display "Windows protected your PC". Verify the SHA-256 checksum, then choose <strong>More info → Run anyway</strong>. Never disable antivirus protection.</p>
+
+          <h3>macOS Gatekeeper Block</h3>
+          <p>Builds use ad-hoc signing without paid Apple notarization. If right-click <strong>Open</strong> or <em>System Settings → Privacy &amp; Security → Open Anyway</em> is still blocked, advanced users can clear the quarantine flag strictly from <strong>Kinana.app</strong> (never disable Gatekeeper globally):</p>
+          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+
+          <h3>Linux Mint gdebi-gtk Hang</h3>
+          <p>The graphical <code class="doc-inline-code">gdebi-gtk</code> installer on Mint can hang due to an upstream Mint issue; run <code class="doc-inline-code">sudo apt install ./kinana-linux-x64.deb</code> in terminal instead.</p>
         </section>
       </div>
     </div>
@@ -247,8 +277,8 @@
           <div class="footer-col">
             <h4 data-i18n="footer.colDocs">المستندات</h4>
             <ul>
-              <li><a href="./security.html" data-i18n="footer.securityDoc">بنية الأمان</a></li>
-              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">اختبارات الأداء</a></li>
+              <li><a href="./security.html" data-i18n="footer.securityDoc">تفاصيل الأمان</a></li>
+              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">قياسات الأداء</a></li>
               <li><a href="./installation.html" data-i18n="footer.installDoc">دليل التثبيت</a></li>
             </ul>
           </div>
