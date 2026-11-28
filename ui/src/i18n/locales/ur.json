@@ -115,19 +115,25 @@
     "selectionStart": "متعدد سروسز منتخب کریں اور حذف کریں",
     "showTitlesHide": "کارڈز پر سروس کے عنوان چھپائیں (سادہ ویو)",
     "showTitlesShow": "کارڈز پر ہمیشہ سروس کے عنوان دکھائیں",
-    "zoomOut": "زوم آؤٹ کریں (Ctrl + -)",
-    "zoomReset": "زوم ۱۰۰٪ پر ری سیٹ کریں (Ctrl + 0)",
-    "zoomIn": "زوم ان کریں (Ctrl + =)",
+    "zoomOut": "زوم آؤٹ کریں",
+    "zoomReset": "زوم ۱۰۰٪ پر ری سیٹ کریں",
+    "zoomIn": "زوم ان کریں",
     "addService": "نئی سروس یا ایپ شامل کریں",
     "exportVault": "اینکرپٹڈ والٹ بیک اپ ایکسپورٹ کریں (.dat)",
     "importVault": "فائل سے والٹ امپورٹ کریں (.dat)",
     "openVaultFolder": "والٹ فولڈر کھولیں",
     "settings": "سیکیورٹی اور والٹ ریکوری کی ترتیبات",
-    "lock": "لاک کریں"
+    "lock": "لاک کریں",
+    "searchServices": "سروسز تلاش کریں",
+    "searchPlaceholder": "سروس یا ایپ کے نام سے تلاش کریں...",
+    "searchEmptyTitle": "کوئی مماثل سروس نہیں ملی",
+    "searchEmptyHint": "کوئی دوسرا لفظ آزمائیں یا سرچ فلٹر صاف کریں۔",
+    "externalImport": "اکاؤنٹس امپورٹ کریں (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "نئی سروس شامل کریں",
-    "title": "ابھی تک کوئی سروس شامل نہیں کی گئی ہے"
+    "title": "ابھی تک کوئی سروس شامل نہیں کی گئی ہے",
+    "importExternalButton": "براؤزر یا پاس ورڈ مینیجر سے درآمد کریں"
   },
   "services": {
     "pinnedTooltip": "اوپر پن کیا گیا ہے",
@@ -158,7 +164,7 @@
       "deselectAll": "سب کو غیر منتخب کریں",
       "selectAll": "سب منتخب کریں",
       "deleteSelected": "منتخب کردہ حذف کریں ({{count}})",
-      "exitTooltip": "سلیکشن موڈ سے باہر نکلیں (Esc)"
+      "exitTooltip": "سلیکشن موڈ سے باہر نکلیں"
     }
   },
   "serviceDetail": {
@@ -356,11 +362,11 @@
     "descriptionSr": "سیکیورٹی اور والٹ ریکوری کی ترتیبات",
     "autoUnlock": {
       "title": "آٹو انلاک (ڈیفالٹ کے طور پر بغیر پاس ورڈ کے)",
-      "enabledDesc": "فعال: Kinana آپ کے او ایس کریڈینشل اسٹور ({{platform}}) کا استعمال کرتے ہوئے خودکار طور پر انلاک ہو جاتا ہے۔",
+      "enabledDesc": "فعال: Kinana خودکار طور پر {{platform}} کے ذریعے انلاک ہو جاتا ہے۔",
       "disabledDesc": "غیر فعال: Kinana شروع کرنے پر ہر بار آپ سے ماسٹر پاس ورڈ مانگا جائے گا۔",
       "enableButton": "آٹو انلاک فعال کریں",
       "disableButton": "آٹو انلاک غیر فعال کریں",
-      "keyringUnavailable": "سسٹم کریڈینشل اسٹور ({{platform}}) فی الحال دستیاب نہیں ہے۔",
+      "keyringUnavailable": "محفوظ مخزن {{platform}} فی الحال دستیاب نہیں ہے۔",
       "keyringUnavailableHintDefault": "براہ کرم یقینی بنائیں کہ کی رِنگ سروس (gnome-keyring یا kwallet) فعال ہے۔",
       "warningEnabled": "نوٹس: آپ کا ماسٹر پاس کوڈ مقامی طور پر {{platform}} میں محفوظ ہے۔",
       "warningDisabled": "آٹو انلاک فعال ہونے پر آپ کا پاس کوڈ {{platform}} میں محفوظ ہوتا ہے۔",
@@ -420,12 +426,48 @@
       "importButton": "فائل سے والٹ امپورٹ کریں",
       "openFolderButton": "والٹ فولڈر کھولیں",
       "exportSuccess": "اینکرپٹڈ والٹ بیک اپ کامیابی سے ایکسپورٹ ہو گیا:\n{{path}}",
-      "exportFailed": "والٹ ایکسپورٹ کرنے میں ناکامی"
+      "exportFailed": "والٹ ایکسپورٹ کرنے میں ناکامی",
+      "importExternalButton": "اکاؤنٹس درآمد کریں (CSV / JSON)",
+      "importExternalHint": "کسی بھی ویب براؤزر یا پاس ورڈ مینیجر سے ایکسپورٹ کیے گئے اکاؤنٹس کو موجودہ ڈیٹا تبدیل کیے بغیر اپنے والٹ میں ضم کریں۔"
+    },
+    "shortcuts": {
+      "title": "کی بورڈ شارٹ کٹس گائیڈ",
+      "description": "تمام کی بورڈ لے آؤٹس میں والٹ کو تیزی سے نیویگیٹ اور منظم کرنے کے شارٹ کٹس۔",
+      "editingHint": "نوٹ: متن میں ترمیم کے معیاری شارٹ کٹس ({{mod}} + C / V / X / A / Z / Y) تمام ان پٹ خانوں میں معمول کے مطابق کام کرتے ہیں۔",
+      "groups": {
+        "view": "انٹرفیس اور منظر",
+        "services": "سروسز، اکاؤنٹس اور انتخاب",
+        "vault": "والٹ، بیک اپ اور سیکیورٹی"
+      },
+      "items": {
+        "search": "سروسز میں فوری تلاش",
+        "viewGrid": "گرڈ ویو پر سوئچ کریں",
+        "viewList": "فہرست ویو پر سوئچ کریں",
+        "toggleTitles": "کارڈز کے عنوان دکھائیں / چھپائیں",
+        "toggleSort": "حروف تہجی کے مطابق ترتیب",
+        "fullscreen": "فل اسکرین موڈ تبدیل کریں",
+        "editService": "کھلی ہوئی سروس میں ترمیم",
+        "toggleSelection": "کئی سروسز منتخب کرنے کا موڈ",
+        "selectAll": "نظر آنے والی تمام سروسز منتخب کریں",
+        "deleteItem": "کھلی یا منتخب شدہ سروسز حذف کریں",
+        "escapeClose": "ڈائیلاگ / تلاش / انتخاب بند کریں",
+        "settings": "ترتیبات کھولیں / بند کریں",
+        "exportVault": "انکرپٹڈ بیک اپ ایکسپورٹ کریں",
+        "importVault": "والٹ بیک اپ امپورٹ کریں (.dat)",
+        "externalImport": "اکاؤنٹس امپورٹ کریں (CSV / JSON)",
+        "openFolder": "والٹ فولڈر کھولیں",
+        "lock": "والٹ فوراً لاک کریں",
+        "zoomIn": "انٹرفیس بڑا کریں",
+        "zoomOut": "انٹرفیس چھوٹا کریں",
+        "zoomReset": "زوم کو 100% پر ری سیٹ کریں",
+        "newService": "نئی سروس شامل کریں (مرکزی منظر میں)",
+        "newAccount": "نیا اکاؤنٹ شامل کریں (کھلی سروس میں)"
+      }
     }
   },
   "autoUnlockModal": {
     "title": "آٹو انلاک فعال کریں",
-    "description": "اپنے او ایس کریڈینشل اسٹور ({{platform}}) میں اینکرپٹ کر کے محفوظ کرنے کے لیے اپنا موجودہ پن یا ماسٹر پاس ورڈ درج کریں۔",
+    "description": "اپنا موجودہ پن یا ماسٹر پاس ورڈ درج کریں تاکہ اسے انکرپٹ کر کے {{platform}} میں محفوظ کیا جا سکے۔",
     "label": "موجودہ پن یا ماسٹر پاس ورڈ درج کریں",
     "showPin": "پاس کوڈ دکھائیں",
     "hidePin": "پاس کوڈ چھپائیں",
@@ -539,7 +581,17 @@
     "importArchiveWarning": "امپورٹ سے پہلے آرکائیو نہیں بنایا جا سکا ({{detail}})، لیکن آپ کا پچھلا بیک اپ محفوظ ہے: {{path}}",
     "openBrowserFailed": "براؤزر میں لنک کھولنے میں ناکامی: {{detail}}",
     "credentialWriteFailed": "او ایس کریڈینشل اسٹور میں پاس کوڈ محفوظ کرنے میں ناکامی (خرابی کا کوڈ {{code}}).",
-    "credentialDeleteFailed": "او ایس کریڈینشل اسٹور سے پاس کوڈ حذف کرنے میں ناکامی (خرابی کا کوڈ {{code}})."
+    "credentialDeleteFailed": "او ایس کریڈینشل اسٹور سے پاس کوڈ حذف کرنے میں ناکامی (خرابی کا کوڈ {{code}}).",
+    "externalImportTooLarge": "منتخب کردہ فائل بیرونی درآمد کی 10 MB حد سے زیادہ ہے۔",
+    "externalImportEmpty": "منتخب کردہ درآمدی فائل خالی ہے۔",
+    "externalImportInvalidUtf8": "منتخب کردہ فائل درست UTF-8 متن نہیں ہے۔",
+    "externalImportEncryptedJson": "انکرپٹڈ Bitwarden JSON فائلیں براہ راست درآمد نہیں ہو سکتیں۔ غیر انکرپٹڈ .json یا .csv برآمد کریں۔",
+    "externalImportUnrecognized": "فائل براؤزر یا پاس ورڈ مینیجر کی تسلیم شدہ برآمد (.csv یا .json) نہیں ہے۔",
+    "externalImportNoEntries": "منتخب کردہ فائل میں کوئی درست لاگ ان معلومات نہیں ملی۔",
+    "externalImportTooManyEntries": "فائل فی درآمد زیادہ سے زیادہ اندراجات کی حد ({{max}}) سے تجاوز کر گئی ہے۔",
+    "externalImportExpired": "درآمد کا پیش نظارہ سیشن ختم ہو گیا۔ براہ کرم فائل دوبارہ منتخب کریں۔",
+    "externalImportNoneSelected": "درآمد کرنے کے لیے کم از کم ایک اکاؤنٹ منتخب کریں۔",
+    "externalImportSourcePathGone": "اس سیشن میں ماخذ فائل کا راستہ اب دستیاب نہیں ہے۔"
   },
   "resetVault": {
     "recoveryNoticeTitle": "کیا پاس ورڈ اور بحالی کی کلید دونوں کھو گئے ہیں؟",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "والٹ کامیابی کے ساتھ ری سیٹ ہو گیا",
     "resetSuccessDetail": "پچھلا مقامی والٹ ہٹا دیا گیا ہے۔ اب آپ نئے ماسٹر پاس ورڈ اور ریکوری کی کے ساتھ نیا والٹ بنا سکتے ہیں۔",
     "resetFailed": "مقامی والٹ ری سیٹ کرنے میں ناکامی: {{detail}}"
+  },
+  "externalImport": {
+    "title": "پاس ورڈز اور اکاؤنٹس درآمد کریں",
+    "description": "ویب براؤزر یا کسی دوسرے پاس ورڈ مینیجر سے برآمد شدہ لاگ ان تفصیلات درآمد کریں۔ تمام عمل مقامی طور پر Rust میں انجام پاتا ہے۔",
+    "sourceLabel": "ماخذ منتخب کریں (یا خودکار شناخت پر رہنے دیں):",
+    "sources": {
+      "auto": "خودکار شناخت (تجویز کردہ)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "مقبول براؤزرز اور پاس ورڈ مینیجرز کی CSV اور غیر انکرپٹڈ JSON فائلوں کو خودکار طور پر پہچانتا ہے۔",
+      "chromium": "Chrome، Edge یا Brave: Settings -> Autofill and passwords -> Password Manager -> Export passwords (.csv)۔",
+      "firefox": "Firefox: Menu -> Passwords -> Options (...) -> Export Logins (.csv)۔",
+      "safari": "Mac پر Safari یا Passwords: File -> Export All Passwords (.csv)۔",
+      "bitwarden": "Bitwarden: Tools -> Export Vault -> .csv یا غیر انکرپٹڈ .json منتخب کریں۔",
+      "managers": "1Password، LastPass، Proton Pass، Dashlane یا KeePassXC: معیاری .csv فائل کے طور پر برآمد کریں۔",
+      "general": "کسی بھی براؤزر یا پاس ورڈ مینیجر کی پاس ورڈ سیٹنگز سے اپنے لاگ ان بغیر انکرپشن والی CSV یا JSON فائل میں ایکسپورٹ کریں اور یہاں منتخب کریں۔"
+    },
+    "pickFileButton": "برآمدی فائل منتخب کریں (.csv یا .json)",
+    "parsingFile": "فائل کا محفوظ تجزیہ جاری ہے...",
+    "statFormat": "شناخت شدہ فارمیٹ",
+    "statSelected": "درآمد کے لیے تیار",
+    "statSkipped": "نظرانداز کردہ نقول",
+    "accountsCount": "{{accounts}} اکاؤنٹس | {{services}} سروسز",
+    "duplicatesCount": "{{count}} نقل",
+    "unsupportedSkippedNotice": "لاگ ان کے علاوہ {{count}} آئٹمز (مثلاً محفوظ نوٹس) خودکار طور پر چھوڑ دیے گئے۔",
+    "badgeMergeExisting": "موجودہ میں ضم کریں: {{name}}",
+    "badgeNewService": "نئی سروس",
+    "badgePresetMatched": "مطابق",
+    "badgeEmail": "ای میل",
+    "badgeUsername": "صارف نام",
+    "badgeDuplicateExisting": "والٹ میں موجود ہے",
+    "badgeDuplicateInFile": "فائل میں دوہرا",
+    "autoClassifyEmailsLabel": "ای میل فارمیٹ والے صارف نام خودکار طور پر ای میل خانے میں محفوظ کریں",
+    "skipDuplicatesLabel": "دوہرے اکاؤنٹس خودکار طور پر چھوڑ دیں",
+    "selectAll": "سب منتخب کریں",
+    "deselectAll": "انتخاب صاف کریں",
+    "backButton": "دوسری فائل منتخب کریں",
+    "importButton": "({{count}}) اکاؤنٹس درآمد کریں",
+    "importingButton": "انکرپٹ اور محفوظ کیا جا رہا ہے...",
+    "successTitle": "درآمد مکمل اور انکرپٹ ہو گئی",
+    "successDetail": "{{accounts}} اکاؤنٹس شامل کیے گئے ({{services}} نئی سروسز، {{merged}} موجودہ سروسز اپڈیٹ ہوئیں)۔",
+    "securityWarningTitle": "سیکیورٹی یاددہانی: سادہ ٹیکسٹ فائل حذف کریں",
+    "securityWarningDesc": "اصل فائل ({{file}}) ڈسک پر بغیر انکرپشن کے موجود ہے۔ براہ کرم اسے ابھی مستقل طور پر حذف کریں۔",
+    "openSourceFolderButton": "فائل کا مقام کھولیں",
+    "doneButton": "مکمل",
+    "failedGeneric": "درآمدی فائل پر کارروائی ناکام ہو گئی",
+    "howToExportToggle": "براؤزر یا پاس ورڈ مینیجر سے فائل کیسے ایکسپورٹ کروں؟",
+    "pickFileAction": "ایکسپورٹ فائل منتخب کریں",
+    "searchPlaceholder": "سروس کے نام یا اکاؤنٹ سے تلاش کریں...",
+    "filterAll": "سب ({{count}})",
+    "filterNew": "نئے ({{count}})",
+    "filterDuplicates": "ڈپلیکیٹ ({{count}})",
+    "noFilterResults": "موجودہ تلاش یا فلٹر سے کوئی اکاؤنٹ مطابقت نہیں رکھتا۔",
+    "expandModal": "ونڈو پھیلائیں",
+    "collapseModal": "مختصر منظر",
+    "passwordIncluded": "پاس ورڈ شامل ہے اور خفیہ درآمد کے لیے تیار ہے"
   }
 }

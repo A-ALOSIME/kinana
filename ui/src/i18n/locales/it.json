@@ -115,19 +115,25 @@
     "selectionStart": "Seleziona ed elimina più servizi",
     "showTitlesHide": "Nascondi titoli dei servizi sulle schede (vista pulita)",
     "showTitlesShow": "Mostra sempre titoli dei servizi sulle schede",
-    "zoomOut": "Riduci zoom (Ctrl + -)",
-    "zoomReset": "Reimposta zoom al 100% (Ctrl + 0)",
-    "zoomIn": "Aumenta zoom (Ctrl + =)",
+    "zoomOut": "Riduci zoom",
+    "zoomReset": "Reimposta zoom al 100%",
+    "zoomIn": "Aumenta zoom",
     "addService": "Aggiungi nuovo servizio o app",
     "exportVault": "Esporta backup crittografato della cassaforte (.dat)",
     "importVault": "Importa cassaforte da file (.dat)",
     "openVaultFolder": "Apri cartella della cassaforte",
     "settings": "Impostazioni di sicurezza e recupero",
-    "lock": "Blocca"
+    "lock": "Blocca",
+    "searchServices": "Cerca servizi",
+    "searchPlaceholder": "Cerca per nome del servizio o dell'app...",
+    "searchEmptyTitle": "Nessun servizio corrispondente trovato",
+    "searchEmptyHint": "Prova un'altra parola chiave o cancella il filtro.",
+    "externalImport": "Importa account (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Aggiungi nuovo servizio",
-    "title": "Nessun servizio aggiunto al momento"
+    "title": "Nessun servizio aggiunto al momento",
+    "importExternalButton": "Importa da browser o gestore password"
   },
   "services": {
     "pinnedTooltip": "Fissato in alto",
@@ -158,7 +164,7 @@
       "deselectAll": "Deseleziona tutto",
       "selectAll": "Seleziona tutto",
       "deleteSelected": "Elimina selezionati ({{count}})",
-      "exitTooltip": "Esci dalla modalità di selezione (Esc)"
+      "exitTooltip": "Esci dalla modalità di selezione"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Importa cassaforte da file",
       "openFolderButton": "Apri cartella della cassaforte",
       "exportSuccess": "Backup crittografato della cassaforte esportato con successo in:\n{{path}}",
-      "exportFailed": "Impossibile esportare la cassaforte"
+      "exportFailed": "Impossibile esportare la cassaforte",
+      "importExternalButton": "Importa account (CSV / JSON)",
+      "importExternalHint": "Unisci gli account esportati da qualsiasi browser o gestore di password nella tua cassaforte attuale senza sostituire i dati esistenti."
+    },
+    "shortcuts": {
+      "title": "Guida alle scorciatoie da tastiera",
+      "description": "Scorciatoie rapide per navigare e gestire la cassaforte con qualsiasi layout di tastiera.",
+      "editingHint": "Nota: Le scorciatoie di modifica testo ({{mod}} + C / V / X / A / Z / Y) funzionano normalmente nei campi.",
+      "groups": {
+        "view": "Interfaccia e vista",
+        "services": "Servizi, account e selezione",
+        "vault": "Cassaforte, backup e sicurezza"
+      },
+      "items": {
+        "search": "Ricerca rapida dei servizi",
+        "viewGrid": "Passa alla vista griglia",
+        "viewList": "Passa alla vista elenco",
+        "toggleTitles": "Mostra / nascondi titoli sulle schede",
+        "toggleSort": "Ordinamento alfabetico (A - Z)",
+        "fullscreen": "Attiva / disattiva schermo intero",
+        "editService": "Modifica il servizio aperto",
+        "toggleSelection": "Attiva / esci dalla selezione multipla",
+        "selectAll": "Seleziona tutti i servizi visibili",
+        "deleteItem": "Elimina servizio aperto o selezionati",
+        "escapeClose": "Chiudi finestra / ricerca / selezione",
+        "settings": "Apri / chiudi Impostazioni",
+        "exportVault": "Esporta backup cifrato",
+        "importVault": "Importa backup cassaforte (.dat)",
+        "externalImport": "Importa account (CSV / JSON)",
+        "openFolder": "Apri cartella della cassaforte",
+        "lock": "Blocca subito la cassaforte",
+        "zoomIn": "Ingrandisci interfaccia",
+        "zoomOut": "Riduci interfaccia",
+        "zoomReset": "Ripristina zoom al 100%",
+        "newService": "Aggiungi nuovo servizio (vista principale)",
+        "newAccount": "Aggiungi nuovo account (nel servizio aperto)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Impossibile creare un archivio prima dell'importazione ({{detail}}), ma il backup precedente è stato conservato al sicuro in: {{path}}",
     "openBrowserFailed": "Apertura del collegamento nel browser non riuscita: {{detail}}",
     "credentialWriteFailed": "Salvataggio del codice nell'archivio credenziali del sistema operativo non riuscito (codice di errore {{code}}).",
-    "credentialDeleteFailed": "Rimozione del codice dall'archivio credenziali del sistema operativo non riuscita (codice di errore {{code}})."
+    "credentialDeleteFailed": "Rimozione del codice dall'archivio credenziali del sistema operativo non riuscita (codice di errore {{code}}).",
+    "externalImportTooLarge": "Il file selezionato supera il limite di 10 MB per l'importazione.",
+    "externalImportEmpty": "Il file di importazione selezionato è vuoto.",
+    "externalImportInvalidUtf8": "Il file selezionato non è testo UTF-8 valido.",
+    "externalImportEncryptedJson": "I file Bitwarden JSON crittografati non sono supportati direttamente. Esporta un .json non crittografato o un .csv.",
+    "externalImportUnrecognized": "Il file non è un'esportazione riconosciuta (.csv o .json).",
+    "externalImportNoEntries": "Nessuna credenziale valida trovata nel file selezionato.",
+    "externalImportTooManyEntries": "Il file supera il limite massimo ({{max}}) di voci per importazione.",
+    "externalImportExpired": "L'anteprima di importazione è scaduta. Seleziona nuovamente il file.",
+    "externalImportNoneSelected": "Seleziona almeno un account da importare.",
+    "externalImportSourcePathGone": "Il percorso del file sorgente non è più disponibile in questa sessione."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Hai perso sia la password che la chiave di ripristino?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Cassaforte reimpostata con successo",
     "resetSuccessDetail": "La precedente cassaforte locale è stata rimossa. Ora puoi creare una nuova cassaforte con una nuova password principale e chiave di ripristino.",
     "resetFailed": "Impossibile reimpostare la cassaforte locale: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Importa password e account",
+    "description": "Importa credenziali esportate da un browser o da un altro gestore di password. Elaborazione locale in Rust.",
+    "sourceLabel": "Scegli la sorgente (o Rilevamento automatico):",
+    "sources": {
+      "auto": "Rilevamento automatico (Consigliato)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Password Apple",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Rileva automaticamente le esportazioni CSV e JSON non crittografate dei browser e gestori più diffusi.",
+      "chromium": "Chrome, Edge o Brave: Impostazioni -> Compilazione automatica -> Gestore password -> Esporta password (.csv).",
+      "firefox": "Firefox: Menu -> Password -> Opzioni (...) -> Esporta credenziali (.csv).",
+      "safari": "Safari o Password su Mac: File -> Esporta tutte le password (.csv).",
+      "bitwarden": "Bitwarden: Strumenti -> Esporta cassaforte -> Scegli .csv o .json non crittografato.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane o KeePassXC: esporta come file .csv standard.",
+      "general": "Dalle impostazioni delle password di qualsiasi browser o gestore, esporta gli accessi come file CSV o JSON non cifrato e selezionalo qui."
+    },
+    "pickFileButton": "Scegli file (.csv o .json)",
+    "parsingFile": "Analisi sicura del file...",
+    "statFormat": "Formato rilevato",
+    "statSelected": "Pronto all'importazione",
+    "statSkipped": "Duplicati saltati",
+    "accountsCount": "{{accounts}} account | {{services}} servizi",
+    "duplicatesCount": "{{count}} duplicato",
+    "unsupportedSkippedNotice": "{{count}} elementi non di accesso (note sicure, ecc.) sono stati saltati.",
+    "badgeMergeExisting": "Unisci in esistente: {{name}}",
+    "badgeNewService": "Nuovo servizio",
+    "badgePresetMatched": "Abbinato",
+    "badgeEmail": "Email",
+    "badgeUsername": "Nome utente",
+    "badgeDuplicateExisting": "Già nel vault",
+    "badgeDuplicateInFile": "Duplicato nel file",
+    "autoClassifyEmailsLabel": "Salva automaticamente i nomi utente con formato email nel campo Email",
+    "skipDuplicatesLabel": "Salta automaticamente gli account duplicati",
+    "selectAll": "Seleziona tutto",
+    "deselectAll": "Cancella selezione",
+    "backButton": "Scegli altro file",
+    "importButton": "Importa ({{count}}) account",
+    "importingButton": "Crittografia e salvataggio...",
+    "successTitle": "Importazione completata e crittografata",
+    "successDetail": "{{accounts}} account aggiunti ({{services}} nuovi servizi, {{merged}} esistenti aggiornati).",
+    "securityWarningTitle": "Avviso di sicurezza: elimina il file in chiaro",
+    "securityWarningDesc": "Il file ({{file}}) rimane non crittografato sul disco. Eliminalo definitivamente ora.",
+    "openSourceFolderButton": "Apri posizione file",
+    "doneButton": "Fatto",
+    "failedGeneric": "Impossibile elaborare il file di importazione",
+    "howToExportToggle": "Come esportare un file dal browser o dal gestore password?",
+    "pickFileAction": "Scegli file di esportazione",
+    "searchPlaceholder": "Cerca per nome del servizio o account...",
+    "filterAll": "Tutti ({{count}})",
+    "filterNew": "Nuovi ({{count}})",
+    "filterDuplicates": "Duplicati ({{count}})",
+    "noFilterResults": "Nessun account corrisponde alla ricerca o al filtro attuale.",
+    "expandModal": "Espandi vista",
+    "collapseModal": "Vista compatta",
+    "passwordIncluded": "La password è inclusa e pronta per l'importazione crittografata"
   }
 }

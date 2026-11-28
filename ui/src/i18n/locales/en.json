@@ -115,19 +115,25 @@
     "selectionStart": "Select and delete multiple services",
     "showTitlesHide": "Hide service titles on cards (clean view)",
     "showTitlesShow": "Always show service titles on cards",
-    "zoomOut": "Zoom Out (Ctrl + -)",
-    "zoomReset": "Reset Zoom to 100% (Ctrl + 0)",
-    "zoomIn": "Zoom In (Ctrl + =)",
+    "zoomOut": "Zoom Out",
+    "zoomReset": "Reset Zoom to 100%",
+    "zoomIn": "Zoom In",
     "addService": "Add new service or app",
     "exportVault": "Export encrypted vault backup (.dat)",
     "importVault": "Import vault from file (.dat)",
     "openVaultFolder": "Open vault folder",
     "settings": "Security & Vault Recovery Settings",
-    "lock": "Lock"
+    "lock": "Lock",
+    "searchServices": "Search services",
+    "searchPlaceholder": "Search by service or app name...",
+    "searchEmptyTitle": "No matching services found",
+    "searchEmptyHint": "Try another keyword or clear the search filter.",
+    "externalImport": "Import accounts (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Add new service",
-    "title": "No services added yet"
+    "title": "No services added yet",
+    "importExternalButton": "Import from Browser or Password Manager"
   },
   "services": {
     "pinnedTooltip": "Pinned to top",
@@ -158,7 +164,7 @@
       "deselectAll": "Deselect All",
       "selectAll": "Select All",
       "deleteSelected": "Delete Selected ({{count}})",
-      "exitTooltip": "Exit selection mode (Esc)"
+      "exitTooltip": "Exit selection mode"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Import Vault from File",
       "openFolderButton": "Open Vault Folder",
       "exportSuccess": "Encrypted vault backup exported successfully to:\n{{path}}",
-      "exportFailed": "Failed to export vault"
+      "exportFailed": "Failed to export vault",
+      "importExternalButton": "Import Accounts (CSV / JSON)",
+      "importExternalHint": "Merge accounts exported from any web browser or password manager into your current vault without replacing existing data."
+    },
+    "shortcuts": {
+      "title": "Keyboard Shortcuts Guide",
+      "description": "Quick shortcuts for navigating and managing your vault across all keyboard layouts.",
+      "editingHint": "Note: Standard text editing shortcuts ({{mod}} + C / V / X / A / Z / Y) work normally inside all input fields.",
+      "groups": {
+        "view": "Interface & View",
+        "services": "Services, Accounts & Selection",
+        "vault": "Vault, Backups & Security"
+      },
+      "items": {
+        "search": "Quick service search",
+        "viewGrid": "Switch to Grid View",
+        "viewList": "Switch to List View",
+        "toggleTitles": "Show / hide card titles",
+        "toggleSort": "Toggle alphabetical sort (A - Z)",
+        "fullscreen": "Toggle Fullscreen mode",
+        "editService": "Edit open service",
+        "toggleSelection": "Toggle multi-selection mode",
+        "selectAll": "Select all visible services",
+        "deleteItem": "Delete open or selected services",
+        "escapeClose": "Close dialog / search / selection",
+        "settings": "Open / close Settings",
+        "exportVault": "Export encrypted vault backup",
+        "importVault": "Import vault backup (.dat)",
+        "externalImport": "Import accounts (CSV / JSON)",
+        "openFolder": "Open vault folder",
+        "lock": "Lock vault immediately",
+        "zoomIn": "Zoom in interface",
+        "zoomOut": "Zoom out interface",
+        "zoomReset": "Reset zoom to 100%",
+        "newService": "Add new service (on main view)",
+        "newAccount": "Add new account (inside open service)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Could not create a pre-import archive ({{detail}}), but your previous vault backup was preserved safely at: {{path}}",
     "openBrowserFailed": "Failed to open link in browser: {{detail}}",
     "credentialWriteFailed": "Failed to save passcode to OS credential store (error code {{code}}).",
-    "credentialDeleteFailed": "Failed to remove passcode from OS credential store (error code {{code}})."
+    "credentialDeleteFailed": "Failed to remove passcode from OS credential store (error code {{code}}).",
+    "externalImportTooLarge": "The selected file exceeds the 10 MB external import limit.",
+    "externalImportEmpty": "The selected import file is empty.",
+    "externalImportInvalidUtf8": "The selected file is not valid UTF-8 text.",
+    "externalImportEncryptedJson": "Encrypted Bitwarden JSON files cannot be imported directly. Export an unencrypted .json or .csv file instead.",
+    "externalImportUnrecognized": "The selected file is not a recognized browser or password manager export (.csv or .json).",
+    "externalImportNoEntries": "No valid login credentials were found inside the selected file.",
+    "externalImportTooManyEntries": "The selected file exceeds the maximum limit ({{max}}) of entries per import.",
+    "externalImportExpired": "The import preview session expired or was cleared. Please choose the file again.",
+    "externalImportNoneSelected": "Please select at least one account to import.",
+    "externalImportSourcePathGone": "Source file path is no longer available in this session."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Lost both your password and recovery key?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Vault Reset Successful",
     "resetSuccessDetail": "The previous local vault has been removed. You can now create a brand new vault with a new master password and recovery key.",
     "resetFailed": "Failed to reset local vault: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Import Passwords & Accounts",
+    "description": "Import credentials exported from a web browser or another password manager. Files are parsed locally in Rust and merged safely into your vault.",
+    "sourceLabel": "Choose source (or leave on Auto-Detect):",
+    "sources": {
+      "auto": "Auto-Detect (Recommended)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Automatically detects CSV and unencrypted JSON exports from popular browsers and password managers.",
+      "chromium": "In Chrome, Edge, or Brave: Settings -> Autofill and passwords -> Password Manager -> Settings -> Export passwords (.csv).",
+      "firefox": "In Firefox: Menu -> Passwords -> Options menu (...) -> Export Logins (.csv).",
+      "safari": "In Safari or Apple Passwords on Mac: File -> Export All Passwords (.csv).",
+      "bitwarden": "In Bitwarden: Tools -> Export Vault -> Choose .csv or Unencrypted .json.",
+      "managers": "In 1Password, LastPass, Proton Pass, Dashlane, or KeePassXC: Export your vault logins as a standard .csv file.",
+      "general": "From the password settings of any browser or password manager, export your logins as an unencrypted CSV or JSON file, then select it here for automatic grouping."
+    },
+    "pickFileButton": "Choose Export File (.csv or .json)",
+    "parsingFile": "Analyzing file securely...",
+    "statFormat": "Detected Format",
+    "statSelected": "Ready to Import",
+    "statSkipped": "Duplicates Skipped",
+    "accountsCount": "{{accounts}} accounts | {{services}} services",
+    "duplicatesCount": "{{count}} duplicate",
+    "unsupportedSkippedNotice": "{{count}} non-login items (such as secure notes or unsupported records) were skipped automatically.",
+    "badgeMergeExisting": "Merge into existing: {{name}}",
+    "badgeNewService": "New service",
+    "badgePresetMatched": "Matched",
+    "badgeEmail": "Email",
+    "badgeUsername": "Username",
+    "badgeDuplicateExisting": "Already in vault",
+    "badgeDuplicateInFile": "Duplicate in file",
+    "autoClassifyEmailsLabel": "Automatically store email-formatted usernames in the Email field",
+    "skipDuplicatesLabel": "Skip duplicate accounts automatically",
+    "selectAll": "Select All",
+    "deselectAll": "Clear Selection",
+    "backButton": "Choose Another File",
+    "importButton": "Import ({{count}}) Accounts",
+    "importingButton": "Encrypting & Saving...",
+    "successTitle": "Import Completed & Encrypted",
+    "successDetail": "Added {{accounts}} accounts ({{services}} new services, {{merged}} existing services updated).",
+    "securityWarningTitle": "Security Reminder: Delete Plaintext Export File",
+    "securityWarningDesc": "The exported file ({{file}}) remains unencrypted on your disk and still contains your plaintext passwords. Delete it permanently from your device and Trash once done.",
+    "openSourceFolderButton": "Open Source File Location",
+    "doneButton": "Done",
+    "failedGeneric": "Failed to process external import file",
+    "howToExportToggle": "How do I export a file from my browser or password manager?",
+    "pickFileAction": "Choose Export File",
+    "searchPlaceholder": "Search by service name or account...",
+    "filterAll": "All ({{count}})",
+    "filterNew": "New ({{count}})",
+    "filterDuplicates": "Duplicates ({{count}})",
+    "noFilterResults": "No accounts match the current search or filter.",
+    "expandModal": "Expand view",
+    "collapseModal": "Compact view",
+    "passwordIncluded": "Password is included and ready to import encrypted"
   }
 }

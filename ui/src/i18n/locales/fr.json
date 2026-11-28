@@ -115,19 +115,25 @@
     "selectionStart": "Sélectionner et supprimer plusieurs services",
     "showTitlesHide": "Masquer les titres des services sur les cartes (vue épurée)",
     "showTitlesShow": "Toujours afficher les titres des services sur les cartes",
-    "zoomOut": "Zoom arrière (Ctrl + -)",
-    "zoomReset": "Réinitialiser le zoom à 100% (Ctrl + 0)",
-    "zoomIn": "Zoom avant (Ctrl + =)",
+    "zoomOut": "Zoom arrière",
+    "zoomReset": "Réinitialiser le zoom à 100%",
+    "zoomIn": "Zoom avant",
     "addService": "Ajouter un nouveau service ou une application",
     "exportVault": "Exporter la sauvegarde chiffrée du coffre (.dat)",
     "importVault": "Importer un coffre-fort depuis un fichier (.dat)",
     "openVaultFolder": "Ouvrir le dossier du coffre-fort",
     "settings": "Paramètres de sécurité et de récupération du coffre",
-    "lock": "Verrouiller"
+    "lock": "Verrouiller",
+    "searchServices": "Rechercher des services",
+    "searchPlaceholder": "Rechercher par nom de service ou d'application...",
+    "searchEmptyTitle": "Aucun service correspondant trouvé",
+    "searchEmptyHint": "Essayez un autre mot-clé ou effacez le filtre.",
+    "externalImport": "Importer des comptes (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Ajouter un nouveau service",
-    "title": "Aucun service ajouté pour le moment"
+    "title": "Aucun service ajouté pour le moment",
+    "importExternalButton": "Importer depuis un navigateur ou gestionnaire"
   },
   "services": {
     "pinnedTooltip": "Épinglé en haut",
@@ -420,7 +426,43 @@
       "importButton": "Importer le coffre depuis un fichier",
       "openFolderButton": "Ouvrir le dossier du coffre",
       "exportSuccess": "Sauvegarde chiffrée du coffre-fort exportée avec succès vers :\n{{path}}",
-      "exportFailed": "Échec de l'exportation du coffre-fort"
+      "exportFailed": "Échec de l'exportation du coffre-fort",
+      "importExternalButton": "Importer des comptes (CSV / JSON)",
+      "importExternalHint": "Fusionnez les comptes exportés depuis n'importe quel navigateur ou gestionnaire de mots de passe dans votre coffre actuel sans écraser vos données."
+    },
+    "shortcuts": {
+      "title": "Guide des raccourcis clavier",
+      "description": "Raccourcis rapides pour naviguer et gérer votre coffre sur toute disposition de clavier.",
+      "editingHint": "Remarque : Les raccourcis d'édition ({{mod}} + C / V / X / A / Z / Y) fonctionnent normalement dans les champs de saisie.",
+      "groups": {
+        "view": "Interface et affichage",
+        "services": "Services, comptes et sélection",
+        "vault": "Coffre, sauvegardes et sécurité"
+      },
+      "items": {
+        "search": "Recherche rapide de services",
+        "viewGrid": "Passer en vue grille",
+        "viewList": "Passer en vue liste",
+        "toggleTitles": "Afficher / masquer les titres des cartes",
+        "toggleSort": "Tri alphabétique (A - Z)",
+        "fullscreen": "Basculer en plein écran",
+        "editService": "Modifier le service ouvert",
+        "toggleSelection": "Activer / quitter la sélection multiple",
+        "selectAll": "Tout sélectionner",
+        "deleteItem": "Supprimer le service ou la sélection",
+        "escapeClose": "Fermer fenêtre / recherche / sélection",
+        "settings": "Ouvrir / fermer les Paramètres",
+        "exportVault": "Exporter une sauvegarde chiffrée",
+        "importVault": "Importer un coffre (.dat)",
+        "externalImport": "Importer des comptes (CSV / JSON)",
+        "openFolder": "Ouvrir le dossier du coffre",
+        "lock": "Verrouiller le coffre immédiatement",
+        "zoomIn": "Agrandir l'interface",
+        "zoomOut": "Réduire l'interface",
+        "zoomReset": "Réinitialiser le zoom à 100%",
+        "newService": "Ajouter un service (vue principale)",
+        "newAccount": "Ajouter un compte (dans un service ouvert)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Impossible de créer une archive avant importation ({{detail}}), mais votre précédente sauvegarde a été conservée en toute sécurité à l'emplacement : {{path}}",
     "openBrowserFailed": "Échec de l'ouverture du lien dans le navigateur : {{detail}}",
     "credentialWriteFailed": "Échec de l'enregistrement du code dans le gestionnaire d'identifiants (code d'erreur {{code}}).",
-    "credentialDeleteFailed": "Échec de la suppression du code du gestionnaire d'identifiants (code d'erreur {{code}})."
+    "credentialDeleteFailed": "Échec de la suppression du code du gestionnaire d'identifiants (code d'erreur {{code}}).",
+    "externalImportTooLarge": "Le fichier sélectionné dépasse la limite de 10 Mo pour l'import externe.",
+    "externalImportEmpty": "Le fichier d'import sélectionné est vide.",
+    "externalImportInvalidUtf8": "Le fichier sélectionné n'est pas un texte UTF-8 valide.",
+    "externalImportEncryptedJson": "Les fichiers Bitwarden JSON chiffrés ne peuvent pas être importés directement. Exportez un .json non chiffré ou un .csv.",
+    "externalImportUnrecognized": "Le fichier sélectionné n'est pas un export reconnu (.csv ou .json).",
+    "externalImportNoEntries": "Aucun identifiant de connexion valide trouvé dans le fichier.",
+    "externalImportTooManyEntries": "Le fichier dépasse le nombre maximal autorisé ({{max}}) d'entrées par import.",
+    "externalImportExpired": "L'aperçu d'importation a expiré. Veuillez sélectionner à nouveau le fichier.",
+    "externalImportNoneSelected": "Veuillez sélectionner au moins un compte à importer.",
+    "externalImportSourcePathGone": "Le chemin du fichier source n'est plus disponible dans cette session."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Vous avez perdu à la fois le mot de passe et la clé de récupération ?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Coffre-fort réinitialisé avec succès",
     "resetSuccessDetail": "Le coffre-fort local précédent a été supprimé. Vous pouvez désormais créer un nouveau coffre-fort avec un nouveau mot de passe maître et une nouvelle clé de récupération.",
     "resetFailed": "Échec de la réinitialisation du coffre-fort local : {{detail}}"
+  },
+  "externalImport": {
+    "title": "Importer des mots de passe et comptes",
+    "description": "Importez vos identifiants exportés depuis un navigateur ou un autre gestionnaire. Tout est analysé localement en Rust.",
+    "sourceLabel": "Choisissez la source (ou laissez Détection auto) :",
+    "sources": {
+      "auto": "Détection automatique (Recommandé)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Détecte automatiquement les exports CSV et JSON non chiffrés des navigateurs et gestionnaires courants.",
+      "chromium": "Chrome, Edge ou Brave : Paramètres -> Saisie automatique -> Gestionnaire de mots de passe -> Exporter (.csv).",
+      "firefox": "Firefox : Menu -> Mots de passe -> Menu (...) -> Exporter les identifiants (.csv).",
+      "safari": "Safari ou Mots de passe sur Mac : Fichier -> Exporter tous les mots de passe (.csv).",
+      "bitwarden": "Bitwarden : Outils -> Exporter le coffre -> Choisissez .csv ou .json non chiffré.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane ou KeePassXC : exportez en .csv standard.",
+      "general": "Depuis les paramètres de mots de passe de n'importe quel navigateur ou gestionnaire, exportez vos identifiants au format CSV ou JSON non chiffré puis sélectionnez le fichier ici."
+    },
+    "pickFileButton": "Choisir le fichier (.csv ou .json)",
+    "parsingFile": "Analyse sécurisée du fichier...",
+    "statFormat": "Format détecté",
+    "statSelected": "Prêt à importer",
+    "statSkipped": "Doublons ignorés",
+    "accountsCount": "{{accounts}} comptes | {{services}} services",
+    "duplicatesCount": "{{count}} doublon",
+    "unsupportedSkippedNotice": "{{count}} éléments hors connexion (notes sécurisées, etc.) ont été ignorés.",
+    "badgeMergeExisting": "Fusionner dans : {{name}}",
+    "badgeNewService": "Nouveau service",
+    "badgePresetMatched": "Reconnu",
+    "badgeEmail": "E-mail",
+    "badgeUsername": "Identifiant",
+    "badgeDuplicateExisting": "Déjà dans le coffre",
+    "badgeDuplicateInFile": "Doublon dans le fichier",
+    "autoClassifyEmailsLabel": "Classer automatiquement les identifiants au format e-mail dans le champ E-mail",
+    "skipDuplicatesLabel": "Ignorer automatiquement les comptes en double",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "backButton": "Choisir un autre fichier",
+    "importButton": "Importer ({{count}}) comptes",
+    "importingButton": "Chiffrement et sauvegarde...",
+    "successTitle": "Import terminé et chiffré",
+    "successDetail": "{{accounts}} comptes ajoutés ({{services}} nouveaux services, {{merged}} existants mis à jour).",
+    "securityWarningTitle": "Rappel de sécurité : supprimez le fichier en clair",
+    "securityWarningDesc": "Le fichier ({{file}}) reste non chiffré sur votre disque. Supprimez-le définitivement et videz la corbeille.",
+    "openSourceFolderButton": "Ouvrir l'emplacement du fichier",
+    "doneButton": "Terminé",
+    "failedGeneric": "Échec du traitement du fichier d'import",
+    "howToExportToggle": "Comment exporter un fichier depuis mon navigateur ou gestionnaire ?",
+    "pickFileAction": "Choisir le fichier d'exportation",
+    "searchPlaceholder": "Rechercher par service ou compte...",
+    "filterAll": "Tout ({{count}})",
+    "filterNew": "Nouveaux ({{count}})",
+    "filterDuplicates": "Doublons ({{count}})",
+    "noFilterResults": "Aucun compte ne correspond à la recherche ou au filtre actuel.",
+    "expandModal": "Agrandir la fenêtre",
+    "collapseModal": "Vue compacte",
+    "passwordIncluded": "Le mot de passe est inclus et prêt pour l'importation chiffrée"
   }
 }

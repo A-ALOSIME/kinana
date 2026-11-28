@@ -123,11 +123,17 @@
     "importVault": "Tresor aus Datei importieren (.dat)",
     "openVaultFolder": "Tresorordner öffnen",
     "settings": "Sicherheits- & Wiederherstellungseinstellungen",
-    "lock": "Sperren"
+    "lock": "Sperren",
+    "searchServices": "Dienste durchsuchen",
+    "searchPlaceholder": "Nach Dienst- oder App-Namen suchen...",
+    "searchEmptyTitle": "Keine passenden Dienste gefunden",
+    "searchEmptyHint": "Versuchen Sie einen anderen Suchbegriff oder leeren Sie den Filter.",
+    "externalImport": "Konten importieren (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Neuen Dienst hinzufügen",
-    "title": "Noch keine Dienste hinzugefügt"
+    "title": "Noch keine Dienste hinzugefügt",
+    "importExternalButton": "Aus Browser oder Passwort-Manager importieren"
   },
   "services": {
     "pinnedTooltip": "Oben angeheftet",
@@ -158,7 +164,7 @@
       "deselectAll": "Alle abwählen",
       "selectAll": "Alle auswählen",
       "deleteSelected": "Ausgewählte löschen ({{count}})",
-      "exitTooltip": "Auswahlmodus beenden (Esc)"
+      "exitTooltip": "Auswahlmodus beenden"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Tresor aus Datei importieren",
       "openFolderButton": "Tresorordner öffnen",
       "exportSuccess": "Verschlüsseltes Tresor-Backup erfolgreich exportiert nach:\n{{path}}",
-      "exportFailed": "Exportieren des Tresors fehlgeschlagen"
+      "exportFailed": "Exportieren des Tresors fehlgeschlagen",
+      "importExternalButton": "Konten importieren (CSV / JSON)",
+      "importExternalHint": "Führen Sie aus beliebigen Browsern oder Passwort-Managern exportierte Konten mit Ihrem aktuellen Tresor zusammen, ohne vorhandene Daten zu ersetzen."
+    },
+    "shortcuts": {
+      "title": "Tastaturkürzel-Übersicht",
+      "description": "Schnelle Tastenkombinationen zur Navigation und Verwaltung Ihres Tresors.",
+      "editingHint": "Hinweis: Standard-Bearbeitungskürzel ({{mod}} + C / V / X / A / Z / Y) funktionieren normal in allen Eingabefeldern.",
+      "groups": {
+        "view": "Oberfläche & Ansicht",
+        "services": "Dienste, Konten & Auswahl",
+        "vault": "Tresor, Backups & Sicherheit"
+      },
+      "items": {
+        "search": "Schnellsuche nach Diensten",
+        "viewGrid": "Zur Rasteransicht wechseln",
+        "viewList": "Zur Listenansicht wechseln",
+        "toggleTitles": "Kartentitel ein-/ausblenden",
+        "toggleSort": "Alphabetische Sortierung (A - Z)",
+        "fullscreen": "Vollbildmodus umschalten",
+        "editService": "Geöffneten Dienst bearbeiten",
+        "toggleSelection": "Mehrfachauswahl umschalten",
+        "selectAll": "Alle sichtbaren Dienste auswählen",
+        "deleteItem": "Geöffneten oder ausgewählte Dienste löschen",
+        "escapeClose": "Dialog / Suche / Auswahl schließen",
+        "settings": "Einstellungen öffnen / schließen",
+        "exportVault": "Verschlüsseltes Backup exportieren",
+        "importVault": "Tresor-Backup importieren (.dat)",
+        "externalImport": "Konten importieren (CSV / JSON)",
+        "openFolder": "Tresor-Ordner öffnen",
+        "lock": "Tresor sofort sperren",
+        "zoomIn": "Oberfläche vergrößern",
+        "zoomOut": "Oberfläche verkleinern",
+        "zoomReset": "Zoom auf 100% zurücksetzen",
+        "newService": "Neuen Dienst hinzufügen (Hauptansicht)",
+        "newAccount": "Neues Konto hinzufügen (im geöffneten Dienst)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Vorab-Archiv konnte nicht erstellt werden ({{detail}}), aber Ihr vorheriges Backup wurde sicher aufbewahrt unter: {{path}}",
     "openBrowserFailed": "Öffnen des Links im Browser fehlgeschlagen: {{detail}}",
     "credentialWriteFailed": "Speichern des Codes im Anmeldeinformationsspeicher des Betriebssystems fehlgeschlagen (Fehlercode {{code}}).",
-    "credentialDeleteFailed": "Entfernen des Codes aus dem Anmeldeinformationsspeicher des Betriebssystems fehlgeschlagen (Fehlercode {{code}})."
+    "credentialDeleteFailed": "Entfernen des Codes aus dem Anmeldeinformationsspeicher des Betriebssystems fehlgeschlagen (Fehlercode {{code}}).",
+    "externalImportTooLarge": "Die ausgewählte Datei überschreitet das 10-MB-Limit für externe Importe.",
+    "externalImportEmpty": "Die ausgewählte Importdatei ist leer.",
+    "externalImportInvalidUtf8": "Die ausgewählte Datei enthält keinen gültigen UTF-8-Text.",
+    "externalImportEncryptedJson": "Verschlüsselte Bitwarden-JSON-Dateien können nicht direkt importiert werden. Exportieren Sie eine unverschlüsselte .json- oder .csv-Datei.",
+    "externalImportUnrecognized": "Die Datei ist kein erkanntes Browser- oder Passwort-Manager-Exportformat (.csv oder .json).",
+    "externalImportNoEntries": "Keine gültigen Anmeldedaten in der ausgewählten Datei gefunden.",
+    "externalImportTooManyEntries": "Die Datei überschreitet das Limit von {{max}} Einträgen pro Import.",
+    "externalImportExpired": "Die Import-Vorschau ist abgelaufen. Bitte wählen Sie die Datei erneut aus.",
+    "externalImportNoneSelected": "Bitte wählen Sie mindestens ein Konto zum Importieren aus.",
+    "externalImportSourcePathGone": "Der Quellpfad ist in dieser Sitzung nicht mehr verfügbar."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Sowohl Passwort als auch Wiederherstellungsschlüssel verloren?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Tresor erfolgreich zurückgesetzt",
     "resetSuccessDetail": "Der vorherige lokale Tresor wurde entfernt. Sie können nun einen neuen Tresor mit einem neuen Master-Passwort und Wiederherstellungsschlüssel erstellen.",
     "resetFailed": "Fehler beim Zurücksetzen des lokalen Tresors: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Passwörter und Konten importieren",
+    "description": "Importieren Sie Anmeldedaten aus einem Webbrowser oder Passwort-Manager. Alles wird lokal in Rust verarbeitet.",
+    "sourceLabel": "Quelle wählen (oder Automatisch erkennen):",
+    "sources": {
+      "auto": "Automatisch erkennen (Empfohlen)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Erkennt CSV- und unverschlüsselte JSON-Exporte gängiger Browser und Passwort-Manager automatisch.",
+      "chromium": "Chrome, Edge oder Brave: Einstellungen -> Autofill -> Passwortmanager -> Einstellungen -> Passwörter exportieren (.csv).",
+      "firefox": "Firefox: Menü -> Passwörter -> Optionen (...) -> Zugangsdaten exportieren (.csv).",
+      "safari": "Safari oder Passwörter auf dem Mac: Ablage -> Alle Passwörter exportieren (.csv).",
+      "bitwarden": "Bitwarden: Werkzeuge -> Tresor exportieren -> .csv oder unverschlüsselte .json-Datei wählen.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane oder KeePassXC: Als Standard-.csv-Datei exportieren.",
+      "general": "Exportieren Sie Ihre Zugangsdaten in den Passworteinstellungen eines beliebigen Browsers oder Passwort-Managers als unverschlüsselte CSV- oder JSON-Datei und wählen Sie sie hier aus."
+    },
+    "pickFileButton": "Exportdatei wählen (.csv oder .json)",
+    "parsingFile": "Datei wird sicher analysiert...",
+    "statFormat": "Erkanntes Format",
+    "statSelected": "Bereit zum Import",
+    "statSkipped": "Duplikate übersprungen",
+    "accountsCount": "{{accounts}} Konten | {{services}} Dienste",
+    "duplicatesCount": "{{count}} Duplikat",
+    "unsupportedSkippedNotice": "{{count}} Nicht-Login-Einträge (z. B. sichere Notizen) wurden übersprungen.",
+    "badgeMergeExisting": "Zusammenführen mit: {{name}}",
+    "badgeNewService": "Neuer Dienst",
+    "badgePresetMatched": "Zugeordnet",
+    "badgeEmail": "E-Mail",
+    "badgeUsername": "Benutzername",
+    "badgeDuplicateExisting": "Bereits im Tresor",
+    "badgeDuplicateInFile": "Duplikat in Datei",
+    "autoClassifyEmailsLabel": "Benutzernamen im E-Mail-Format automatisch im Feld E-Mail speichern",
+    "skipDuplicatesLabel": "Doppelte Konten automatisch überspringen",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Auswahl aufheben",
+    "backButton": "Andere Datei wählen",
+    "importButton": "({{count}}) Konten importieren",
+    "importingButton": "Verschlüsseln & Speichern...",
+    "successTitle": "Import abgeschlossen und verschlüsselt",
+    "successDetail": "{{accounts}} Konten hinzugefügt ({{services}} neue Dienste, {{merged}} bestehende aktualisiert).",
+    "securityWarningTitle": "Sicherheitshinweis: Unverschlüsselte Datei löschen",
+    "securityWarningDesc": "Die Datei ({{file}}) liegt weiterhin unverschlüsselt auf dem Datenträger. Löschen Sie sie jetzt dauerhaft.",
+    "openSourceFolderButton": "Speicherort öffnen",
+    "doneButton": "Fertig",
+    "failedGeneric": "Importdatei konnte nicht verarbeitet werden",
+    "howToExportToggle": "Wie exportiere ich eine Datei aus meinem Browser oder Passwort-Manager?",
+    "pickFileAction": "Exportdatei auswählen",
+    "searchPlaceholder": "Nach Dienstname oder Konto suchen...",
+    "filterAll": "Alle ({{count}})",
+    "filterNew": "Neu ({{count}})",
+    "filterDuplicates": "Duplikate ({{count}})",
+    "noFilterResults": "Keine Konten entsprechen der aktuellen Suche oder dem Filter.",
+    "expandModal": "Ansicht vergrößern",
+    "collapseModal": "Kompakte Ansicht",
+    "passwordIncluded": "Passwort ist enthalten und bereit für den verschlüsselten Import"
   }
 }

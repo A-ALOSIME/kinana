@@ -115,19 +115,25 @@
     "selectionStart": "Seleccionar y eliminar varios servicios",
     "showTitlesHide": "Ocultar títulos de servicios en tarjetas (vista limpia)",
     "showTitlesShow": "Mostrar siempre títulos de servicios en tarjetas",
-    "zoomOut": "Alejar (Ctrl + -)",
-    "zoomReset": "Restablecer zoom al 100% (Ctrl + 0)",
-    "zoomIn": "Acercar (Ctrl + =)",
+    "zoomOut": "Alejar",
+    "zoomReset": "Restablecer zoom al 100%",
+    "zoomIn": "Acercar",
     "addService": "Añadir nuevo servicio o aplicación",
     "exportVault": "Exportar copia cifrada de la bóveda (.dat)",
     "importVault": "Importar bóveda desde archivo (.dat)",
     "openVaultFolder": "Abrir carpeta de la bóveda",
     "settings": "Ajustes de seguridad y recuperación de la bóveda",
-    "lock": "Bloquear"
+    "lock": "Bloquear",
+    "searchServices": "Buscar servicios",
+    "searchPlaceholder": "Buscar por nombre de servicio o aplicación...",
+    "searchEmptyTitle": "No se encontraron servicios coincidentes",
+    "searchEmptyHint": "Prueba con otra palabra clave o borra el filtro.",
+    "externalImport": "Importar cuentas (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Añadir nuevo servicio",
-    "title": "Aún no hay servicios añadidos"
+    "title": "Aún no hay servicios añadidos",
+    "importExternalButton": "Importar desde navegador o gestor"
   },
   "services": {
     "pinnedTooltip": "Fijado arriba",
@@ -158,7 +164,7 @@
       "deselectAll": "Deseleccionar todo",
       "selectAll": "Seleccionar todo",
       "deleteSelected": "Eliminar seleccionados ({{count}})",
-      "exitTooltip": "Salir del modo de selección (Esc)"
+      "exitTooltip": "Salir del modo de selección"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Importar bóveda desde archivo",
       "openFolderButton": "Abrir carpeta de la bóveda",
       "exportSuccess": "Copia de seguridad de la bóveda cifrada exportada correctamente a:\n{{path}}",
-      "exportFailed": "Error al exportar la bóveda"
+      "exportFailed": "Error al exportar la bóveda",
+      "importExternalButton": "Importar cuentas (CSV / JSON)",
+      "importExternalHint": "Combina cuentas exportadas desde cualquier navegador o gestor de contraseñas en tu bóveda actual sin reemplazar tus datos."
+    },
+    "shortcuts": {
+      "title": "Guía de atajos de teclado",
+      "description": "Atajos rápidos para navegar y gestionar tu bóveda en cualquier distribución de teclado.",
+      "editingHint": "Nota: Los atajos de edición de texto ({{mod}} + C / V / X / A / Z / Y) funcionan normalmente en todos los campos.",
+      "groups": {
+        "view": "Interfaz y vista",
+        "services": "Servicios, cuentas y selección",
+        "vault": "Bóveda, copias y seguridad"
+      },
+      "items": {
+        "search": "Búsqueda rápida de servicios",
+        "viewGrid": "Cambiar a vista de cuadrícula",
+        "viewList": "Cambiar a vista de lista",
+        "toggleTitles": "Mostrar u ocultar títulos en tarjetas",
+        "toggleSort": "Orden alfabético (A - Z)",
+        "fullscreen": "Alternar pantalla completa",
+        "editService": "Editar servicio abierto",
+        "toggleSelection": "Activar o salir de selección múltiple",
+        "selectAll": "Seleccionar todos los servicios visibles",
+        "deleteItem": "Eliminar servicio abierto o seleccionados",
+        "escapeClose": "Cerrar diálogo / búsqueda / selección",
+        "settings": "Abrir o cerrar Configuración",
+        "exportVault": "Exportar copia cifrada",
+        "importVault": "Importar copia de bóveda (.dat)",
+        "externalImport": "Importar cuentas (CSV / JSON)",
+        "openFolder": "Abrir carpeta de la bóveda",
+        "lock": "Bloquear bóveda inmediatamente",
+        "zoomIn": "Acercar interfaz",
+        "zoomOut": "Alejar interfaz",
+        "zoomReset": "Restablecer zoom al 100%",
+        "newService": "Añadir nuevo servicio (en vista principal)",
+        "newAccount": "Añadir nueva cuenta (en servicio abierto)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "No se pudo crear un archivo previo a la importación ({{detail}}), pero su copia de seguridad anterior se conservó de forma segura en: {{path}}",
     "openBrowserFailed": "Error al abrir el enlace en el navegador: {{detail}}",
     "credentialWriteFailed": "Error al guardar el código en el almacén de credenciales del sistema (código de error {{code}}).",
-    "credentialDeleteFailed": "Error al eliminar el código del almacén de credenciales del sistema (código de error {{code}})."
+    "credentialDeleteFailed": "Error al eliminar el código del almacén de credenciales del sistema (código de error {{code}}).",
+    "externalImportTooLarge": "El archivo seleccionado supera el límite de 10 MB para importación externa.",
+    "externalImportEmpty": "El archivo de importación seleccionado está vacío.",
+    "externalImportInvalidUtf8": "El archivo seleccionado no es un texto UTF-8 válido.",
+    "externalImportEncryptedJson": "Los archivos JSON cifrados de Bitwarden no se pueden importar directamente. Exporta un .json sin cifrar o un .csv.",
+    "externalImportUnrecognized": "El archivo seleccionado no es una exportación compatible de navegador o gestor (.csv o .json).",
+    "externalImportNoEntries": "No se encontraron credenciales de acceso válidas dentro del archivo.",
+    "externalImportTooManyEntries": "El archivo supera el límite máximo ({{max}}) de registros por importación.",
+    "externalImportExpired": "La vista previa de importación ha expirado. Selecciona el archivo nuevamente.",
+    "externalImportNoneSelected": "Selecciona al menos una cuenta para importar.",
+    "externalImportSourcePathGone": "La ruta del archivo origen ya no está disponible en esta sesión."
   },
   "resetVault": {
     "recoveryNoticeTitle": "¿Ha perdido tanto la contraseña como la clave de recuperación?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Bóveda restablecida con éxito",
     "resetSuccessDetail": "Se ha eliminado la bóveda local anterior. Ahora puede crear una nueva bóveda con una nueva contraseña maestra y clave de recuperación.",
     "resetFailed": "Error al restablecer la bóveda local: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Importar contraseñas y cuentas",
+    "description": "Importa credenciales exportadas desde un navegador web u otro gestor de contraseñas. Todo se procesa localmente en Rust.",
+    "sourceLabel": "Elige el origen (o deja Detección automática):",
+    "sources": {
+      "auto": "Detección automática (Recomendado)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Detecta automáticamente exportaciones CSV y JSON sin cifrar de navegadores y gestores populares.",
+      "chromium": "En Chrome, Edge o Brave: Configuración -> Autocompletado y contraseñas -> Gestor -> Exportar contraseñas (.csv).",
+      "firefox": "En Firefox: Menú -> Contraseñas -> Opciones (...) -> Exportar inicios de sesión (.csv).",
+      "safari": "En Safari o Contraseñas en Mac: Archivo -> Exportar todas las contraseñas (.csv).",
+      "bitwarden": "En Bitwarden: Herramientas -> Exportar bóveda -> Elige .csv o .json sin cifrar.",
+      "managers": "En 1Password, LastPass, Proton Pass, Dashlane o KeePassXC: exporta tus cuentas como .csv estándar.",
+      "general": "Desde la configuración de contraseñas de cualquier navegador o gestor, exporta tus cuentas en formato CSV o JSON sin cifrar y selecciona el archivo aquí."
+    },
+    "pickFileButton": "Elegir archivo (.csv o .json)",
+    "parsingFile": "Analizando archivo con seguridad...",
+    "statFormat": "Formato detectado",
+    "statSelected": "Listo para importar",
+    "statSkipped": "Duplicados omitidos",
+    "accountsCount": "{{accounts}} cuentas | {{services}} servicios",
+    "duplicatesCount": "{{count}} duplicado",
+    "unsupportedSkippedNotice": "Se omitieron automáticamente {{count}} elementos que no son credenciales.",
+    "badgeMergeExisting": "Combinar en existente: {{name}}",
+    "badgeNewService": "Nuevo servicio",
+    "badgePresetMatched": "Coincidencia",
+    "badgeEmail": "Correo",
+    "badgeUsername": "Usuario",
+    "badgeDuplicateExisting": "Ya existe",
+    "badgeDuplicateInFile": "Duplicado en archivo",
+    "autoClassifyEmailsLabel": "Guardar automáticamente usuarios con formato de correo en el campo Email",
+    "skipDuplicatesLabel": "Omitir cuentas duplicadas automáticamente",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Limpiar selección",
+    "backButton": "Elegir otro archivo",
+    "importButton": "Importar ({{count}}) cuentas",
+    "importingButton": "Cifrando y guardando...",
+    "successTitle": "Importación completada y cifrada",
+    "successDetail": "Se añadieron {{accounts}} cuentas ({{services}} servicios nuevos, {{merged}} existentes actualizados).",
+    "securityWarningTitle": "Recordatorio de seguridad: elimina el archivo sin cifrar",
+    "securityWarningDesc": "El archivo ({{file}}) sigue sin cifrar en tu disco con contraseñas en texto plano. Elimínalo permanentemente ahora.",
+    "openSourceFolderButton": "Abrir ubicación del archivo",
+    "doneButton": "Listo",
+    "failedGeneric": "Error al procesar el archivo de importación",
+    "howToExportToggle": "¿Cómo exporto un archivo desde mi navegador o gestor?",
+    "pickFileAction": "Elegir archivo de exportación",
+    "searchPlaceholder": "Buscar por nombre de servicio o cuenta...",
+    "filterAll": "Todos ({{count}})",
+    "filterNew": "Nuevos ({{count}})",
+    "filterDuplicates": "Duplicados ({{count}})",
+    "noFilterResults": "Ninguna cuenta coincide con la búsqueda o el filtro actual.",
+    "expandModal": "Ampliar vista",
+    "collapseModal": "Vista compacta",
+    "passwordIncluded": "La contraseña está incluida y lista para importarse cifrada"
   }
 }

@@ -134,19 +134,25 @@
     "selectionStart": "وضع تحديد وحذف خدمات متعددة",
     "showTitlesHide": "إخفاء أسماء الخدمات على البطاقات (العرض النظيف)",
     "showTitlesShow": "إظهار أسماء الخدمات دائماً على البطاقات",
-    "zoomOut": "تصغير (Ctrl + -)",
-    "zoomReset": "إعادة ضبط الحجم إلى 100% (Ctrl + 0)",
-    "zoomIn": "تكبير (Ctrl + =)",
+    "zoomOut": "تصغير",
+    "zoomReset": "إعادة ضبط الحجم إلى 100%",
+    "zoomIn": "تكبير",
     "addService": "إضافة خدمة أو تطبيق جديد",
     "exportVault": "تصدير نسخة احتياطية من الخزنة (.dat)",
     "importVault": "استيراد خزنة من ملف (.dat)",
     "openVaultFolder": "فتح مجلد الخزنة",
     "settings": "إعدادات الأمان واستعادة الخزنة",
-    "lock": "قفل"
+    "lock": "قفل",
+    "searchServices": "البحث في الخدمات",
+    "searchPlaceholder": "ابحث باسم الخدمة أو التطبيق...",
+    "searchEmptyTitle": "لا توجد خدمات مطابقة",
+    "searchEmptyHint": "جرّب كلمة بحث أخرى أو امسح التصفية.",
+    "externalImport": "استيراد حسابات (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "إضافة خدمة جديدة",
-    "title": "لا توجد خدمات مضافة حتى الآن"
+    "title": "لا توجد خدمات مضافة حتى الآن",
+    "importExternalButton": "استيراد حسابات من متصفح أو مدير كلمات مرور"
   },
   "services": {
     "pinnedTooltip": "خدمة مثبتة في البداية",
@@ -177,7 +183,7 @@
       "deselectAll": "إلغاء تحديد الكل",
       "selectAll": "تحديد الكل",
       "deleteSelected": "حذف المحددة ({{count}})",
-      "exitTooltip": "إلغاء وضع التحديد (Esc)"
+      "exitTooltip": "إلغاء وضع التحديد"
     }
   },
   "serviceDetail": {
@@ -378,11 +384,11 @@
     "descriptionSr": "إعدادات الأمان واستعادة الخزنة",
     "autoUnlock": {
       "title": "الفتح التلقائي (Passwordless by default)",
-      "enabledDesc": "مفعّل: يتم فتح Kinana تلقائياً عبر مخزن الاعتمادات الآمن ({{platform}}).",
+      "enabledDesc": "مفعّل: يتم فتح Kinana تلقائياً عبر {{platform}}.",
       "disabledDesc": "معطّل: سيُطلب منك إدخال كلمة المرور الرئيسية في كل مرة تشغّل فيها التطبيق.",
       "enableButton": "تفعيل الفتح التلقائي",
       "disableButton": "تعطيل الفتح التلقائي",
-      "keyringUnavailable": "مخزن المفاتيح الآمن ({{platform}}) غير متاح حالياً.",
+      "keyringUnavailable": "مخزن المفاتيح الآمن {{platform}} غير متاح حالياً.",
       "keyringUnavailableHintDefault": "يرجى التحقق من تشغيل خدمة إدارة المفاتيح (gnome-keyring أو kwallet) في بيئة سطح المكتب الحالية.",
       "warningEnabled": "تنبيه: يتم حفظ كلمة المرور محلياً في {{platform}}.",
       "warningDisabled": "عند تفعيل الفتح التلقائي، يتم حفظ كلمة المرور في {{platform}}.",
@@ -442,12 +448,48 @@
       "importButton": "استيراد خزنة من ملف",
       "openFolderButton": "فتح مسار مجلد الخزنة",
       "exportSuccess": "تم تصدير نسخة الخزنة المشفرة بنجاح إلى:\n{{path}}",
-      "exportFailed": "فشل تصدير الخزنة"
+      "exportFailed": "فشل تصدير الخزنة",
+      "importExternalButton": "استيراد حسابات (CSV / JSON)",
+      "importExternalHint": "دمج الحسابات المصدّرة من جميع المتصفحات أو مديري كلمات المرور في خزنتك الحالية دون استبدال بياناتك."
+    },
+    "shortcuts": {
+      "title": "دليل اختصارات لوحة المفاتيح",
+      "description": "اختصارات سريعة للتنقل وإدارة الخزنة تعمل باللغتين العربية والإنجليزية.",
+      "editingHint": "ملاحظة: اختصارات تحرير النصوص ({{mod}} + C / V / X / A / Z / Y) تعمل بشكل طبيعي داخل جميع حقول الإدخال.",
+      "groups": {
+        "view": "الواجهة والعرض",
+        "services": "الخدمات والحسابات والتحديد",
+        "vault": "الخزنة والملفات والأمان"
+      },
+      "items": {
+        "search": "البحث السريع في الخدمات",
+        "viewGrid": "عرض الشبكة (البطاقات)",
+        "viewList": "عرض القائمة",
+        "toggleTitles": "إظهار / إخفاء أسماء البطاقات",
+        "toggleSort": "ترتيب الخدمات أبجدياً / إلغاؤه",
+        "fullscreen": "وضع ملء الشاشة",
+        "editService": "تعديل الخدمة المفتوحة",
+        "toggleSelection": "تفعيل / إلغاء وضع التحديد الجماعي",
+        "selectAll": "تحديد كل الخدمات (في وضع التحديد)",
+        "deleteItem": "حذف الخدمة المفتوحة أو المحددة",
+        "escapeClose": "إغلاق النافذة / البحث / التحديد",
+        "settings": "فتح / إغلاق الإعدادات",
+        "exportVault": "تصدير نسخة احتياطية مشفرة",
+        "importVault": "استيراد خزنة من ملف (.dat)",
+        "externalImport": "استيراد حسابات (CSV / JSON)",
+        "openFolder": "فتح مجلد الخزنة",
+        "lock": "قفل الخزنة فوراً",
+        "zoomIn": "تكبير الواجهة",
+        "zoomOut": "تصغير الواجهة",
+        "zoomReset": "إعادة ضبط الحجم إلى 100%",
+        "newService": "إضافة خدمة جديدة (في الرئيسية)",
+        "newAccount": "إضافة حساب جديد (داخل خدمة مفتوحة)"
+      }
     }
   },
   "autoUnlockModal": {
     "title": "تفعيل الفتح التلقائي",
-    "description": "أدخل رمز الدخول (PIN) أو كلمة المرور الرئيسية ليتم حفظها وتشفيرها في مخزن الاعتمادات الآمن بالنظام ({{platform}}).",
+    "description": "أدخل رمز الدخول (PIN) أو كلمة المرور الرئيسية ليتم حفظها وتشفيرها في {{platform}}.",
     "label": "أدخل رمز الدخول أو كلمة المرور الحالية",
     "showPin": "إظهار الرمز",
     "hidePin": "إخفاء الرمز",
@@ -561,7 +603,17 @@
     "importArchiveWarning": "تعذر إنشاء نسخة الأرشيف الوقائي ({{detail}}) ولكن تم الاحتفاظ بنسخة الخزنة السابقة كاملةً بأمان في: {{path}}",
     "openBrowserFailed": "تعذر فتح الرابط في المتصفح: {{detail}}",
     "credentialWriteFailed": "تعذر حفظ رمز الدخول في مخزن اعتمادات النظام (رمز الخطأ {{code}}).",
-    "credentialDeleteFailed": "تعذر حذف رمز الدخول من مخزن اعتمادات النظام (رمز الخطأ {{code}})."
+    "credentialDeleteFailed": "تعذر حذف رمز الدخول من مخزن اعتمادات النظام (رمز الخطأ {{code}}).",
+    "externalImportTooLarge": "حجم الملف المختار يتجاوز الحد الأقصى لاستيراد الحسابات (10 ميجابايت).",
+    "externalImportEmpty": "ملف الاستيراد المختار فارغ.",
+    "externalImportInvalidUtf8": "الملف المختار لا يحتوي على نص UTF-8 صالح.",
+    "externalImportEncryptedJson": "لا يمكن استيراد ملف Bitwarden JSON المشفّر مباشرة. يُرجى تصديره كملف .json غير مشفّر أو .csv.",
+    "externalImportUnrecognized": "صيغة الملف غير مدعومة أو ليست ملف تصدير معروفاً من متصفح أو مدير كلمات مرور (.csv أو .json).",
+    "externalImportNoEntries": "لم يتم العثور على أي حسابات تسجيل دخول صالحة داخل الملف المختار.",
+    "externalImportTooManyEntries": "عدد السجلات في الملف يتجاوز الحد الأقصى المسموح به ({{max}}) لكل عملية استيراد.",
+    "externalImportExpired": "انتهت جلسة معاينة الاستيراد أو تم مسحها. يُرجى اختيار الملف مجدداً.",
+    "externalImportNoneSelected": "يُرجى تحديد حساب واحد على الأقل للاستيراد.",
+    "externalImportSourcePathGone": "لم يعد مسار ملف المصدر متاحاً في هذه الجلسة."
   },
   "resetVault": {
     "recoveryNoticeTitle": "فقدت كلمة المرور ومفتاح الاسترداد معاً؟",
@@ -577,5 +629,66 @@
     "resetSuccessTitle": "تم حذف الخزينة بنجاح",
     "resetSuccessDetail": "تمت إزالة الخزينة المحلية السابقة. يمكنك الآن إنشاء خزينة جديدة بكلمة مرور ومفتاح استرداد جديدين.",
     "resetFailed": "فشل حذف الخزينة المحلية: {{detail}}"
+  },
+  "externalImport": {
+    "title": "استيراد كلمات المرور والحسابات",
+    "description": "استيراد بيانات الدخول المصدّرة من متصفح ويب أو مدير كلمات مرور آخر. تتم معالجة الملفات محلياً بالكامل داخل الخزنة وتشفيرها دون اتصال.",
+    "sourceLabel": "اختر المصدر (أو اتركه على الاكتشاف التلقائي):",
+    "sources": {
+      "auto": "اكتشاف تلقائي (موصى به)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "يتعرف تلقائياً على ملفات التصدير بصيغة CSV أو JSON غير المشفرة من المتصفحات ومديري كلمات المرور المشهورين.",
+      "chromium": "في Chrome أو Edge أو Brave: الإعدادات -> الملء التلقائي وكلمات المرور -> مدير كلمات المرور -> الإعدادات -> تصدير كلمات المرور (.csv).",
+      "firefox": "في Firefox: القائمة -> كلمات المرور -> قائمة الخيارات (...) -> تصدير بيانات الولوج (.csv).",
+      "safari": "في Safari أو تطبيق كلمات السر على ماك: File -> Export All Passwords (.csv).",
+      "bitwarden": "في Bitwarden: Tools -> Export Vault -> اختر .csv أو ملف .json غير مشفر.",
+      "managers": "في 1Password أو LastPass أو Proton Pass أو Dashlane أو KeePassXC: صدّر حساباتك بصيغة ملف .csv قياسي.",
+      "general": "من إعدادات كلمات المرور في أي متصفح أو مدير كلمات مرور، اختر تصدير الحسابات بصيغة CSV أو JSON غير مشفرة ثم ارفع الملف هنا ليتم فرزه تلقائياً."
+    },
+    "pickFileButton": "اختيار ملف التصدير (.csv أو .json)",
+    "parsingFile": "جاري تحليل الملف بأمان...",
+    "statFormat": "الصيغة المكتشفة",
+    "statSelected": "جاهز للاستيراد",
+    "statSkipped": "مكررات متخطاة",
+    "accountsCount": "{{accounts}} حساب | {{services}} خدمة",
+    "duplicatesCount": "{{count}} مكرر",
+    "unsupportedSkippedNotice": "تم تخطي {{count}} عنصراً غير مخصص لتسجيل الدخول (مثل الملاحظات الآمنة أو السجلات غير المدعومة).",
+    "badgeMergeExisting": "دمج في خدمة موجودة: {{name}}",
+    "badgeNewService": "خدمة جديدة",
+    "badgePresetMatched": "متطابقة",
+    "badgeEmail": "إيميل",
+    "badgeUsername": "اسم مستخدم",
+    "badgeDuplicateExisting": "موجود بالخزنة",
+    "badgeDuplicateInFile": "مكرر بالملف",
+    "autoClassifyEmailsLabel": "تصنيف المعرفات بصيغة بريد إلكتروني في حقل الإيميل تلقائياً",
+    "skipDuplicatesLabel": "تخطي الحسابات المكررة تلقائياً",
+    "selectAll": "تحديد الكل",
+    "deselectAll": "إلغاء التحديد",
+    "backButton": "اختيار ملف آخر",
+    "importButton": "استيراد ({{count}}) حسابات",
+    "importingButton": "جاري التشفير والحفظ...",
+    "successTitle": "اكتمل الاستيراد والتشفير بنجاح",
+    "successDetail": "تم إضافة {{accounts}} حساباً ({{services}} خدمات جديدة، وتحديث {{merged}} خدمات موجودة).",
+    "securityWarningTitle": "تنبيه أمني مهم: احذف ملف التصدير الأصلي",
+    "securityWarningDesc": "الملف الأصلي ({{file}}) ما زال موجوداً على جهازك كملف نصي غير مشفر ويحتوي كلمات مرورك. يُنصح بشدة بحذفه نهائياً من جهازك ومن سلة المحذوفات الآن.",
+    "openSourceFolderButton": "فتح موقع الملف لحذفه",
+    "doneButton": "تم",
+    "failedGeneric": "فشل معالجة ملف الاستيراد",
+    "howToExportToggle": "كيف أصدّر ملفاً من متصفحي أو مديري؟",
+    "pickFileAction": "اختيار ملف التصدير",
+    "searchPlaceholder": "ابحث باسم الخدمة أو الحساب...",
+    "filterAll": "الكل ({{count}})",
+    "filterNew": "جديد فقط ({{count}})",
+    "filterDuplicates": "المكرر ({{count}})",
+    "noFilterResults": "لا توجد حسابات مطابقة للبحث أو التصفية الحالية.",
+    "expandModal": "توسيع النافذة",
+    "collapseModal": "تصغير النافذة",
+    "passwordIncluded": "كلمة المرور مرفقة وجاهزة للاستيراد المشفر"
   }
 }

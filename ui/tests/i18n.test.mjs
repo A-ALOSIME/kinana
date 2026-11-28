@@ -374,7 +374,7 @@ test("Pluralization, interpolation, backend error mapping, and platform localiza
     "Custom IO timeout on E:/vault"
   );
 
-  // Platform names
+  // Platform names and nested parenthesis guard across all 22 languages
   assert.equal(
     localizePlatformName("Windows Credential Manager", arI18n.t.bind(arI18n)),
     "مدير اعتمادات ويندوز (Windows Credential Manager)"
@@ -383,6 +383,21 @@ test("Pluralization, interpolation, backend error mapping, and platform localiza
     localizePlatformName("Windows Credential Manager", enI18n.t.bind(enI18n)),
     "Windows Credential Manager"
   );
+  for (const langCode of ALL_22_LANG_CODES) {
+    const langI18n = createKinanaI18n(langCode);
+    const plat = localizePlatformName("Windows Credential Manager", langI18n.t.bind(langI18n));
+    for (const k of [
+      "settings.autoUnlock.enabledDesc",
+      "settings.autoUnlock.keyringUnavailable",
+      "autoUnlockModal.description",
+    ]) {
+      const rendered = langI18n.t(k, { platform: plat });
+      assert.ok(
+        !rendered.includes("((") && !rendered.includes("))"),
+        `Nested parentheses detected in ${langCode}:${k}: ${rendered}`
+      );
+    }
+  }
 });
 
 test("RTL and LTR directional handling covers arrow navigation, LanguageSwitcher visibility, and offline UI sources", () => {

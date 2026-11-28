@@ -115,19 +115,25 @@
     "selectionStart": "एकाधिक सेवाएं चुनें और हटाएं",
     "showTitlesHide": "कार्ड पर सेवा शीर्षक छिपाएं (सरल दृश्य)",
     "showTitlesShow": "कार्ड पर हमेशा सेवा शीर्षक दिखाएं",
-    "zoomOut": "ज़ूम आउट करें (Ctrl + -)",
-    "zoomReset": "ज़ूम 100% पर रीसेट करें (Ctrl + 0)",
-    "zoomIn": "ज़ूम इन करें (Ctrl + =)",
+    "zoomOut": "ज़ूम आउट करें",
+    "zoomReset": "ज़ूम 100% पर रीसेट करें",
+    "zoomIn": "ज़ूम इन करें",
     "addService": "नई सेवा या ऐप जोड़ें",
     "exportVault": "एन्क्रिप्टेड वॉल्ट बैकअप निर्यात करें (.dat)",
     "importVault": "फ़ाइल से वॉल्ट आयात करें (.dat)",
     "openVaultFolder": "वॉल्ट फ़ोल्डर खोलें",
     "settings": "सुरक्षा और वॉल्ट रिकवरी सेटिंग्स",
-    "lock": "लॉक करें"
+    "lock": "लॉक करें",
+    "searchServices": "सेवाएं खोजें",
+    "searchPlaceholder": "सेवा या ऐप के नाम से खोजें...",
+    "searchEmptyTitle": "कोई मिलती-जुलती सेवा नहीं मिली",
+    "searchEmptyHint": "कोई दूसरा शब्द आज़माएँ या खोज फ़िल्टर साफ़ करें।",
+    "externalImport": "खाते आयात करें (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "नई सेवा जोड़ें",
-    "title": "अभी तक कोई सेवा नहीं जोड़ी गई है"
+    "title": "अभी तक कोई सेवा नहीं जोड़ी गई है",
+    "importExternalButton": "ब्राउज़र या पासवर्ड मैनेजर से आयात करें"
   },
   "services": {
     "pinnedTooltip": "शीर्ष पर पिन किया गया",
@@ -158,7 +164,7 @@
       "deselectAll": "सभी चयन हटाएं",
       "selectAll": "सभी चुनें",
       "deleteSelected": "चयनित हटाएं ({{count}})",
-      "exitTooltip": "चयन मोड से बाहर निकलें (Esc)"
+      "exitTooltip": "चयन मोड से बाहर निकलें"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "फ़ाइल से वॉल्ट आयात करें",
       "openFolderButton": "वॉल्ट फ़ोल्डर खोलें",
       "exportSuccess": "एन्क्रिप्टेड वॉल्ट बैकअप सफलतापूर्वक निर्यात किया गया:\n{{path}}",
-      "exportFailed": "वॉल्ट निर्यात करने में विफल"
+      "exportFailed": "वॉल्ट निर्यात करने में विफल",
+      "importExternalButton": "खाते आयात करें (CSV / JSON)",
+      "importExternalHint": "किसी भी वेब ब्राउज़र या पासवर्ड मैनेजर से निर्यात किए गए खातों को मौजूदा डेटा बदले बिना अपने वर्तमान वॉल्ट में मर्ज करें।"
+    },
+    "shortcuts": {
+      "title": "कीबोर्ड शॉर्टकट गाइड",
+      "description": "किसी भी कीबोर्ड लेआउट पर वॉल्ट नेविगेट और प्रबंधित करने के त्वरित शॉर्टकट।",
+      "editingHint": "नोट: मानक टेक्स्ट संपादन शॉर्टकट ({{mod}} + C / V / X / A / Z / Y) सभी इनपुट फ़ील्ड में सामान्य रूप से काम करते हैं।",
+      "groups": {
+        "view": "इंटरफ़ेस और दृश्य",
+        "services": "सेवाएं, खाते और चयन",
+        "vault": "वॉल्ट, बैकअप और सुरक्षा"
+      },
+      "items": {
+        "search": "त्वरित सेवा खोज",
+        "viewGrid": "ग्रिड दृश्य पर स्विच करें",
+        "viewList": "सूची दृश्य पर स्विच करें",
+        "toggleTitles": "कार्ड शीर्षक दिखाएं / छिपाएं",
+        "toggleSort": "वर्णानुक्रम क्रमबद्ध (A - Z)",
+        "fullscreen": "फ़ुलस्क्रीन मोड टॉगल करें",
+        "editService": "खुली सेवा संपादित करें",
+        "toggleSelection": "बहु-चयन मोड टॉगल करें",
+        "selectAll": "सभी दृश्यमान सेवाएं चुनें",
+        "deleteItem": "खुली या चयनित सेवाएं हटाएं",
+        "escapeClose": "संवाद / खोज / चयन बंद करें",
+        "settings": "सेटिंग्स खोलें / बंद करें",
+        "exportVault": "एन्क्रिप्टेड बैकअप निर्यात करें",
+        "importVault": "वॉल्ट बैकअप आयात करें (.dat)",
+        "externalImport": "खाते आयात करें (CSV / JSON)",
+        "openFolder": "वॉल्ट फ़ोल्डर खोलें",
+        "lock": "वॉल्ट तुरंत लॉक करें",
+        "zoomIn": "इंटरफ़ेस ज़ूम इन करें",
+        "zoomOut": "इंटरफ़ेस ज़ूम आउट करें",
+        "zoomReset": "ज़ूम को 100% पर रीसेट करें",
+        "newService": "नई सेवा जोड़ें (मुख्य दृश्य में)",
+        "newAccount": "नया खाता जोड़ें (खुली सेवा के अंदर)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "आयात से पहले संग्रह नहीं बनाया जा सका ({{detail}}), लेकिन आपका पिछला बैकअप सुरक्षित रखा गया है: {{path}}",
     "openBrowserFailed": "ब्राउज़र में लिंक खोलने में विफल: {{detail}}",
     "credentialWriteFailed": "ओएस क्रेडेंशियल स्टोर में पासकोड सहेजने में विफल (त्रुटि कोड {{code}})।",
-    "credentialDeleteFailed": "ओएस क्रेडेंशियल स्टोर से पासकोड हटाने में विफल (त्रुटि कोड {{code}})।"
+    "credentialDeleteFailed": "ओएस क्रेडेंशियल स्टोर से पासकोड हटाने में विफल (त्रुटि कोड {{code}})।",
+    "externalImportTooLarge": "चयनित फ़ाइल बाहरी आयात की 10 MB सीमा से अधिक है।",
+    "externalImportEmpty": "चयनित आयात फ़ाइल खाली है।",
+    "externalImportInvalidUtf8": "चयनित फ़ाइल मान्य UTF-8 पाठ नहीं है।",
+    "externalImportEncryptedJson": "एन्क्रिप्टेड Bitwarden JSON फ़ाइलें सीधे आयात नहीं की जा सकतीं। इसके बजाय अनएन्क्रिप्टेड .json या .csv निर्यात करें।",
+    "externalImportUnrecognized": "फ़ाइल किसी मान्यता प्राप्त ब्राउज़र या पासवर्ड मैनेजर निर्यात (.csv या .json) नहीं है।",
+    "externalImportNoEntries": "चयनित फ़ाइल में कोई मान्य लॉगिन विवरण नहीं मिला।",
+    "externalImportTooManyEntries": "फ़ाइल प्रति आयात प्रविष्टियों की अधिकतम सीमा ({{max}}) से अधिक है।",
+    "externalImportExpired": "आयात पूर्वावलोकन सत्र समाप्त हो गया। कृपया फ़ाइल पुनः चुनें।",
+    "externalImportNoneSelected": "कृपया आयात करने के लिए कम से कम एक खाता चुनें।",
+    "externalImportSourcePathGone": "इस सत्र में स्रोत फ़ाइल पथ अब उपलब्ध नहीं है।"
   },
   "resetVault": {
     "recoveryNoticeTitle": "पासवर्ड और रिकवरी कुंजी दोनों खो गए हैं?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "वॉल्ट सफलतापूर्वक रीसेट किया गया",
     "resetSuccessDetail": "पिछला स्थानीय वॉल्ट हटा दिया गया है। अब आप नए मास्टर पासवर्ड और रिकवरी कुंजी के साथ एक नया वॉल्ट बना सकते हैं।",
     "resetFailed": "स्थानीय वॉल्ट रीसेट करने में विफल: {{detail}}"
+  },
+  "externalImport": {
+    "title": "पासवर्ड और खाते आयात करें",
+    "description": "वेब ब्राउज़र या अन्य पासवर्ड मैनेजर से निर्यात किए गए क्रेडेंशियल आयात करें। सब कुछ Rust में स्थानीय रूप से संसाधित होता है।",
+    "sourceLabel": "स्रोत चुनें (या ऑटो-डिटेक्ट रखें):",
+    "sources": {
+      "auto": "ऑटो-डिटेक्ट (अनुशंसित)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "लोकप्रिय ब्राउज़र और पासवर्ड मैनेजर से CSV और अनएन्क्रिप्टेड JSON निर्यात को स्वचालित रूप से पहचानता है।",
+      "chromium": "Chrome, Edge या Brave: सेटिंग्स -> ऑटोफ़िल और पासवर्ड -> पासवर्ड मैनेजर -> पासवर्ड निर्यात करें (.csv)।",
+      "firefox": "Firefox: मेनू -> पासवर्ड -> विकल्प (...) -> लॉगिन निर्यात करें (.csv)।",
+      "safari": "Mac पर Safari या Passwords: फ़ाइल -> सभी पासवर्ड निर्यात करें (.csv)।",
+      "bitwarden": "Bitwarden: टूल्स -> वॉल्ट निर्यात करें -> .csv या अनएन्क्रिप्टेड .json चुनें।",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane या KeePassXC: मानक .csv फ़ाइल के रूप में निर्यात करें।",
+      "general": "किसी भी ब्राउज़र या पासवर्ड मैनेजर की पासवर्ड सेटिंग से अपने लॉगिन को अनएन्क्रिप्टेड CSV या JSON फ़ाइल के रूप में निर्यात करें और यहाँ चुनें।"
+    },
+    "pickFileButton": "निर्यात फ़ाइल चुनें (.csv या .json)",
+    "parsingFile": "फ़ाइल सुरक्षित रूप से विश्लेषित की जा रही है...",
+    "statFormat": "पहचाना गया प्रारूप",
+    "statSelected": "आयात के लिए तैयार",
+    "statSkipped": "डुप्लीकेट छोड़े गए",
+    "accountsCount": "{{accounts}} खाते | {{services}} सेवाएँ",
+    "duplicatesCount": "{{count}} डुप्लीकेट",
+    "unsupportedSkippedNotice": "{{count}} गैर-लॉगिन आइटम (जैसे सुरक्षित नोट्स) स्वचालित रूप से छोड़ दिए गए।",
+    "badgeMergeExisting": "मौजूदा में मर्ज करें: {{name}}",
+    "badgeNewService": "नई सेवा",
+    "badgePresetMatched": "मेल खाती है",
+    "badgeEmail": "ईमेल",
+    "badgeUsername": "उपयोगकर्ता नाम",
+    "badgeDuplicateExisting": "पहले से वॉल्ट में",
+    "badgeDuplicateInFile": "फ़ाइल में डुप्लीकेट",
+    "autoClassifyEmailsLabel": "ईमेल प्रारूप वाले उपयोगकर्ता नामों को स्वचालित रूप से ईमेल फ़ील्ड में सहेजें",
+    "skipDuplicatesLabel": "डुप्लीकेट खातों को स्वचालित रूप से छोड़ें",
+    "selectAll": "सभी चुनें",
+    "deselectAll": "चयन साफ़ करें",
+    "backButton": "दूसरी फ़ाइल चुनें",
+    "importButton": "({{count}}) खाते आयात करें",
+    "importingButton": "एन्क्रिप्ट और सहेजा जा रहा है...",
+    "successTitle": "आयात पूर्ण और एन्क्रिप्ट किया गया",
+    "successDetail": "{{accounts}} खाते जोड़े गए ({{services}} नई सेवाएँ, {{merged}} मौजूदा सेवाएँ अपडेट हुईं)।",
+    "securityWarningTitle": "सुरक्षा अनुस्मारक: सादा पाठ फ़ाइल हटाएँ",
+    "securityWarningDesc": "फ़ाइल ({{file}}) अभी भी आपके डिस्क पर बिना एन्क्रिप्शन के मौजूद है। कृपया इसे अभी स्थायी रूप से हटा दें।",
+    "openSourceFolderButton": "फ़ाइल स्थान खोलें",
+    "doneButton": "पूर्ण",
+    "failedGeneric": "आयात फ़ाइल संसाधित करने में विफल",
+    "howToExportToggle": "मैं अपने ब्राउज़र या पासवर्ड मैनेजर से फ़ाइल कैसे निर्यात करूँ?",
+    "pickFileAction": "निर्यात फ़ाइल चुनें",
+    "searchPlaceholder": "सेवा के नाम या खाते से खोजें...",
+    "filterAll": "सभी ({{count}})",
+    "filterNew": "नए ({{count}})",
+    "filterDuplicates": "डुप्लिकेट ({{count}})",
+    "noFilterResults": "वर्तमान खोज या फ़िल्टर से कोई खाता मेल नहीं खाता।",
+    "expandModal": "व्यू बड़ा करें",
+    "collapseModal": "कॉम्पैक्ट व्यू",
+    "passwordIncluded": "पासवर्ड शामिल है और एन्क्रिप्टेड आयात के लिए तैयार है"
   }
 }

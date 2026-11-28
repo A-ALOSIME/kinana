@@ -115,19 +115,25 @@
     "selectionStart": "Zaznacz i usuń wiele serwisów",
     "showTitlesHide": "Ukryj nazwy serwisów na kartach (przejrzysty widok)",
     "showTitlesShow": "Zawsze pokazuj nazwy serwisów na kartach",
-    "zoomOut": "Pomniejsz (Ctrl + -)",
-    "zoomReset": "Zresetuj powiększenie do 100% (Ctrl + 0)",
-    "zoomIn": "Powiększ (Ctrl + =)",
+    "zoomOut": "Pomniejsz",
+    "zoomReset": "Zresetuj powiększenie do 100%",
+    "zoomIn": "Powiększ",
     "addService": "Dodaj nowy serwis lub aplikację",
     "exportVault": "Eksportuj zaszyfrowaną kopię sejfu (.dat)",
     "importVault": "Importuj sejf z pliku (.dat)",
     "openVaultFolder": "Otwórz folder sejfu",
     "settings": "Ustawienia bezpieczeństwa i odzyskiwania",
-    "lock": "Zablokuj"
+    "lock": "Zablokuj",
+    "searchServices": "Szukaj usług",
+    "searchPlaceholder": "Szukaj po nazwie usługi lub aplikacji...",
+    "searchEmptyTitle": "Nie znaleziono pasujących usług",
+    "searchEmptyHint": "Spróbuj innego słowa kluczowego lub wyczyść filtr.",
+    "externalImport": "Importuj konta (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Dodaj nowy serwis",
-    "title": "Nie dodano jeszcze żadnych serwisów"
+    "title": "Nie dodano jeszcze żadnych serwisów",
+    "importExternalButton": "Importuj z przeglądarki lub menedżera haseł"
   },
   "services": {
     "pinnedTooltip": "Przypięte na górze",
@@ -158,7 +164,7 @@
       "deselectAll": "Odznacz wszystko",
       "selectAll": "Zaznacz wszystko",
       "deleteSelected": "Usuń wybrane ({{count}})",
-      "exitTooltip": "Wyjdź z trybu wyboru (Esc)"
+      "exitTooltip": "Wyjdź z trybu wyboru"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Importuj sejf z pliku",
       "openFolderButton": "Otwórz folder sejfu",
       "exportSuccess": "Zaszyfrowana kopia sejfu pomyślnie wyeksportowana do:\n{{path}}",
-      "exportFailed": "Nie udało się wyeksportować sejfu"
+      "exportFailed": "Nie udało się wyeksportować sejfu",
+      "importExternalButton": "Importuj konta (CSV / JSON)",
+      "importExternalHint": "Połącz konta wyeksportowane z dowolnej przeglądarki lub menedżera haseł z obecnym skarbcem bez nadpisywania istniejących danych."
+    },
+    "shortcuts": {
+      "title": "Przewodnik po skrótach klawiszowych",
+      "description": "Szybkie skróty do nawigacji i zarządzania skarbcem działające w każdym układzie klawiatury.",
+      "editingHint": "Uwaga: Standardowe skróty edycji tekstu ({{mod}} + C / V / X / A / Z / Y) działają normalnie w polach tekstowych.",
+      "groups": {
+        "view": "Interfejs i widok",
+        "services": "Usługi, konta i zaznaczanie",
+        "vault": "Skarbiec, kopie i bezpieczeństwo"
+      },
+      "items": {
+        "search": "Szybkie wyszukiwanie usług",
+        "viewGrid": "Przełącz na widok siatki",
+        "viewList": "Przełącz na widok listy",
+        "toggleTitles": "Pokaż / ukryj tytuły kart",
+        "toggleSort": "Sortuj alfabetycznie (A - Z)",
+        "fullscreen": "Przełącz tryb pełnoekranowy",
+        "editService": "Edytuj otwartą usługę",
+        "toggleSelection": "Przełącz tryb wielokrotnego wyboru",
+        "selectAll": "Zaznacz wszystkie widoczne usługi",
+        "deleteItem": "Usuń otwartą lub zaznaczone usługi",
+        "escapeClose": "Zamknij okno / wyszukiwanie / wybór",
+        "settings": "Otwórz / zamknij Ustawienia",
+        "exportVault": "Eksportuj zaszyfrowaną kopię",
+        "importVault": "Importuj kopię skarbca (.dat)",
+        "externalImport": "Importuj konta (CSV / JSON)",
+        "openFolder": "Otwórz folder skarbca",
+        "lock": "Zablokuj skarbiec natychmiast",
+        "zoomIn": "Powiększ interfejs",
+        "zoomOut": "Pomniejsz interfejs",
+        "zoomReset": "Przywróć powiększenie 100%",
+        "newService": "Dodaj nową usługę (widok główny)",
+        "newAccount": "Dodaj nowe konto (wewnątrz usługi)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Nie udało się utworzyć archiwum przed importem ({{detail}}), ale Twoja poprzednia kopia została bezpiecznie zachowana w: {{path}}",
     "openBrowserFailed": "Nie udało się otworzyć łącza w przeglądarce: {{detail}}",
     "credentialWriteFailed": "Nie udało się zapisać kodu w magazynie poświadczeń systemu operacyjnego (kod błędu {{code}}).",
-    "credentialDeleteFailed": "Nie udało się usunąć kodu z magazynu poświadczeń systemu operacyjnego (kod błędu {{code}})."
+    "credentialDeleteFailed": "Nie udało się usunąć kodu z magazynu poświadczeń systemu operacyjnego (kod błędu {{code}}).",
+    "externalImportTooLarge": "Wybrany plik przekracza limit 10 MB dla importu zewnętrznego.",
+    "externalImportEmpty": "Wybrany plik importu jest pusty.",
+    "externalImportInvalidUtf8": "Wybrany plik nie jest prawidłowym tekstem UTF-8.",
+    "externalImportEncryptedJson": "Zaszyfrowane pliki JSON z Bitwarden nie mogą być importowane bezpośrednio. Wyeksportuj nieszyfrowany plik .json lub .csv.",
+    "externalImportUnrecognized": "Plik nie jest rozpoznanym eksportem przeglądarki ani menedżera haseł (.csv lub .json).",
+    "externalImportNoEntries": "W wybranym pliku nie znaleziono prawidłowych danych logowania.",
+    "externalImportTooManyEntries": "Plik przekracza limit ({{max}}) wpisów na jeden import.",
+    "externalImportExpired": "Podgląd importu wygasł. Wybierz plik ponownie.",
+    "externalImportNoneSelected": "Wybierz co najmniej jedno konto do zaimportowania.",
+    "externalImportSourcePathGone": "Ścieżka pliku źródłowego nie jest już dostępna w tej sesji."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Utracono zarówno hasło, jak i klucz odzyskiwania?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Sejf został pomyślnie zresetowany",
     "resetSuccessDetail": "Poprzedni lokalny sejf został usunięty. Możesz teraz utworzyć nowy sejf z nowym hasłem głównym i kluczem odzyskiwania.",
     "resetFailed": "Nie udało się zresetować lokalnego sejfu: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Importuj hasła i konta",
+    "description": "Zaimportuj dane wyeksportowane z przeglądarki lub innego menedżera haseł. Wszystko jest przetwarzane lokalnie w Rust.",
+    "sourceLabel": "Wybierz źródło (lub zostaw Wykrywanie automatyczne):",
+    "sources": {
+      "auto": "Wykrywanie automatyczne (Zalecane)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Hasła Apple",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Automatycznie wykrywa eksporty CSV oraz nieszyfrowane JSON z popularnych przeglądarek i menedżerów.",
+      "chromium": "Chrome, Edge lub Brave: Ustawienia -> Autouzupełnianie -> Menedżer haseł -> Eksportuj hasła (.csv).",
+      "firefox": "Firefox: Menu -> Hasła -> Opcje (...) -> Eksportuj dane logowania (.csv).",
+      "safari": "Safari lub Hasła na Macu: Plik -> Eksportuj wszystkie hasła (.csv).",
+      "bitwarden": "Bitwarden: Narzędzia -> Eksportuj sejf -> Wybierz .csv lub nieszyfrowany .json.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane lub KeePassXC: wyeksportuj jako standardowy .csv.",
+      "general": "W ustawieniach haseł dowolnej przeglądarki lub menedżera wyeksportuj dane logowania do nieszyfrowanego pliku CSV lub JSON, a następnie wybierz go tutaj."
+    },
+    "pickFileButton": "Wybierz plik eksportu (.csv lub .json)",
+    "parsingFile": "Bezpieczne analizowanie pliku...",
+    "statFormat": "Wykryty format",
+    "statSelected": "Gotowe do importu",
+    "statSkipped": "Pominięte duplikaty",
+    "accountsCount": "{{accounts}} kont | {{services}} usług",
+    "duplicatesCount": "{{count}} duplikat",
+    "unsupportedSkippedNotice": "Automatycznie pominięto {{count}} elementów innych niż loginy (np. bezpieczne notatki).",
+    "badgeMergeExisting": "Scal z istniejącą: {{name}}",
+    "badgeNewService": "Nowa usługa",
+    "badgePresetMatched": "Dopasowano",
+    "badgeEmail": "E-mail",
+    "badgeUsername": "Użytkownik",
+    "badgeDuplicateExisting": "Już w sejfie",
+    "badgeDuplicateInFile": "Duplikat w pliku",
+    "autoClassifyEmailsLabel": "Automatycznie zapisuj nazwy użytkowników w formacie e-mail w polu E-mail",
+    "skipDuplicatesLabel": "Automatycznie pomijaj zduplikowane konta",
+    "selectAll": "Zaznacz wszystko",
+    "deselectAll": "Wyczyść wybór",
+    "backButton": "Wybierz inny plik",
+    "importButton": "Importuj ({{count}}) kont",
+    "importingButton": "Szyfrowanie i zapisywanie...",
+    "successTitle": "Import zakończony i zaszyfrowany",
+    "successDetail": "Dodano {{accounts}} kont ({{services}} nowych usług, zaktualizowano {{merged}} istniejących).",
+    "securityWarningTitle": "Wskazówka bezpieczeństwa: usuń niezaszyfrowany plik",
+    "securityWarningDesc": "Plik źródłowy ({{file}}) pozostaje na dysku bez szyfrowania. Usuń go teraz trwale.",
+    "openSourceFolderButton": "Otwórz lokalizację pliku",
+    "doneButton": "Gotowe",
+    "failedGeneric": "Nie udało się przetworzyć pliku importu",
+    "howToExportToggle": "Jak wyeksportować plik z przeglądarki lub menedżera haseł?",
+    "pickFileAction": "Wybierz plik eksportu",
+    "searchPlaceholder": "Szukaj według nazwy usługi lub konta...",
+    "filterAll": "Wszystkie ({{count}})",
+    "filterNew": "Nowe ({{count}})",
+    "filterDuplicates": "Duplikaty ({{count}})",
+    "noFilterResults": "Brak kont pasujących do bieżącego wyszukiwania lub filtra.",
+    "expandModal": "Rozwiń widok",
+    "collapseModal": "Widok kompaktowy",
+    "passwordIncluded": "Hasło jest dołączone i gotowe do zaszyfrowanego importu"
   }
 }

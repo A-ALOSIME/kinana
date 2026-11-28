@@ -115,19 +115,25 @@
     "selectionStart": "انتخاب و حذف چند سرویس",
     "showTitlesHide": "پنهان‌سازی عنوان سرویس‌ها در کارت‌ها (نمای ساده)",
     "showTitlesShow": "همیشه عنوان سرویس‌ها در کارت‌ها نمایش داده شود",
-    "zoomOut": "کوچک‌نمایی (Ctrl + -)",
-    "zoomReset": "تنظیم مجدد بزرگ‌نمایی به ۱۰۰٪ (Ctrl + 0)",
-    "zoomIn": "بزرگ‌نمایی (Ctrl + =)",
+    "zoomOut": "کوچک‌نمایی",
+    "zoomReset": "تنظیم مجدد بزرگ‌نمایی به ۱۰۰٪",
+    "zoomIn": "بزرگ‌نمایی",
     "addService": "افزودن سرویس یا برنامه جدید",
     "exportVault": "صدور پشتیبان رمزگذاری‌شده از گاوصندوق (.dat)",
     "importVault": "ورود اطلاعات گاوصندوق از فایل (.dat)",
     "openVaultFolder": "باز کردن پوشه گاوصندوق",
     "settings": "تنظیمات امنیت و بازیابی گاوصندوق",
-    "lock": "قفل کردن"
+    "lock": "قفل کردن",
+    "searchServices": "جستجوی سرویس‌ها",
+    "searchPlaceholder": "جستجو بر اساس نام سرویس یا برنامه...",
+    "searchEmptyTitle": "هیچ سرویس مطابقی یافت نشد",
+    "searchEmptyHint": "عبارت دیگری را امتحان کنید یا فیلتر را پاک کنید.",
+    "externalImport": "ورود حساب‌ها (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "افزودن سرویس جدید",
-    "title": "هنوز هیچ سرویسی اضافه نشده است"
+    "title": "هنوز هیچ سرویسی اضافه نشده است",
+    "importExternalButton": "ورود حساب‌ها از مرورگر یا مدیر رمز عبور"
   },
   "services": {
     "pinnedTooltip": "سنجاق‌شده به بالا",
@@ -158,7 +164,7 @@
       "deselectAll": "لغو انتخاب همه",
       "selectAll": "انتخاب همه",
       "deleteSelected": "حذف موارد انتخابی ({{count}})",
-      "exitTooltip": "خروج از حالت انتخاب (Esc)"
+      "exitTooltip": "خروج از حالت انتخاب"
     }
   },
   "serviceDetail": {
@@ -356,11 +362,11 @@
     "descriptionSr": "تنظیمات امنیت و بازیابی گاوصندوق",
     "autoUnlock": {
       "title": "بازگشایی خودکار (بدون رمز عبور به طور پیش‌فرض)",
-      "enabledDesc": "فعال: Kinana با استفاده از سیستم مدیریت اعتبارنامه سیستم‌عامل ({{platform}}) به طور خودکار باز می‌شود.",
+      "enabledDesc": "فعال: Kinana به طور خودکار از طریق {{platform}} باز می‌شود.",
       "disabledDesc": "غیرفعال: در هر بار شروع برنامه از شما گذرواژه اصلی خواسته می‌شود.",
       "enableButton": "فعال‌سازی بازگشایی خودکار",
       "disableButton": "غیرفعال‌سازی بازگشایی خودکار",
-      "keyringUnavailable": "سیستم مدیریت اعتبارنامه سیستم‌عامل ({{platform}}) در حال حاضر در دسترس نیست.",
+      "keyringUnavailable": "مخزن اعتبارنامه {{platform}} در حال حاضر در دسترس نیست.",
       "keyringUnavailableHintDefault": "لطفاً اطمینان حاصل کنید که سرویس کی‌رینگ (gnome-keyring یا kwallet) در حال اجراست.",
       "warningEnabled": "توجه: کد عبور اصلی شما به صورت محلی در {{platform}} ذخیره شده است.",
       "warningDisabled": "با فعال‌سازی بازگشایی خودکار، کد عبور شما در {{platform}} ذخیره می‌شود.",
@@ -420,12 +426,48 @@
       "importButton": "ورود اطلاعات گاوصندوق از فایل",
       "openFolderButton": "باز کردن پوشه گاوصندوق",
       "exportSuccess": "پشتیبان رمزگذاری‌شده گاوصندوق با موفقیت صادر شد:\n{{path}}",
-      "exportFailed": "صدور گاوصندوق با شکست مواجه شد"
+      "exportFailed": "صدور گاوصندوق با شکست مواجه شد",
+      "importExternalButton": "ورود حساب‌ها (CSV / JSON)",
+      "importExternalHint": "حساب‌های خروجی‌گرفته‌شده از هر مرورگر یا مدیر گذرواژه‌ای را بدون جایگزینی داده‌های فعلی در گاوصندوق خود ادغام کنید."
+    },
+    "shortcuts": {
+      "title": "راهنمای میانبرهای صفحه‌کلید",
+      "description": "میانبرهای سریع برای ناوبری و مدیریت گاوصندوق در همه چیدمان‌های صفحه‌کلید.",
+      "editingHint": "نکته: میانبرهای ویرایش متن ({{mod}} + C / V / X / A / Z / Y) در تمام کادرهای متنی به‌طور عادی کار می‌کنند.",
+      "groups": {
+        "view": "ظاهر و نما",
+        "services": "سرویس‌ها، حساب‌ها و انتخاب",
+        "vault": "گاوصندوق، پشتیبان و امنیت"
+      },
+      "items": {
+        "search": "جستجوی سریع سرویس‌ها",
+        "viewGrid": "تغییر به نمای شبکه‌ای",
+        "viewList": "تغییر به نمای فهرستی",
+        "toggleTitles": "نمایش / پنهان کردن عنوان کارت‌ها",
+        "toggleSort": "مرتب‌سازی الفبایی",
+        "fullscreen": "حالت تمام‌صفحه",
+        "editService": "ویرایش سرویس باز",
+        "toggleSelection": "فعال / غیرفعال کردن انتخاب چندتایی",
+        "selectAll": "انتخاب همه سرویس‌های نمایش‌داده‌شده",
+        "deleteItem": "حذف سرویس باز یا موارد انتخاب‌شده",
+        "escapeClose": "بستن پنجره / جستجو / انتخاب",
+        "settings": "باز / بسته کردن تنظیمات",
+        "exportVault": "خروجی نسخه پشتیبان رمزنگاری‌شده",
+        "importVault": "ورود فایل پشتیبان (.dat)",
+        "externalImport": "ورود حساب‌ها (CSV / JSON)",
+        "openFolder": "باز کردن پوشه گاوصندوق",
+        "lock": "قفل فوری گاوصندوق",
+        "zoomIn": "بزرگ‌نمایی رابط کاربری",
+        "zoomOut": "کوچک‌نمایی رابط کاربری",
+        "zoomReset": "بازنشانی بزرگ‌نمایی به 100%",
+        "newService": "افزودن سرویس جدید (در نمای اصلی)",
+        "newAccount": "افزودن حساب جدید (داخل سرویس باز)"
+      }
     }
   },
   "autoUnlockModal": {
     "title": "فعال‌سازی بازگشایی خودکار",
-    "description": "پین یا گذرواژه اصلی فعلی خود را وارد کنید تا به صورت رمزگذاری‌شده در سیستم ذخیره اعتبارنامه سیستم‌عامل ({{platform}}) ذخیره شود.",
+    "description": "پین یا گذرواژه اصلی فعلی خود را وارد کنید تا به صورت رمزگذاری‌شده در {{platform}} ذخیره شود.",
     "label": "پین یا گذرواژه اصلی فعلی را وارد کنید",
     "showPin": "نمایش کد عبور",
     "hidePin": "پنهان‌سازی کد عبور",
@@ -539,7 +581,17 @@
     "importArchiveWarning": "ایجاد آرشیو قبل از ورود اطلاعات ناموفق بود ({{detail}})، اما پشتیبان قبلی شما حفظ شده است: {{path}}",
     "openBrowserFailed": "باز کردن پیوند در مرورگر با شکست مواجه شد: {{detail}}",
     "credentialWriteFailed": "ذخیره کد عبور در سیستم اعتبارنامه با شکست مواجه شد (کد خطا: {{code}}).",
-    "credentialDeleteFailed": "حذف کد عبور از سیستم اعتبارنامه با شکست مواجه شد (کد خطا: {{code}})."
+    "credentialDeleteFailed": "حذف کد عبور از سیستم اعتبارنامه با شکست مواجه شد (کد خطا: {{code}}).",
+    "externalImportTooLarge": "حجم فایل انتخاب‌شده از حد مجاز 10 مگابایت بیشتر است.",
+    "externalImportEmpty": "فایل انتخاب‌شده خالی است.",
+    "externalImportInvalidUtf8": "فایل انتخاب‌شده متن معتبر UTF-8 نیست.",
+    "externalImportEncryptedJson": "فایل JSON رمزنگاری‌شده Bitwarden مستقیماً پشتیبانی نمی‌شود. لطفاً خروجی غیررمزنگاری‌شده .json یا .csv بگیرید.",
+    "externalImportUnrecognized": "قالب فایل خروجی از مرورگر یا مدیر رمز عبور معتبر نیست (.csv یا .json).",
+    "externalImportNoEntries": "هیچ اطلاعات ورود معتبری در این فایل یافت نشد.",
+    "externalImportTooManyEntries": "تعداد رکوردهای فایل از سقف مجاز ({{max}}) بیشتر است.",
+    "externalImportExpired": "نشست پیش‌نمایش منقضی شده است. لطفاً فایل را دوباره انتخاب کنید.",
+    "externalImportNoneSelected": "لطفاً حداقل یک حساب برای ورود انتخاب کنید.",
+    "externalImportSourcePathGone": "مسیر فایل مبدا دیگر در این نشست در دسترس نیست."
   },
   "resetVault": {
     "recoveryNoticeTitle": "رمز عبور و کلید بازیابی را همزمان گم کرده‌اید؟",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "صندوق با موفقیت بازنشانی شد",
     "resetSuccessDetail": "صندوق محلی قبلی حذف شد. اکنون می‌توانید یک صندوق جدید با رمز عبور اصلی و کلید بازیابی تازه بسازید.",
     "resetFailed": "بازنشانی صندوق محلی ناموفق بود: {{detail}}"
+  },
+  "externalImport": {
+    "title": "ورود رمزهای عبور و حساب‌ها",
+    "description": "اطلاعات ورود خروجی‌گرفته‌شده از مرورگر یا سایر مدیران رمز عبور را وارد کنید. پردازش به‌طور کامل و محلی در Rust انجام می‌شود.",
+    "sourceLabel": "منبع را انتخاب کنید (یا روی تشخیص خودکار بگذارید):",
+    "sources": {
+      "auto": "تشخیص خودکار (توصیه‌شده)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "فایل‌های CSV و JSON غیررمزنگاری‌شده مرورگرها و مدیران رمز عبور محبوب را خودکار تشخیص می‌دهد.",
+      "chromium": "Chrome / Edge / Brave: تنظیمات -> تکمیل خودکار و رمزها -> مدیر رمز عبور -> خروجی (.csv).",
+      "firefox": "Firefox: منو -> Passwords -> گزینه‌ها (...) -> Export Logins (.csv).",
+      "safari": "Safari یا Passwords در مک: File -> Export All Passwords (.csv).",
+      "bitwarden": "Bitwarden: Tools -> Export Vault -> انتخاب .csv یا .json بدون رمز.",
+      "managers": "1Password / LastPass / Proton Pass / Dashlane / KeePassXC: خروجی استاندارد .csv بگیرید.",
+      "general": "از بخش تنظیمات گذرواژه‌های هر مرورگر یا مدیر گذرواژه، حساب‌ها را به‌صورت فایل CSV یا JSON رمزنگاری‌نشده خروجی بگیرید و اینجا انتخاب کنید."
+    },
+    "pickFileButton": "انتخاب فایل (.csv یا .json)",
+    "parsingFile": "در حال بررسی امن فایل...",
+    "statFormat": "قالب شناسایی‌شده",
+    "statSelected": "آماده ورود",
+    "statSkipped": "تکراری‌های ردشده",
+    "accountsCount": "{{accounts}} حساب | {{services}} سرویس",
+    "duplicatesCount": "{{count}} تکراری",
+    "unsupportedSkippedNotice": "{{count}} مورد غیرورودی (مانند یادداشت‌های امن) به‌صورت خودکار نادیده گرفته شد.",
+    "badgeMergeExisting": "ادغام در سرویس موجود: {{name}}",
+    "badgeNewService": "سرویس جدید",
+    "badgePresetMatched": "تطبیق‌یافته",
+    "badgeEmail": "ایمیل",
+    "badgeUsername": "نام کاربری",
+    "badgeDuplicateExisting": "موجود در گاوصندوق",
+    "badgeDuplicateInFile": "تکراری در فایل",
+    "autoClassifyEmailsLabel": "دسته‌بندی خودکار شناسه‌های دارای فرمت ایمیل در فیلد ایمیل",
+    "skipDuplicatesLabel": "رد کردن خودکار حساب‌های تکراری",
+    "selectAll": "انتخاب همه",
+    "deselectAll": "پاک کردن انتخاب",
+    "backButton": "انتخاب فایل دیگر",
+    "importButton": "ورود ({{count}}) حساب",
+    "importingButton": "در حال رمزنگاری و ذخیره...",
+    "successTitle": "ورود و رمزنگاری با موفقیت انجام شد",
+    "successDetail": "{{accounts}} حساب اضافه شد ({{services}} سرویس جدید، {{merged}} سرویس موجود به‌روزرسانی شد).",
+    "securityWarningTitle": "هشدار امنیتی: فایل متنی خروجی را حذف کنید",
+    "securityWarningDesc": "فایل ({{file}}) همچنان بدون رمزنگاری روی دیسک باقی مانده است. اکنون آن را برای همیشه پاک کنید.",
+    "openSourceFolderButton": "باز کردن پوشه فایل",
+    "doneButton": "پایان",
+    "failedGeneric": "پردازش فایل ورودی ناموفق بود",
+    "howToExportToggle": "چگونه از مرورگر یا مدیر گذرواژه خروجی بگیرم؟",
+    "pickFileAction": "انتخاب فایل خروجی",
+    "searchPlaceholder": "جستجو بر اساس نام سرویس یا حساب...",
+    "filterAll": "همه ({{count}})",
+    "filterNew": "جدید ({{count}})",
+    "filterDuplicates": "تکراری ({{count}})",
+    "noFilterResults": "هیچ حسابی با جستجو یا فیلتر فعلی مطابقت ندارد.",
+    "expandModal": "بزرگ‌نمایی پنجره",
+    "collapseModal": "نمای فشرده",
+    "passwordIncluded": "گذرواژه همراه است و برای درون‌ریزی رمزنگاری‌شده آماده است"
   }
 }

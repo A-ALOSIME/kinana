@@ -115,19 +115,25 @@
     "selectionStart": "Birden çok hizmeti seç ve sil",
     "showTitlesHide": "Kartlardaki hizmet başlıklarını gizle (temiz görünüm)",
     "showTitlesShow": "Kartlardaki hizmet başlıklarını her zaman göster",
-    "zoomOut": "Uzaklaştır (Ctrl + -)",
-    "zoomReset": "Yakınlaştırmayı %100'e Sıfırla (Ctrl + 0)",
-    "zoomIn": "Yakınlaştır (Ctrl + =)",
+    "zoomOut": "Uzaklaştır",
+    "zoomReset": "Yakınlaştırmayı %100'e Sıfırla",
+    "zoomIn": "Yakınlaştır",
     "addService": "Yeni hizmet veya uygulama ekle",
     "exportVault": "Şifreli kasa yedeğini dışa aktar (.dat)",
     "importVault": "Dosyadan kasayı içe aktar (.dat)",
     "openVaultFolder": "Kasa klasörünü aç",
     "settings": "Güvenlik ve Kasa Kurtarma Ayarları",
-    "lock": "Kilitle"
+    "lock": "Kilitle",
+    "searchServices": "Hizmetlerde ara",
+    "searchPlaceholder": "Hizmet veya uygulama adına göre ara...",
+    "searchEmptyTitle": "Eşleşen hizmet bulunamadı",
+    "searchEmptyHint": "Başka bir kelime deneyin veya arama filtresini temizleyin.",
+    "externalImport": "Hesapları içe aktar (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Yeni hizmet ekle",
-    "title": "Henüz hizmet eklenmedi"
+    "title": "Henüz hizmet eklenmedi",
+    "importExternalButton": "Tarayıcı veya Parola Yöneticisinden İçe Aktar"
   },
   "services": {
     "pinnedTooltip": "Başa sabitlendi",
@@ -158,7 +164,7 @@
       "deselectAll": "Tüm Seçimi Kaldır",
       "selectAll": "Tümünü Seç",
       "deleteSelected": "Seçilenleri Sil ({{count}})",
-      "exitTooltip": "Seçim modundan çık (Esc)"
+      "exitTooltip": "Seçim modundan çık"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Kasayı Dosyadan İçe Aktar",
       "openFolderButton": "Kasa Klasörünü Aç",
       "exportSuccess": "Şifreli kasa yedeği başarıyla şuraya aktarıldı:\n{{path}}",
-      "exportFailed": "Kasa dışa aktarılamadı"
+      "exportFailed": "Kasa dışa aktarılamadı",
+      "importExternalButton": "Hesapları İçe Aktar (CSV / JSON)",
+      "importExternalHint": "Herhangi bir tarayıcı veya parola yöneticisinden dışa aktarılan hesapları mevcut verilerinizi silmeden kasanızla birleştirin."
+    },
+    "shortcuts": {
+      "title": "Klavye Kısayolları Rehberi",
+      "description": "Tüm klavye düzenlerinde kasanızı hızlıca yönetmek için klavye kısayolları.",
+      "editingHint": "Not: Standart metin düzenleme kısayolları ({{mod}} + C / V / X / A / Z / Y) tüm giriş alanlarında normal çalışır.",
+      "groups": {
+        "view": "Arayüz ve Görünüm",
+        "services": "Hizmetler, Hesaplar ve Seçim",
+        "vault": "Kasa, Yedekler ve Güvenlik"
+      },
+      "items": {
+        "search": "Hızlı hizmet arama",
+        "viewGrid": "Izgara görünümüne geç",
+        "viewList": "Liste görünümüne geç",
+        "toggleTitles": "Kart başlıklarını göster / gizle",
+        "toggleSort": "Alfabetik sıralama (A - Z)",
+        "fullscreen": "Tam ekranı aç / kapat",
+        "editService": "Açık hizmeti düzenle",
+        "toggleSelection": "Çoklu seçim modunu aç / kapat",
+        "selectAll": "Görünür tüm hizmetleri seç",
+        "deleteItem": "Açık veya seçili hizmetleri sil",
+        "escapeClose": "Pencere / arama / seçimi kapat",
+        "settings": "Ayarları aç / kapat",
+        "exportVault": "Şifreli yedek dışa aktar",
+        "importVault": "Kasa yedeğini içe aktar (.dat)",
+        "externalImport": "Hesapları içe aktar (CSV / JSON)",
+        "openFolder": "Kasa klasörünü aç",
+        "lock": "Kasayı hemen kilitle",
+        "zoomIn": "Arayüzü yakınlaştır",
+        "zoomOut": "Arayüzü uzaklaştır",
+        "zoomReset": "Yakınlaştırmayı 100% sıfırla",
+        "newService": "Yeni hizmet ekle (ana görünümde)",
+        "newAccount": "Yeni hesap ekle (açık hizmet içinde)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "İçe aktarma öncesi arşiv oluşturulamadı ({{detail}}), ancak önceki kasa yedeğiniz şurada güvenle saklandı: {{path}}",
     "openBrowserFailed": "Bağlantı tarayıcıda açılamadı: {{detail}}",
     "credentialWriteFailed": "Parola işletim sistemi kimlik bilgisi deposuna kaydedilemedi (hata kodu {{code}}).",
-    "credentialDeleteFailed": "Parola işletim sistemi kimlik bilgisi deposundan silinemedi (hata kodu {{code}})."
+    "credentialDeleteFailed": "Parola işletim sistemi kimlik bilgisi deposundan silinemedi (hata kodu {{code}}).",
+    "externalImportTooLarge": "Seçilen dosya 10 MB harici içe aktarma sınırını aşıyor.",
+    "externalImportEmpty": "Seçilen içe aktarma dosyası boş.",
+    "externalImportInvalidUtf8": "Seçilen dosya geçerli UTF-8 metni değil.",
+    "externalImportEncryptedJson": "Şifreli Bitwarden JSON dosyaları doğrudan içe aktarılamaz. Şifresiz .json veya .csv dosyası dışa aktarın.",
+    "externalImportUnrecognized": "Dosya tanınan bir tarayıcı veya parola yöneticisi dışa aktarımı değil (.csv veya .json).",
+    "externalImportNoEntries": "Seçilen dosyada geçerli oturum açma bilgisi bulunamadı.",
+    "externalImportTooManyEntries": "Dosya, içe aktarma başına maksimum ({{max}}) kayıt sınırını aşıyor.",
+    "externalImportExpired": "İçe aktarma önizleme oturumu sona erdi. Lütfen dosyayı tekrar seçin.",
+    "externalImportNoneSelected": "Lütfen içe aktarmak için en az bir hesap seçin.",
+    "externalImportSourcePathGone": "Kaynak dosya yolu bu oturumda artık kullanılamıyor."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Hem şifrenizi hem de kurtarma anahtarınızı mı kaybettiniz?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Kasa Başarıyla Sıfırlandı",
     "resetSuccessDetail": "Önceki yerel kasa kaldırıldı. Artık yeni bir ana şifre ve kurtarma anahtarı ile yeni bir kasa oluşturabilirsiniz.",
     "resetFailed": "Yerel kasa sıfırlanamadı: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Parola ve Hesapları İçe Aktar",
+    "description": "Bir web tarayıcısından veya parola yöneticisinden dışa aktarılan hesapları içe aktarın. Tüm işlemler yerel olarak Rust içinde yapılır.",
+    "sourceLabel": "Kaynak seçin (veya Otomatik Algıla bırakın):",
+    "sources": {
+      "auto": "Otomatik Algıla (Önerilen)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Parolalar",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Popüler tarayıcı ve parola yöneticilerinden gelen CSV ve şifresiz JSON dosyalarını otomatik tanır.",
+      "chromium": "Chrome, Edge veya Brave: Ayarlar -> Otomatik Doldurma -> Şifre Yöneticisi -> Şifreleri dışa aktar (.csv).",
+      "firefox": "Firefox: Menü -> Parolalar -> Seçenekler (...) -> Girişleri Dışa Aktar (.csv).",
+      "safari": "Mac'te Safari veya Parolalar: Dosya -> Tüm Parolaları Dışa Aktar (.csv).",
+      "bitwarden": "Bitwarden: Araçlar -> Kasayı Dışa Aktar -> .csv veya Şifresiz .json seçin.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane veya KeePassXC: Standart .csv olarak dışa aktarın.",
+      "general": "Herhangi bir tarayıcı veya parola yöneticisinin parola ayarlarından hesaplarınızı şifresiz CSV veya JSON olarak dışa aktarın ve buradan seçin."
+    },
+    "pickFileButton": "Dışa Aktarım Dosyası Seç (.csv veya .json)",
+    "parsingFile": "Dosya güvenle analiz ediliyor...",
+    "statFormat": "Algılanan Biçim",
+    "statSelected": "İçe Aktarmaya Hazır",
+    "statSkipped": "Atlanan Yineleme",
+    "accountsCount": "{{accounts}} hesap | {{services}} hizmet",
+    "duplicatesCount": "{{count}} kopya",
+    "unsupportedSkippedNotice": "Giriş hesabı olmayan {{count}} öğe (güvenli notlar vb.) otomatik olarak atlandı.",
+    "badgeMergeExisting": "Mevcutla birleştir: {{name}}",
+    "badgeNewService": "Yeni hizmet",
+    "badgePresetMatched": "Eşleşti",
+    "badgeEmail": "E-posta",
+    "badgeUsername": "Kullanıcı adı",
+    "badgeDuplicateExisting": "Kasada mevcut",
+    "badgeDuplicateInFile": "Dosyada mükerrer",
+    "autoClassifyEmailsLabel": "E-posta biçimindeki kullanıcı adlarını otomatik olarak E-posta alanına kaydet",
+    "skipDuplicatesLabel": "Yinelenen hesapları otomatik atla",
+    "selectAll": "Tümünü Seç",
+    "deselectAll": "Seçimi Temizle",
+    "backButton": "Başka Dosya Seç",
+    "importButton": "({{count}}) Hesabı İçe Aktar",
+    "importingButton": "Şifreleniyor ve Kaydediliyor...",
+    "successTitle": "İçe Aktarma Tamamlandı ve Şifrelendi",
+    "successDetail": "{{accounts}} hesap eklendi ({{services}} yeni hizmet, {{merged}} mevcut hizmet güncellendi).",
+    "securityWarningTitle": "Güvenlik Uyarısı: Düz Metin Dosyasını Silin",
+    "securityWarningDesc": "Kaynak dosya ({{file}}) diskinizde hâlâ şifresiz duruyor. İşiniz bittikten sonra kalıcı olarak silin.",
+    "openSourceFolderButton": "Dosya Konumunu Aç",
+    "doneButton": "Tamam",
+    "failedGeneric": "İçe aktarma dosyası işlenemedi",
+    "howToExportToggle": "Tarayıcımdan veya parola yöneticimden nasıl dosya dışa aktarırım?",
+    "pickFileAction": "Dışa Aktarma Dosyası Seç",
+    "searchPlaceholder": "Hizmet adı veya hesaba göre ara...",
+    "filterAll": "Tümü ({{count}})",
+    "filterNew": "Yeni ({{count}})",
+    "filterDuplicates": "Yinelenenler ({{count}})",
+    "noFilterResults": "Mevcut arama veya filtreyle eşleşen hesap yok.",
+    "expandModal": "Görünümü genişlet",
+    "collapseModal": "Kompakt görünüm",
+    "passwordIncluded": "Parola dahil edildi ve şifreli içe aktarmaya hazır"
   }
 }

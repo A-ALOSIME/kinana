@@ -115,19 +115,25 @@
     "selectionStart": "批量選取並刪除服務",
     "showTitlesHide": "隱藏卡片上的服務名稱 (極簡檢視)",
     "showTitlesShow": "一律顯示卡片上的服務名稱",
-    "zoomOut": "縮小 (Ctrl + -)",
-    "zoomReset": "重設縮放比例為 100% (Ctrl + 0)",
-    "zoomIn": "放大 (Ctrl + =)",
+    "zoomOut": "縮小",
+    "zoomReset": "重設縮放比例為 100%",
+    "zoomIn": "放大",
     "addService": "新增服務或應用程式",
     "exportVault": "匯出加密密碼庫備份 (.dat)",
     "importVault": "從檔案匯入密碼庫 (.dat)",
     "openVaultFolder": "開啟密碼庫資料夾",
     "settings": "安全性與密碼庫復原設定",
-    "lock": "鎖定"
+    "lock": "鎖定",
+    "searchServices": "搜尋服務",
+    "searchPlaceholder": "依服務或應用程式名稱搜尋...",
+    "searchEmptyTitle": "找不到相符的服務",
+    "searchEmptyHint": "請嘗試其他關鍵字或清除篩選條件。",
+    "externalImport": "匯入帳戶 (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "新增服務",
-    "title": "尚未新增任何服務"
+    "title": "尚未新增任何服務",
+    "importExternalButton": "從瀏覽器或密碼管理員匯入"
   },
   "services": {
     "pinnedTooltip": "已釘選至頂部",
@@ -158,7 +164,7 @@
       "deselectAll": "取消全選",
       "selectAll": "全選",
       "deleteSelected": "刪除所選項 ({{count}})",
-      "exitTooltip": "結束選取模式 (Esc)"
+      "exitTooltip": "結束選取模式"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "從檔案匯入密碼庫",
       "openFolderButton": "開啟密碼庫資料夾",
       "exportSuccess": "加密密碼庫備份已成功匯出至:\n{{path}}",
-      "exportFailed": "匯出密碼庫失敗"
+      "exportFailed": "匯出密碼庫失敗",
+      "importExternalButton": "匯入帳號 (CSV / JSON)",
+      "importExternalHint": "將從任何瀏覽器或密碼管理員匯出的帳戶合併至目前保險箱，不會覆蓋現有資料。"
+    },
+    "shortcuts": {
+      "title": "鍵盤快捷鍵指南",
+      "description": "用於快速瀏覽與管理保險箱的快捷鍵，支援各種鍵盤配置。",
+      "editingHint": "提示：一般文字編輯快捷鍵（{{mod}} + C / V / X / A / Z / Y）在所有輸入框中皆可正常使用。",
+      "groups": {
+        "view": "介面與檢視",
+        "services": "服務、帳戶與選取",
+        "vault": "保險箱、備份與安全"
+      },
+      "items": {
+        "search": "快速搜尋服務",
+        "viewGrid": "切換至格線檢視",
+        "viewList": "切換至清單檢視",
+        "toggleTitles": "顯示 / 隱藏卡片標題",
+        "toggleSort": "依字母排序 (A - Z)",
+        "fullscreen": "切換全螢幕模式",
+        "editService": "編輯目前開啟的服務",
+        "toggleSelection": "開啟 / 結束多選模式",
+        "selectAll": "全選目前顯示的服務",
+        "deleteItem": "刪除目前或已選取的服務",
+        "escapeClose": "關閉視窗 / 搜尋 / 多選模式",
+        "settings": "開啟 / 關閉設定",
+        "exportVault": "匯出加密保險箱備份",
+        "importVault": "從檔案匯入保險箱 (.dat)",
+        "externalImport": "匯入帳戶 (CSV / JSON)",
+        "openFolder": "開啟保險箱資料夾",
+        "lock": "立即鎖定保險箱",
+        "zoomIn": "放大介面",
+        "zoomOut": "縮小介面",
+        "zoomReset": "重設縮放至 100%",
+        "newService": "新增服務（在主畫面）",
+        "newAccount": "新增帳戶（在開啟的服務內）"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "匯入前無法建立封存檔 ({{detail}})，但您先前的備份已妥善保留於: {{path}}",
     "openBrowserFailed": "在瀏覽器中開啟連結失敗: {{detail}}",
     "credentialWriteFailed": "儲存認證至系統認證管理員失敗 (錯誤代碼 {{code}})。",
-    "credentialDeleteFailed": "從系統認證管理員刪除認證失敗 (錯誤代碼 {{code}})。"
+    "credentialDeleteFailed": "從系統認證管理員刪除認證失敗 (錯誤代碼 {{code}})。",
+    "externalImportTooLarge": "所選檔案超出外部匯入 10 MB 大小限制。",
+    "externalImportEmpty": "所選匯入檔案為空。",
+    "externalImportInvalidUtf8": "所選檔案不是有效的 UTF-8 文字。",
+    "externalImportEncryptedJson": "無法直接匯入加密的 Bitwarden JSON 檔案，請改為匯出未加密的 .json 或 .csv 檔案。",
+    "externalImportUnrecognized": "無法辨識此檔案格式，請選擇瀏覽器或密碼管理員匯出的 .csv 或 .json 檔案。",
+    "externalImportNoEntries": "在所選檔案中找不到有效的登入憑證。",
+    "externalImportTooManyEntries": "所選檔案的項目數超出單次匯入上限 ({{max}})。",
+    "externalImportExpired": "匯入預覽已過期或被清除，請重新選擇檔案。",
+    "externalImportNoneSelected": "請至少選擇一個帳號進行匯入。",
+    "externalImportSourcePathGone": "此工作階段中的來源檔案路徑已失效。"
   },
   "resetVault": {
     "recoveryNoticeTitle": "同時遺失了主密碼與復原金鑰？",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "保存庫重設成功",
     "resetSuccessDetail": "已成功移除先前的本機保存庫。您現在可以使用新的主密碼與復原金鑰建立新保存庫。",
     "resetFailed": "重設本機保存庫失敗：{{detail}}"
+  },
+  "externalImport": {
+    "title": "匯入密碼與帳號",
+    "description": "匯入瀏覽器或其他密碼管理員匯出的憑證檔案。所有資料完全於本地 Rust 核心解析並安全合併。",
+    "sourceLabel": "選擇來源（或保留自動偵測）：",
+    "sources": {
+      "auto": "自動偵測（建議）",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / 蘋果密碼",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "自動辨識主流瀏覽器與密碼管理員匯出的 CSV 與未加密 JSON 檔案。",
+      "chromium": "Chrome / Edge / Brave：設定 -> 自動填入與密碼 -> 密碼管理員 -> 設定 -> 匯出密碼 (.csv)。",
+      "firefox": "Firefox：選單 -> 密碼 -> 選項 (...) -> 匯出登入資料 (.csv)。",
+      "safari": "Mac 版 Safari 或密碼 App：檔案 -> 匯出所有密碼 (.csv)。",
+      "bitwarden": "Bitwarden：工具 -> 匯出保險庫 -> 選擇 .csv 或未加密的 .json。",
+      "managers": "1Password / LastPass / Proton Pass / Dashlane / KeePassXC：匯出為標準 .csv 檔案。",
+      "general": "在任何瀏覽器或密碼管理員的密碼設定中，將登入資訊匯出為未加密的 CSV 或 JSON 檔案，然後於此處選取即可自動分類。"
+    },
+    "pickFileButton": "選擇匯出檔案 (.csv 或 .json)",
+    "parsingFile": "正在安全解析檔案...",
+    "statFormat": "偵測格式",
+    "statSelected": "準備匯入",
+    "statSkipped": "已略過重複",
+    "accountsCount": "{{accounts}} 個帳號 | {{services}} 個服務",
+    "duplicatesCount": "{{count}} 個重複",
+    "unsupportedSkippedNotice": "已自動略過 {{count}} 筆非登入項目（例如安全筆記等）。",
+    "badgeMergeExisting": "合併至現有服務：{{name}}",
+    "badgeNewService": "新服務",
+    "badgePresetMatched": "已比對",
+    "badgeEmail": "電子郵件",
+    "badgeUsername": "使用者名稱",
+    "badgeDuplicateExisting": "保險庫中已存在",
+    "badgeDuplicateInFile": "檔案內重複",
+    "autoClassifyEmailsLabel": "自動將電子郵件格式的使用者名稱歸類至電子郵件欄位",
+    "skipDuplicatesLabel": "自動略過重複帳號",
+    "selectAll": "全選",
+    "deselectAll": "清除選取",
+    "backButton": "重選檔案",
+    "importButton": "匯入 ({{count}}) 個帳號",
+    "importingButton": "正在加密儲存...",
+    "successTitle": "匯入並加密完成",
+    "successDetail": "已新增 {{accounts}} 個帳號（{{services}} 個新服務，更新 {{merged}} 個現有服務）。",
+    "securityWarningTitle": "安全提醒：請立即刪除明文匯出檔案",
+    "securityWarningDesc": "原檔案 ({{file}}) 仍以未加密形式儲存在磁碟上，請在完成後永久刪除並清空資源回收筒。",
+    "openSourceFolderButton": "開啟檔案位置",
+    "doneButton": "完成",
+    "failedGeneric": "無法處理匯入檔案",
+    "howToExportToggle": "如何從瀏覽器或密碼管理員匯出檔案？",
+    "pickFileAction": "選擇匯出檔案",
+    "searchPlaceholder": "依服務名稱或帳號搜尋...",
+    "filterAll": "全部 ({{count}})",
+    "filterNew": "新增 ({{count}})",
+    "filterDuplicates": "重複 ({{count}})",
+    "noFilterResults": "沒有符合目前搜尋或篩選條件的帳號。",
+    "expandModal": "展開檢視",
+    "collapseModal": "精簡檢視",
+    "passwordIncluded": "已包含密碼並準備好進行加密匯入"
   }
 }

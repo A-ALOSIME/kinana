@@ -115,19 +115,25 @@
     "selectionStart": "Selecionar e excluir vários serviços",
     "showTitlesHide": "Ocultar títulos dos serviços nos cartões (visual limpo)",
     "showTitlesShow": "Sempre mostrar títulos dos serviços nos cartões",
-    "zoomOut": "Diminuir zoom (Ctrl + -)",
-    "zoomReset": "Redefinir zoom para 100% (Ctrl + 0)",
-    "zoomIn": "Aumentar zoom (Ctrl + =)",
+    "zoomOut": "Diminuir zoom",
+    "zoomReset": "Redefinir zoom para 100%",
+    "zoomIn": "Aumentar zoom",
     "addService": "Adicionar novo serviço ou aplicativo",
     "exportVault": "Exportar backup criptografado do cofre (.dat)",
     "importVault": "Importar cofre a partir de arquivo (.dat)",
     "openVaultFolder": "Abrir pasta do cofre",
     "settings": "Configurações de segurança e recuperação",
-    "lock": "Bloquear"
+    "lock": "Bloquear",
+    "searchServices": "Pesquisar serviços",
+    "searchPlaceholder": "Pesquisar por nome do serviço ou aplicativo...",
+    "searchEmptyTitle": "Nenhum serviço correspondente encontrado",
+    "searchEmptyHint": "Tente outra palavra-chave ou limpe o filtro.",
+    "externalImport": "Importar contas (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Adicionar novo serviço",
-    "title": "Nenhum serviço adicionado ainda"
+    "title": "Nenhum serviço adicionado ainda",
+    "importExternalButton": "Importar de navegador ou gerenciador"
   },
   "services": {
     "pinnedTooltip": "Fixado no topo",
@@ -158,7 +164,7 @@
       "deselectAll": "Desmarcar todos",
       "selectAll": "Selecionar todos",
       "deleteSelected": "Excluir selecionados ({{count}})",
-      "exitTooltip": "Sair do modo de seleção (Esc)"
+      "exitTooltip": "Sair do modo de seleção"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Importar cofre a partir de arquivo",
       "openFolderButton": "Abrir pasta do cofre",
       "exportSuccess": "Backup criptografado do cofre exportado com sucesso para:\n{{path}}",
-      "exportFailed": "Falha ao exportar o cofre"
+      "exportFailed": "Falha ao exportar o cofre",
+      "importExternalButton": "Importar contas (CSV / JSON)",
+      "importExternalHint": "Mescle contas exportadas de qualquer navegador ou gerenciador de senhas no seu cofre atual sem substituir os dados existentes."
+    },
+    "shortcuts": {
+      "title": "Guia de atalhos de teclado",
+      "description": "Atalhos rápidos para navegar e gerenciar seu cofre em qualquer layout de teclado.",
+      "editingHint": "Nota: Os atalhos de edição de texto ({{mod}} + C / V / X / A / Z / Y) funcionam normalmente nos campos.",
+      "groups": {
+        "view": "Interface e visualização",
+        "services": "Serviços, contas e seleção",
+        "vault": "Cofre, backups e segurança"
+      },
+      "items": {
+        "search": "Busca rápida de serviços",
+        "viewGrid": "Alternar para visualização em grade",
+        "viewList": "Alternar para visualização em lista",
+        "toggleTitles": "Mostrar / ocultar títulos dos cartões",
+        "toggleSort": "Ordenação alfabética (A - Z)",
+        "fullscreen": "Alternar tela cheia",
+        "editService": "Editar serviço aberto",
+        "toggleSelection": "Ativar / sair da seleção múltipla",
+        "selectAll": "Selecionar todos os serviços visíveis",
+        "deleteItem": "Excluir serviço aberto ou selecionados",
+        "escapeClose": "Fechar diálogo / busca / seleção",
+        "settings": "Abrir / fechar Configurações",
+        "exportVault": "Exportar backup criptografado",
+        "importVault": "Importar backup do cofre (.dat)",
+        "externalImport": "Importar contas (CSV / JSON)",
+        "openFolder": "Abrir pasta do cofre",
+        "lock": "Bloquear cofre imediatamente",
+        "zoomIn": "Ampliar interface",
+        "zoomOut": "Reduzir interface",
+        "zoomReset": "Redefinir zoom para 100%",
+        "newService": "Adicionar novo serviço (tela principal)",
+        "newAccount": "Adicionar nova conta (no serviço aberto)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Não foi possível criar o arquivo pré-importação ({{detail}}), mas seu backup anterior foi mantido em segurança em: {{path}}",
     "openBrowserFailed": "Falha ao abrir o link no navegador: {{detail}}",
     "credentialWriteFailed": "Falha ao salvar o código no gerenciador de credenciais do sistema operacional (código de erro {{code}}).",
-    "credentialDeleteFailed": "Falha ao remover o código do gerenciador de credenciais do sistema operacional (código de error {{code}})."
+    "credentialDeleteFailed": "Falha ao remover o código do gerenciador de credenciais do sistema operacional (código de error {{code}}).",
+    "externalImportTooLarge": "O arquivo selecionado excede o limite de 10 MB para importação.",
+    "externalImportEmpty": "O arquivo de importação selecionado está vazio.",
+    "externalImportInvalidUtf8": "O arquivo selecionado não é um texto UTF-8 válido.",
+    "externalImportEncryptedJson": "Arquivos JSON criptografados do Bitwarden não podem ser importados diretamente. Exporte um .json sem criptografia ou .csv.",
+    "externalImportUnrecognized": "O arquivo não é uma exportação reconhecida (.csv ou .json).",
+    "externalImportNoEntries": "Nenhuma credencial de login válida encontrada no arquivo.",
+    "externalImportTooManyEntries": "O arquivo excede o limite máximo ({{max}}) de entradas por importação.",
+    "externalImportExpired": "A pré-visualização expirou. Selecione o arquivo novamente.",
+    "externalImportNoneSelected": "Selecione pelo menos uma conta para importar.",
+    "externalImportSourcePathGone": "O caminho do arquivo de origem não está mais disponível nesta sessão."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Perdeu a senha e a chave de recuperação?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Cofre redefinido com sucesso",
     "resetSuccessDetail": "O cofre local anterior foi removido. Agora você pode criar um novo cofre com uma nova senha mestra e chave de recuperação.",
     "resetFailed": "Falha ao redefinir o cofre local: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Importar senhas e contas",
+    "description": "Importe credenciais exportadas de navegadores ou gerenciadores de senhas. Tudo é processado localmente em Rust.",
+    "sourceLabel": "Escolha a origem (ou deixe Detecção automática):",
+    "sources": {
+      "auto": "Detecção automática (Recomendado)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Detecta automaticamente exportações CSV e JSON sem criptografia de navegadores e gerenciadores.",
+      "chromium": "Chrome, Edge ou Brave: Configurações -> Preenchimento automático -> Gerenciador de senhas -> Exportar senhas (.csv).",
+      "firefox": "Firefox: Menu -> Senhas -> Opções (...) -> Exportar credenciais (.csv).",
+      "safari": "Safari ou Senhas no Mac: Arquivo -> Exportar todas as senhas (.csv).",
+      "bitwarden": "Bitwarden: Ferramentas -> Exportar cofre -> Escolha .csv ou .json sem criptografia.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane ou KeePassXC: exporte como arquivo .csv padrão.",
+      "general": "Nas configurações de senhas de qualquer navegador ou gerenciador, exporte suas contas como arquivo CSV ou JSON não criptografado e selecione-o aqui."
+    },
+    "pickFileButton": "Escolher arquivo (.csv ou .json)",
+    "parsingFile": "Analisando arquivo com segurança...",
+    "statFormat": "Formato detectado",
+    "statSelected": "Pronto para importar",
+    "statSkipped": "Duplicatas ignoradas",
+    "accountsCount": "{{accounts}} contas | {{services}} serviços",
+    "duplicatesCount": "{{count}} duplicata",
+    "unsupportedSkippedNotice": "{{count}} itens que não são logins (notas seguras, etc.) foram ignorados.",
+    "badgeMergeExisting": "Mesclar em existente: {{name}}",
+    "badgeNewService": "Novo serviço",
+    "badgePresetMatched": "Correspondente",
+    "badgeEmail": "E-mail",
+    "badgeUsername": "Usuário",
+    "badgeDuplicateExisting": "Já no cofre",
+    "badgeDuplicateInFile": "Duplicado no arquivo",
+    "autoClassifyEmailsLabel": "Salvar automaticamente usuários no formato de e-mail no campo E-mail",
+    "skipDuplicatesLabel": "Ignorar contas duplicadas automaticamente",
+    "selectAll": "Selecionar tudo",
+    "deselectAll": "Limpar seleção",
+    "backButton": "Escolher outro arquivo",
+    "importButton": "Importar ({{count}}) contas",
+    "importingButton": "Criptografando e salvando...",
+    "successTitle": "Importação concluída e criptografada",
+    "successDetail": "{{accounts}} contas adicionadas ({{services}} novos serviços, {{merged}} atualizados).",
+    "securityWarningTitle": "Aviso de segurança: exclua o arquivo em texto simples",
+    "securityWarningDesc": "O arquivo ({{file}}) continua sem criptografia no disco. Exclua-o permanentemente agora.",
+    "openSourceFolderButton": "Abrir pasta do arquivo",
+    "doneButton": "Concluído",
+    "failedGeneric": "Falha ao processar o arquivo de importação",
+    "howToExportToggle": "Como exportar um arquivo do meu navegador ou gerenciador?",
+    "pickFileAction": "Escolher arquivo de exportação",
+    "searchPlaceholder": "Pesquisar por nome do serviço ou conta...",
+    "filterAll": "Todos ({{count}})",
+    "filterNew": "Novos ({{count}})",
+    "filterDuplicates": "Duplicados ({{count}})",
+    "noFilterResults": "Nenhuma conta corresponde à pesquisa ou filtro atual.",
+    "expandModal": "Expandir visualização",
+    "collapseModal": "Visualização compacta",
+    "passwordIncluded": "A senha está incluída e pronta para importação criptografada"
   }
 }

@@ -116,8 +116,52 @@ const EXACT_ERROR_RULES: readonly ExactErrorRule[] = [
     key: "errors.importFileTooLarge",
   },
   {
-    matches: ["تعذر فتح مدير الملفات على النظام. يرجى فتح المجلد يدوياً."],
+    matches: ["تعذر فتح مدير الملفات على النظام. يرجى فتح المجلد يدوياً.", "تعذر العثور على مسار الملف على النظام."],
     key: "errors.openFileManagerFailed",
+  },
+  {
+    matches: ["External import file exceeds maximum size limit (10 MB)"],
+    key: "errors.externalImportTooLarge",
+  },
+  {
+    matches: ["External import file is empty"],
+    key: "errors.externalImportEmpty",
+  },
+  {
+    matches: ["External import file is not valid UTF-8 text"],
+    key: "errors.externalImportInvalidUtf8",
+  },
+  {
+    matches: [
+      "Encrypted Bitwarden JSON exports cannot be imported directly. Export an unencrypted .json or .csv file instead.",
+    ],
+    key: "errors.externalImportEncryptedJson",
+  },
+  {
+    matches: ["Unrecognized CSV or JSON credential format"],
+    key: "errors.externalImportUnrecognized",
+  },
+  {
+    matches: ["No valid credential entries found in the selected file"],
+    key: "errors.externalImportNoEntries",
+  },
+  {
+    matches: [
+      "No active external import preview or preview has expired. Please select the file again.",
+    ],
+    key: "errors.externalImportExpired",
+  },
+  {
+    matches: ["No accounts were selected for import."],
+    key: "errors.externalImportNoneSelected",
+  },
+  {
+    matches: ["Source import file path is no longer available."],
+    key: "errors.externalImportSourcePathGone",
+  },
+  {
+    matches: ["Icon data exceeds maximum allowed size (500 KB)"],
+    key: "errors.imageTooLarge",
   },
 ];
 
@@ -256,6 +300,11 @@ const PATTERN_ERROR_RULES: readonly PatternErrorRule[] = [
     pattern: /^فشل فتح الرابط في المتصفح: (.+)$/,
     key: "errors.openBrowserFailed",
     extract: (m) => ({ detail: m[1] }),
+  },
+  {
+    pattern: /^External import exceeds maximum allowed entry count \((\d+)\)$/,
+    key: "errors.externalImportTooManyEntries",
+    extract: (m) => ({ max: m[1] }),
   },
 ];
 

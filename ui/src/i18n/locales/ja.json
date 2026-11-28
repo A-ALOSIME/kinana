@@ -115,19 +115,25 @@
     "selectionStart": "複数のサービスを選択して削除",
     "showTitlesHide": "カード上のサービス名を非表示にする (シンプル表示)",
     "showTitlesShow": "カード上のサービス名を常に表示する",
-    "zoomOut": "縮小 (Ctrl + -)",
-    "zoomReset": "ズームを 100% にリセット (Ctrl + 0)",
-    "zoomIn": "拡大 (Ctrl + =)",
+    "zoomOut": "縮小",
+    "zoomReset": "ズームを 100% にリセット",
+    "zoomIn": "拡大",
     "addService": "新しいサービスまたはアプリを追加",
     "exportVault": "暗号化された保管庫バックアップをエクスポート (.dat)",
     "importVault": "ファイルから保管庫をインポート (.dat)",
     "openVaultFolder": "保管庫フォルダーを開く",
     "settings": "セキュリティと保管庫復旧の設定",
-    "lock": "ロック"
+    "lock": "ロック",
+    "searchServices": "サービスを検索",
+    "searchPlaceholder": "サービス名またはアプリ名で検索...",
+    "searchEmptyTitle": "一致するサービスが見つかりません",
+    "searchEmptyHint": "別のキーワードを試すか、検索フィルターをクリアしてください。",
+    "externalImport": "アカウントを読み込む (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "新しいサービスを追加",
-    "title": "サービスがまだ追加されていません"
+    "title": "サービスがまだ追加されていません",
+    "importExternalButton": "ブラウザやパスワード管理ツールからインポート"
   },
   "services": {
     "pinnedTooltip": "先頭に固定済み",
@@ -158,7 +164,7 @@
       "deselectAll": "すべて選択解除",
       "selectAll": "すべて選択",
       "deleteSelected": "選択項目を削除 ({{count}})",
-      "exitTooltip": "選択モードを終了 (Esc)"
+      "exitTooltip": "選択モードを終了"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "ファイルから保管庫をインポート",
       "openFolderButton": "保管庫フォルダーを開く",
       "exportSuccess": "暗号化された保管庫バックアップが正常にエクスポートされました:\n{{path}}",
-      "exportFailed": "保管庫のエクスポートに失敗しました"
+      "exportFailed": "保管庫のエクスポートに失敗しました",
+      "importExternalButton": "アカウントをインポート (CSV / JSON)",
+      "importExternalHint": "あらゆるブラウザーやパスワードマネージャーから書き出したアカウントを、既存データを消さずに現在の保管庫へ統合します。"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカットガイド",
+      "description": "どのキーボード配列でも使える、保管庫の操作・管理用ショートカット一覧です。",
+      "editingHint": "注: 入力欄内では標準のテキスト編集ショートカット ({{mod}} + C / V / X / A / Z / Y) が通常通り使えます。",
+      "groups": {
+        "view": "画面・表示",
+        "services": "サービス・アカウント・選択",
+        "vault": "保管庫・バックアップ・セキュリティ"
+      },
+      "items": {
+        "search": "サービスのクイック検索",
+        "viewGrid": "グリッド表示に切り替え",
+        "viewList": "リスト表示に切り替え",
+        "toggleTitles": "カードタイトルの表示 / 非表示",
+        "toggleSort": "名前順 (A - Z) 並べ替え",
+        "fullscreen": "全画面表示を切り替え",
+        "editService": "開いているサービスを編集",
+        "toggleSelection": "複数選択モードを切り替え",
+        "selectAll": "表示中のサービスをすべて選択",
+        "deleteItem": "開いている、または選択中のサービスを削除",
+        "escapeClose": "ダイアログ / 検索 / 選択を閉じる",
+        "settings": "設定を開く / 閉じる",
+        "exportVault": "暗号化バックアップを書き出す",
+        "importVault": "バックアップファイルを読み込む (.dat)",
+        "externalImport": "アカウントを読み込む (CSV / JSON)",
+        "openFolder": "保管庫フォルダーを開く",
+        "lock": "保管庫を今すぐロック",
+        "zoomIn": "画面を拡大",
+        "zoomOut": "画面を縮小",
+        "zoomReset": "表示倍率を 100% にリセット",
+        "newService": "新規サービスを追加（メイン画面）",
+        "newAccount": "新規アカウントを追加（開いているサービス内）"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "インポート前アーカイブを作成できませんでした ({{detail}}) が、以前のバックアップは安全に保持されています: {{path}}",
     "openBrowserFailed": "ブラウザでリンクを開けませんでした: {{detail}}",
     "credentialWriteFailed": "OS の資格情報ストアへの保存に失敗しました (エラーコード {{code}})。",
-    "credentialDeleteFailed": "OS の資格情報ストアからの削除に失敗しました (エラーコード {{code}})。"
+    "credentialDeleteFailed": "OS の資格情報ストアからの削除に失敗しました (エラーコード {{code}})。",
+    "externalImportTooLarge": "選択したファイルは外部インポートの上限（10 MB）を超えています。",
+    "externalImportEmpty": "選択したインポートファイルは空です。",
+    "externalImportInvalidUtf8": "選択したファイルは有効な UTF-8 テキストではありません。",
+    "externalImportEncryptedJson": "暗号化された Bitwarden JSON ファイルは直接インポートできません。非暗号化 .json または .csv をエクスポートしてください。",
+    "externalImportUnrecognized": "認識できないブラウザまたはパスワード管理ツールのファイル形式です（.csv / .json）。",
+    "externalImportNoEntries": "ファイル内に有効なログイン情報が見つかりませんでした。",
+    "externalImportTooManyEntries": "ファイルの件数が1回の上限（{{max}}）を超えています。",
+    "externalImportExpired": "インポートのプレビューが期限切れです。ファイルを再選択してください。",
+    "externalImportNoneSelected": "インポートするアカウントを少なくとも1つ選択してください。",
+    "externalImportSourcePathGone": "このセッションでは元ファイルのパスが利用できなくなりました。"
   },
   "resetVault": {
     "recoveryNoticeTitle": "マスターパスワードと復元キーの両方を紛失しましたか？",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "保管庫のリセットが完了しました",
     "resetSuccessDetail": "以前のローカル保管庫が削除されました。新しいマスターパスワードと復元キーで新しい保管庫を作成できます。",
     "resetFailed": "ローカル保管庫のリセットに失敗しました: {{detail}}"
+  },
+  "externalImport": {
+    "title": "パスワードとアカウントのインポート",
+    "description": "Webブラウザや他社製ツールからエクスポートした認証情報をインポートします。すべてローカルの Rust 側で解析・統合されます。",
+    "sourceLabel": "インポート元を選択（または自動判定）：",
+    "sources": {
+      "auto": "自動判定（推奨）",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple パスワード",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "主要ブラウザやパスワード管理ツールの CSV・非暗号化 JSON を自動判定します。",
+      "chromium": "Chrome / Edge / Brave：設定 -> 自動入力とパスワード -> パスワードマネージャー -> エクスポート (.csv)。",
+      "firefox": "Firefox：メニュー -> パスワード -> オプション (...) -> ログイン情報をエクスポート (.csv)。",
+      "safari": "Mac版 Safari / パスワード：ファイル -> すべてのパスワードを書き出す (.csv)。",
+      "bitwarden": "Bitwarden：ツール -> 保管庫をエクスポート -> .csv または暗号化なしの .json。",
+      "managers": "1Password / LastPass / Proton Pass / Dashlane / KeePassXC：標準の .csv 形式でエクスポートしてください。",
+      "general": "ご利用のブラウザーやパスワードマネージャーのパスワード設定から、暗号化されていない CSV または JSON ファイルとして書き出し、ここで選択してください。"
+    },
+    "pickFileButton": "エクスポートファイルを選択 (.csv / .json)",
+    "parsingFile": "ファイルを安全に解析中...",
+    "statFormat": "検出形式",
+    "statSelected": "インポート対象",
+    "statSkipped": "スキップ済み重複",
+    "accountsCount": "{{accounts}} 件のアカウント | {{services}} サービス",
+    "duplicatesCount": "{{count}} 件の重複",
+    "unsupportedSkippedNotice": "ログイン以外の {{count}} 件の項目（メモなど）を自動的にスキップしました。",
+    "badgeMergeExisting": "既存サービスに統合: {{name}}",
+    "badgeNewService": "新規サービス",
+    "badgePresetMatched": "一致",
+    "badgeEmail": "メール",
+    "badgeUsername": "ユーザー名",
+    "badgeDuplicateExisting": "登録済み",
+    "badgeDuplicateInFile": "ファイル内重複",
+    "autoClassifyEmailsLabel": "メール形式のユーザー名を自動的にメール欄へ分類する",
+    "skipDuplicatesLabel": "重複アカウントを自動的にスキップする",
+    "selectAll": "すべて選択",
+    "deselectAll": "選択解除",
+    "backButton": "別のファイルを選択",
+    "importButton": "({{count}}) 件をインポート",
+    "importingButton": "暗号化・保存中...",
+    "successTitle": "インポートと暗号化が完了しました",
+    "successDetail": "{{accounts}} 件のアカウントを追加しました（新規サービス {{services}} 件、既存更新 {{merged}} 件）。",
+    "securityWarningTitle": "セキュリティ通知：平文ファイルを削除してください",
+    "securityWarningDesc": "元ファイル ({{file}}) は暗号化されない状態でディスク上に残っています。作業完了後、完全に削除してください。",
+    "openSourceFolderButton": "ファイルの場所を開く",
+    "doneButton": "完了",
+    "failedGeneric": "インポートファイルの処理に失敗しました",
+    "howToExportToggle": "ブラウザーやパスワードマネージャーからファイルをエクスポートする方法",
+    "pickFileAction": "エクスポートファイルを選択",
+    "searchPlaceholder": "サービス名またはアカウントで検索...",
+    "filterAll": "すべて ({{count}})",
+    "filterNew": "新規 ({{count}})",
+    "filterDuplicates": "重複 ({{count}})",
+    "noFilterResults": "現在の検索またはフィルターに一致するアカウントはありません。",
+    "expandModal": "表示を拡大",
+    "collapseModal": "コンパクト表示",
+    "passwordIncluded": "パスワードが含まれており、暗号化インポートの準備ができています"
   }
 }

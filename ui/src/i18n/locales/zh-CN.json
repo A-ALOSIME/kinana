@@ -115,19 +115,25 @@
     "selectionStart": "批量选择并删除服务",
     "showTitlesHide": "隐藏卡片上的服务名称 (极简视图)",
     "showTitlesShow": "始终显示卡片上的服务名称",
-    "zoomOut": "缩小 (Ctrl + -)",
-    "zoomReset": "重置缩放为 100% (Ctrl + 0)",
-    "zoomIn": "放大 (Ctrl + =)",
+    "zoomOut": "缩小",
+    "zoomReset": "重置缩放为 100%",
+    "zoomIn": "放大",
     "addService": "添加新服务或应用",
     "exportVault": "导出加密密码库备份 (.dat)",
     "importVault": "从文件导入密码库 (.dat)",
     "openVaultFolder": "打开密码库文件夹",
     "settings": "安全与密码库恢复设置",
-    "lock": "锁定"
+    "lock": "锁定",
+    "searchServices": "搜索服务",
+    "searchPlaceholder": "按服务或应用名称搜索...",
+    "searchEmptyTitle": "未找到匹配的服务",
+    "searchEmptyHint": "请尝试其他关键词或清除筛选条件。",
+    "externalImport": "导入账户 (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "添加新服务",
-    "title": "尚未添加任何服务"
+    "title": "尚未添加任何服务",
+    "importExternalButton": "从浏览器或密码管理器导入"
   },
   "services": {
     "pinnedTooltip": "已置顶",
@@ -158,7 +164,7 @@
       "deselectAll": "取消全选",
       "selectAll": "全选",
       "deleteSelected": "删除所选项 ({{count}})",
-      "exitTooltip": "退出选择模式 (Esc)"
+      "exitTooltip": "退出选择模式"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "从文件导入密码库",
       "openFolderButton": "打开密码库文件夹",
       "exportSuccess": "加密密码库备份已成功导出至:\n{{path}}",
-      "exportFailed": "导出密码库失败"
+      "exportFailed": "导出密码库失败",
+      "importExternalButton": "导入账号 (CSV / JSON)",
+      "importExternalHint": "将从任意浏览器或密码管理器导出的账户合并到当前保险库中，不会替换现有数据。"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键指南",
+      "description": "用于快速导航和管理保险库的常用快捷键，支持各种键盘布局。",
+      "editingHint": "提示：常规文本编辑快捷键（{{mod}} + C / V / X / A / Z / Y）在所有输入框中均可正常使用。",
+      "groups": {
+        "view": "界面与视图",
+        "services": "服务、账户与选择",
+        "vault": "保险库、备份与安全"
+      },
+      "items": {
+        "search": "快速搜索服务",
+        "viewGrid": "切换到网格视图",
+        "viewList": "切换到列表视图",
+        "toggleTitles": "显示 / 隐藏卡片标题",
+        "toggleSort": "按字母排序 (A - Z)",
+        "fullscreen": "切换全屏模式",
+        "editService": "编辑当前打开的服务",
+        "toggleSelection": "开启 / 退出多选模式",
+        "selectAll": "全选当前显示的服务",
+        "deleteItem": "删除当前服务或已选服务",
+        "escapeClose": "关闭弹窗 / 搜索 / 多选模式",
+        "settings": "打开 / 关闭设置",
+        "exportVault": "导出加密保险库备份",
+        "importVault": "从文件导入保险库 (.dat)",
+        "externalImport": "导入账户 (CSV / JSON)",
+        "openFolder": "打开保险库文件夹",
+        "lock": "立即锁定保险库",
+        "zoomIn": "放大界面",
+        "zoomOut": "缩小界面",
+        "zoomReset": "重置缩放至 100%",
+        "newService": "新建服务（在主界面）",
+        "newAccount": "新建账户（在已打开的服务内）"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "导入前无法创建归档 ({{detail}})，但您先前的备份已妥善保留在: {{path}}",
     "openBrowserFailed": "在浏览器中打开链接失败: {{detail}}",
     "credentialWriteFailed": "保存凭据至系统凭据管理器失败 (错误代码 {{code}})。",
-    "credentialDeleteFailed": "从系统凭据管理器删除凭据失败 (错误代码 {{code}})。"
+    "credentialDeleteFailed": "从系统凭据管理器删除凭据失败 (错误代码 {{code}})。",
+    "externalImportTooLarge": "所选文件超出外部导入 10 MB 大小限制。",
+    "externalImportEmpty": "所选导入文件为空。",
+    "externalImportInvalidUtf8": "所选文件不是有效的 UTF-8 文本。",
+    "externalImportEncryptedJson": "不支持直接导入加密的 Bitwarden JSON 文件，请改为导出未加密的 .json 或 .csv 文件。",
+    "externalImportUnrecognized": "无法识别该文件格式，请选择标准浏览器或密码管理器导出的 .csv 或 .json 文件。",
+    "externalImportNoEntries": "所选文件中未找到有效的登录凭据。",
+    "externalImportTooManyEntries": "所选文件的条目数量超出了单次导入上限 ({{max}})。",
+    "externalImportExpired": "导入预览已过期或被清除，请重新选择文件。",
+    "externalImportNoneSelected": "请至少选择一个账号进行导入。",
+    "externalImportSourcePathGone": "当前会话中源文件路经已失效。"
   },
   "resetVault": {
     "recoveryNoticeTitle": "同时遗失了主密码和恢复密钥？",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "保管库重置成功",
     "resetSuccessDetail": "已成功移除先前的本地保管库。您现在可以使用新的主密码和恢复密钥创建新保管库。",
     "resetFailed": "重置本地保管库失败：{{detail}}"
+  },
+  "externalImport": {
+    "title": "导入密码与账号",
+    "description": "导入来自浏览器或其他密码管理器的凭据文件。所有数据完全在本地 Rust 内核中解析并加密合并。",
+    "sourceLabel": "选择来源（或保持自动识别）：",
+    "sources": {
+      "auto": "自动识别（推荐）",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / 苹果密码",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "自动识别主流浏览器与密码管理器导出的 CSV 或未加密 JSON 文件。",
+      "chromium": "Chrome / Edge / Brave：设置 -> 自动填充和密码 -> 密码管理器 -> 设置 -> 导出密码 (.csv)。",
+      "firefox": "Firefox：菜单 -> 密码 -> 选项菜单 (...) -> 导出登录信息 (.csv)。",
+      "safari": "Mac 版 Safari 或密码 App：文件 -> 导出所有密码 (.csv)。",
+      "bitwarden": "Bitwarden：工具 -> 导出密码库 -> 选择 .csv 或未加密的 .json。",
+      "managers": "1Password / LastPass / Proton Pass / Dashlane / KeePassXC：导出为标准 .csv 文件。",
+      "general": "在任意浏览器或密码管理器的密码设置中，将登录信息导出为未加密的 CSV 或 JSON 文件，然后在此处选择即可自动识别分类。"
+    },
+    "pickFileButton": "选择导出文件 (.csv 或 .json)",
+    "parsingFile": "正在安全解析文件...",
+    "statFormat": "识别格式",
+    "statSelected": "准备导入",
+    "statSkipped": "已跳过重复",
+    "accountsCount": "{{accounts}} 个账号 | {{services}} 个服务",
+    "duplicatesCount": "{{count}} 个重复",
+    "unsupportedSkippedNotice": "已自动跳过 {{count}} 条非登录记录（如安全笔记等）。",
+    "badgeMergeExisting": "合并到现有服务：{{name}}",
+    "badgeNewService": "新建服务",
+    "badgePresetMatched": "已匹配",
+    "badgeEmail": "邮箱",
+    "badgeUsername": "用户名",
+    "badgeDuplicateExisting": "库中已存在",
+    "badgeDuplicateInFile": "文件内重复",
+    "autoClassifyEmailsLabel": "自动将邮箱格式的用户名归类到邮箱字段",
+    "skipDuplicatesLabel": "自动跳过重复账号",
+    "selectAll": "全选",
+    "deselectAll": "清空选择",
+    "backButton": "重选文件",
+    "importButton": "导入 ({{count}}) 个账号",
+    "importingButton": "正在加密保存...",
+    "successTitle": "导入并加密完成",
+    "successDetail": "已添加 {{accounts}} 个账号（新增 {{services}} 个服务，合并更新 {{merged}} 个已有服务）。",
+    "securityWarningTitle": "安全提醒：请立即删除明文导出文件",
+    "securityWarningDesc": "原文件 ({{file}}) 仍以未加密明文形式保存在磁盘上，请在确认后将其彻底删除并清空回收站。",
+    "openSourceFolderButton": "打开文件所在位置",
+    "doneButton": "完成",
+    "failedGeneric": "处理导入文件失败",
+    "howToExportToggle": "如何从浏览器或密码管理器导出文件？",
+    "pickFileAction": "选择导出文件",
+    "searchPlaceholder": "按服务名称或账号搜索...",
+    "filterAll": "全部 ({{count}})",
+    "filterNew": "新增 ({{count}})",
+    "filterDuplicates": "重复 ({{count}})",
+    "noFilterResults": "没有符合当前搜索或筛选条件的账号。",
+    "expandModal": "展开视图",
+    "collapseModal": "紧凑视图",
+    "passwordIncluded": "已包含密码并准备好进行加密导入"
   }
 }

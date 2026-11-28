@@ -115,19 +115,25 @@
     "selectionStart": "Pilih dan hapus beberapa layanan",
     "showTitlesHide": "Sembunyikan judul layanan pada kartu (tampilan bersih)",
     "showTitlesShow": "Selalu tampilkan judul layanan pada kartu",
-    "zoomOut": "Perkecil (Ctrl + -)",
-    "zoomReset": "Atur Ulang Zoom ke 100% (Ctrl + 0)",
-    "zoomIn": "Perbesar (Ctrl + =)",
+    "zoomOut": "Perkecil",
+    "zoomReset": "Atur Ulang Zoom ke 100%",
+    "zoomIn": "Perbesar",
     "addService": "Tambah layanan atau aplikasi baru",
     "exportVault": "Ekspor cadangan brankas terenkripsi (.dat)",
     "importVault": "Impor brankas dari file (.dat)",
     "openVaultFolder": "Buka folder brankas",
     "settings": "Pengaturan Keamanan & Pemulihan Brankas",
-    "lock": "Kunci"
+    "lock": "Kunci",
+    "searchServices": "Cari layanan",
+    "searchPlaceholder": "Cari berdasarkan nama layanan atau aplikasi...",
+    "searchEmptyTitle": "Tidak ada layanan yang cocok",
+    "searchEmptyHint": "Coba kata kunci lain atau hapus filter pencarian.",
+    "externalImport": "Impor akun (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Tambah layanan baru",
-    "title": "Belum ada layanan yang ditambahkan"
+    "title": "Belum ada layanan yang ditambahkan",
+    "importExternalButton": "Impor dari Browser atau Pengelola Kata Sandi"
   },
   "services": {
     "pinnedTooltip": "Disematkan ke atas",
@@ -158,7 +164,7 @@
       "deselectAll": "Batalkan Semua Pilihan",
       "selectAll": "Pilih Semua",
       "deleteSelected": "Hapus yang Dipilih ({{count}})",
-      "exitTooltip": "Keluar dari mode pilihan (Esc)"
+      "exitTooltip": "Keluar dari mode pilihan"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Impor Brankas dari File",
       "openFolderButton": "Buka Folder Brankas",
       "exportSuccess": "Cadangan brankas terenkripsi berhasil diekspor ke:\n{{path}}",
-      "exportFailed": "Gagal mengekspor brankas"
+      "exportFailed": "Gagal mengekspor brankas",
+      "importExternalButton": "Impor Akun (CSV / JSON)",
+      "importExternalHint": "Gabungkan akun yang diekspor dari browser atau pengelola kata sandi mana pun ke brankas Anda saat ini tanpa menimpa data yang ada."
+    },
+    "shortcuts": {
+      "title": "Panduan Pintasan Keyboard",
+      "description": "Pintasan cepat untuk menavigasi dan mengelola brankas pada tata letak keyboard apa pun.",
+      "editingHint": "Catatan: Pintasan edit teks standar ({{mod}} + C / V / X / A / Z / Y) tetap berfungsi normal di semua kolom input.",
+      "groups": {
+        "view": "Antarmuka & Tampilan",
+        "services": "Layanan, Akun & Pilihan",
+        "vault": "Brankas, Cadangan & Keamanan"
+      },
+      "items": {
+        "search": "Pencarian layanan cepat",
+        "viewGrid": "Beralih ke Tampilan Kisi",
+        "viewList": "Beralih ke Tampilan Daftar",
+        "toggleTitles": "Tampilkan / sembunyikan judul kartu",
+        "toggleSort": "Urutkan secara alfabetis (A - Z)",
+        "fullscreen": "Alihkan mode layar penuh",
+        "editService": "Edit layanan yang terbuka",
+        "toggleSelection": "Aktifkan / keluar dari mode pilih banyak",
+        "selectAll": "Pilih semua layanan yang terlihat",
+        "deleteItem": "Hapus layanan terbuka atau yang dipilih",
+        "escapeClose": "Tutup dialog / pencarian / pilihan",
+        "settings": "Buka / tutup Pengaturan",
+        "exportVault": "Ekspor cadangan brankas terenkripsi",
+        "importVault": "Impor cadangan brankas (.dat)",
+        "externalImport": "Impor akun (CSV / JSON)",
+        "openFolder": "Buka folder brankas",
+        "lock": "Kunci brankas sekarang",
+        "zoomIn": "Perbesar tampilan",
+        "zoomOut": "Perkecil tampilan",
+        "zoomReset": "Atur ulang zoom ke 100%",
+        "newService": "Tambah layanan baru (tampilan utama)",
+        "newAccount": "Tambah akun baru (di dalam layanan terbuka)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Tidak dapat membuat arsip pra-impor ({{detail}}), namun cadangan brankas sebelumnya tetap tersimpan aman di: {{path}}",
     "openBrowserFailed": "Gagal membuka tautan di browser: {{detail}}",
     "credentialWriteFailed": "Gagal menyimpan kode sandi ke penyimpanan kredensial OS (kode kesalahan {{code}}).",
-    "credentialDeleteFailed": "Gagal menghapus kode sandi dari penyimpanan kredensial OS (kode kesalahan {{code}})."
+    "credentialDeleteFailed": "Gagal menghapus kode sandi dari penyimpanan kredensial OS (kode kesalahan {{code}}).",
+    "externalImportTooLarge": "File yang dipilih melebihi batas 10 MB untuk impor eksternal.",
+    "externalImportEmpty": "File impor yang dipilih kosong.",
+    "externalImportInvalidUtf8": "File yang dipilih bukan teks UTF-8 yang valid.",
+    "externalImportEncryptedJson": "File Bitwarden JSON terenkripsi tidak dapat diimpor langsung. Ekspor file .json tanpa enkripsi atau .csv.",
+    "externalImportUnrecognized": "Format file ekspor tidak dikenali (.csv atau .json).",
+    "externalImportNoEntries": "Tidak ada kredensial login valid yang ditemukan dalam file.",
+    "externalImportTooManyEntries": "File melebihi batas maksimum ({{max}}) entri per impor.",
+    "externalImportExpired": "Pratinjau impor telah kedaluwarsa. Silakan pilih file lagi.",
+    "externalImportNoneSelected": "Pilih minimal satu akun untuk diimpor.",
+    "externalImportSourcePathGone": "Jalur file sumber tidak lagi tersedia dalam sesi ini."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Kehilangan kata sandi dan kunci pemulihan sekaligus?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Brankas Berhasil Direset",
     "resetSuccessDetail": "Brankas lokal sebelumnya telah dihapus. Sekarang Anda dapat membuat brankas baru dengan kata sandi utama dan kunci pemulihan baru.",
     "resetFailed": "Gagal mereset brankas lokal: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Impor Kata Sandi & Akun",
+    "description": "Impor kredensial dari browser web atau pengelola kata sandi lain. Semuanya diproses secara lokal di Rust.",
+    "sourceLabel": "Pilih sumber (atau biarkan Deteksi Otomatis):",
+    "sources": {
+      "auto": "Deteksi Otomatis (Disarankan)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Mendeteksi otomatis file CSV dan JSON tanpa enkripsi dari browser dan pengelola kata sandi populer.",
+      "chromium": "Chrome, Edge, atau Brave: Setelan -> Isi otomatis & sandi -> Pengelola Sandi -> Ekspor sandi (.csv).",
+      "firefox": "Firefox: Menu -> Kata Sandi -> Opsi (...) -> Ekspor Info Masuk (.csv).",
+      "safari": "Safari atau Kata Sandi di Mac: File -> Ekspor Semua Kata Sandi (.csv).",
+      "bitwarden": "Bitwarden: Alat -> Ekspor Brankas -> Pilih .csv atau .json tanpa enkripsi.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane, atau KeePassXC: ekspor sebagai file .csv standar.",
+      "general": "Dari pengaturan kata sandi browser atau pengelola kata sandi mana pun, ekspor akun Anda sebagai file CSV atau JSON tanpa enkripsi lalu pilih di sini."
+    },
+    "pickFileButton": "Pilih File Ekspor (.csv atau .json)",
+    "parsingFile": "Menganalisis file dengan aman...",
+    "statFormat": "Format Terdeteksi",
+    "statSelected": "Siap Diimpor",
+    "statSkipped": "Duplikat Dilewati",
+    "accountsCount": "{{accounts}} akun | {{services}} layanan",
+    "duplicatesCount": "{{count}} duplikat",
+    "unsupportedSkippedNotice": "{{count}} item non-login (seperti catatan aman) dilewati secara otomatis.",
+    "badgeMergeExisting": "Gabung ke yang ada: {{name}}",
+    "badgeNewService": "Layanan baru",
+    "badgePresetMatched": "Cocok",
+    "badgeEmail": "Email",
+    "badgeUsername": "Nama Pengguna",
+    "badgeDuplicateExisting": "Sudah ada di brankas",
+    "badgeDuplicateInFile": "Duplikat di file",
+    "autoClassifyEmailsLabel": "Simpan otomatis nama pengguna berformat email ke kolom Email",
+    "skipDuplicatesLabel": "Lewati akun duplikat secara otomatis",
+    "selectAll": "Pilih Semua",
+    "deselectAll": "Hapus Pilihan",
+    "backButton": "Pilih File Lain",
+    "importButton": "Impor ({{count}}) Akun",
+    "importingButton": "Mengenkripsi & Menyimpan...",
+    "successTitle": "Impor Selesai & Terenkripsi",
+    "successDetail": "{{accounts}} akun ditambahkan ({{services}} layanan baru, {{merged}} diperbarui).",
+    "securityWarningTitle": "Pengingat Keamanan: Hapus File Teks Biasa",
+    "securityWarningDesc": "File ({{file}}) masih ada di disk tanpa enkripsi. Hapus permanen sekarang.",
+    "openSourceFolderButton": "Buka Lokasi File",
+    "doneButton": "Selesai",
+    "failedGeneric": "Gagal memproses file impor",
+    "howToExportToggle": "Bagaimana cara mengekspor file dari browser atau pengelola kata sandi?",
+    "pickFileAction": "Pilih File Ekspor",
+    "searchPlaceholder": "Cari berdasarkan nama layanan atau akun...",
+    "filterAll": "Semua ({{count}})",
+    "filterNew": "Baru ({{count}})",
+    "filterDuplicates": "Duplikat ({{count}})",
+    "noFilterResults": "Tidak ada akun yang cocok dengan pencarian atau filter saat ini.",
+    "expandModal": "Perluas tampilan",
+    "collapseModal": "Tampilan ringkas",
+    "passwordIncluded": "Kata sandi disertakan dan siap diimpor secara terenkripsi"
   }
 }

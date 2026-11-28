@@ -115,19 +115,25 @@
     "selectionStart": "בחירה ומחיקה של מספר שירותים",
     "showTitlesHide": "הסתרת שמות שירותים בכרטיסים (תצוגה פשוטה)",
     "showTitlesShow": "הצגה קבועה של שמות שירותים בכרטיסים",
-    "zoomOut": "הקטנת תצוגה (Ctrl + -)",
-    "zoomReset": "איפוס תצוגה ל-100% (Ctrl + 0)",
-    "zoomIn": "הגדלת תצוגה (Ctrl + =)",
+    "zoomOut": "הקטנת תצוגה",
+    "zoomReset": "איפוס תצוגה ל-100%",
+    "zoomIn": "הגדלת תצוגה",
     "addService": "הוספת שירות או יישום חדש",
     "exportVault": "ייצוא גיבוי כספת מוצפן (.dat)",
     "importVault": "ייבוא כספת מקובץ (.dat)",
     "openVaultFolder": "פתיחת תיקיית הכספת",
     "settings": "הגדרות אבטחה ושחזור כספת",
-    "lock": "נעילה"
+    "lock": "נעילה",
+    "searchServices": "חיפוש שירותים",
+    "searchPlaceholder": "חיפוש לפי שם שירות או אפליקציה...",
+    "searchEmptyTitle": "לא נמצאו שירותים תואמים",
+    "searchEmptyHint": "נסו מילה אחרת או נקו את סינון החיפוש.",
+    "externalImport": "ייבוא חשבונות (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "הוספת שירות חדש",
-    "title": "עדיין לא נוספו שירותים"
+    "title": "עדיין לא נוספו שירותים",
+    "importExternalButton": "ייבוא מדפדפן או מנהל סיסמאות"
   },
   "services": {
     "pinnedTooltip": "מוצמד לראש הרשימה",
@@ -158,7 +164,7 @@
       "deselectAll": "ביטול בחירת הכל",
       "selectAll": "בחירת הכל",
       "deleteSelected": "מחיקת הפריטים שנבחרו ({{count}})",
-      "exitTooltip": "יציאה ממצב בחירה (Esc)"
+      "exitTooltip": "יציאה ממצב בחירה"
     }
   },
   "serviceDetail": {
@@ -356,11 +362,11 @@
     "descriptionSr": "הגדרות אבטחה ושחזור כספת",
     "autoUnlock": {
       "title": "פתיחה אוטומטית (ללא סיסמה כברירת מחדל)",
-      "enabledDesc": "מופעל: Kinana נפתחת אוטומטית באמצעות מאגר האישורים של מערכת ההפעלה ({{platform}}).",
+      "enabledDesc": "מופעל: Kinana נפתחת אוטומטית באמצעות {{platform}}.",
       "disabledDesc": "מושבת: בכל הפעלה של Kinana תתבקש להזין את סיסמת המאסטר.",
       "enableButton": "הפעלת פתיחה אוטומטית",
       "disableButton": "השבתת פתיחה אוטומטית",
-      "keyringUnavailable": "מאגר האישורים של המערכת ({{platform}}) אינו זמין כעת.",
+      "keyringUnavailable": "מאגר האישורים {{platform}} אינו זמין כעת.",
       "keyringUnavailableHintDefault": "אנא ודא ששירות מחזיק המפתחות (gnome-keyring או kwallet) פועל.",
       "warningEnabled": "שים לב: קוד המאסטר שלך מאוחסן באופן מקומי ב-{{platform}}.",
       "warningDisabled": "כאשר פתיחה אוטומטית מופעלת, הקוד שלך נשמר ב-{{platform}}.",
@@ -420,12 +426,48 @@
       "importButton": "ייבוא כספת מקובץ",
       "openFolderButton": "פתיחת תיקיית הכספת",
       "exportSuccess": "גיבוי כספת מוצפן יוצא בהצלחה:\n{{path}}",
-      "exportFailed": "ייצוא הכספת נכשל"
+      "exportFailed": "ייצוא הכספת נכשל",
+      "importExternalButton": "ייבוא חשבונות (CSV / JSON)",
+      "importExternalHint": "מזגו חשבונות שיוצאו מכל דפדפן או מנהל סיסמאות אל הכספת הנוכחית שלכם מבלי להחליף מידע קיים."
+    },
+    "shortcuts": {
+      "title": "מדריך קיצורי מקלדת",
+      "description": "קיצורים מהירים לניווט וניהול הכספת בכל פריסת מקלדת.",
+      "editingHint": "הערה: קיצורי עריכת טקסט רגילים ({{mod}} + C / V / X / A / Z / Y) פועלים כרגיל בכל שדות הקלט.",
+      "groups": {
+        "view": "ממשק ותצוגה",
+        "services": "שירותים, חשבונות ובחירה",
+        "vault": "כספת, גיבויים ואבטחה"
+      },
+      "items": {
+        "search": "חיפוש מהיר בשירותים",
+        "viewGrid": "מעבר לתצוגת רשת",
+        "viewList": "מעבר לתצוגת רשימה",
+        "toggleTitles": "הצגה / הסתרה של כותרות בכרטיסים",
+        "toggleSort": "מיון אלפביתי (א - ת / A - Z)",
+        "fullscreen": "מעבר למסך מלא",
+        "editService": "עריכת השירות הפתוח",
+        "toggleSelection": "הפעלה / יציאה מבחירה מרובה",
+        "selectAll": "בחירת כל השירותים המוצגים",
+        "deleteItem": "מחיקת השירות הפתוח או המסומנים",
+        "escapeClose": "סגירת חלון / חיפוש / בחירה",
+        "settings": "פתיחה / סגירה של הגדרות",
+        "exportVault": "ייצוא גיבוי מוצפן",
+        "importVault": "ייבוא גיבוי כספת (.dat)",
+        "externalImport": "ייבוא חשבונות (CSV / JSON)",
+        "openFolder": "פתיחת תיקיית הכספת",
+        "lock": "נעילת הכספת מיידית",
+        "zoomIn": "הגדלת הממשק",
+        "zoomOut": "הקטנת הממשק",
+        "zoomReset": "איפוס גודל התצוגה ל-100%",
+        "newService": "הוספת שירות חדש (במסך הראשי)",
+        "newAccount": "הוספת חשבון חדש (בתוך שירות פתוח)"
+      }
     }
   },
   "autoUnlockModal": {
     "title": "הפעלת פתיחה אוטומטית",
-    "description": "הזן את הקוד הסודי או סיסמת המאסטר הנוכחית לאחסון מוצפן במאגר אישורי המערכת ({{platform}}).",
+    "description": "הזן את הקוד הסודי או סיסמת המאסטר הנוכחית לאחסון מוצפן ב-{{platform}}.",
     "label": "הזן קוד סודי או סיסמת מאסטר נוכחית",
     "showPin": "הצגת קוד",
     "hidePin": "הסתרת קוד",
@@ -539,7 +581,17 @@
     "importArchiveWarning": "לא ניתן היה ליצור ארכיון לפני הייבוא ({{detail}}), אך הגיבוי הקודם שלך נשמר: {{path}}",
     "openBrowserFailed": "פתיחת הקישור בדפדפן נכשלה: {{detail}}",
     "credentialWriteFailed": "שמירת הקוד במאגר אישורי מערכת ההפעלה נכשלה (קוד שגיאה {{code}}).",
-    "credentialDeleteFailed": "מחיקת הקוד ממאגר אישורי מערכת ההפעלה נכשלה (קוד שגיאה {{code}})."
+    "credentialDeleteFailed": "מחיקת הקוד ממאגר אישורי מערכת ההפעלה נכשלה (קוד שגיאה {{code}}).",
+    "externalImportTooLarge": "הקובץ שנבחר חורג ממגבלת 10 MB לייבוא חיצוני.",
+    "externalImportEmpty": "קובץ הייבוא שנבחר ריק.",
+    "externalImportInvalidUtf8": "הקובץ שנבחר אינו טקסט UTF-8 תקין.",
+    "externalImportEncryptedJson": "לא ניתן לייבא ישירות קבצי Bitwarden JSON מוצפנים. ייצא קובץ .json לא מוצפן או .csv.",
+    "externalImportUnrecognized": "הקובץ אינו ייצוא מוכר מדפדפן או מנהל סיסמאות (.csv או .json).",
+    "externalImportNoEntries": "לא נמצאו פרטי התחברות תקינים בתוך הקובץ שנבחר.",
+    "externalImportTooManyEntries": "הקובץ חורג מהמגבלה המרבית ({{max}}) של רשומות לייבוא.",
+    "externalImportExpired": "תצוגת הייבוא המקדימה פגה. אנא בחר את הקובץ שוב.",
+    "externalImportNoneSelected": "אנא בחר לפחות חשבון אחד לייבוא.",
+    "externalImportSourcePathGone": "נתיב קובץ המקור אינו זמין עוד בהפעלה זו."
   },
   "resetVault": {
     "recoveryNoticeTitle": "איבדת גם את הסיסמה וגם את מפתח השחזור?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "איפוס הכספת הושלם בהצלחה",
     "resetSuccessDetail": "הכספת המקומית הקודמת הוסרה. כעת תוכל ליצור כספת חדשה עם סיסמת מאסטר ומפתח שחזור חדשים.",
     "resetFailed": "איפוס הכספת המקומית נכשל: {{detail}}"
+  },
+  "externalImport": {
+    "title": "ייבוא סיסמאות וחשבונות",
+    "description": "ייבא פרטי התחברות שיוצאו מדפדפן אינטרנט או מנהל סיסמאות אחר. הניתוח מתבצע מקומית לחלוטין ב-Rust.",
+    "sourceLabel": "בחר מקור (או השאר זיהוי אוטומטי):",
+    "sources": {
+      "auto": "זיהוי אוטומטי (מומלץ)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple Passwords",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "מזהה אוטומטית קבצי CSV ו-JSON לא מוצפנים מדפדפנים ומנהלי סיסמאות נפוצים.",
+      "chromium": "Chrome, Edge או Brave: הגדרות -> מילוי אוטומטי וסיסמאות -> מנהל הסיסמאות -> ייצוא סיסמאות (.csv).",
+      "firefox": "Firefox: תפריט -> סיסמאות -> תפריט אפשרויות (...) -> ייצוא פרטי התחברות (.csv).",
+      "safari": "Safari או סיסמאות ב-Mac: קובץ -> ייצא את כל הסיסמאות (.csv).",
+      "bitwarden": "Bitwarden: כלים -> ייצוא כספת -> בחר .csv או .json לא מוצפן.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane או KeePassXC: ייצא כקובץ .csv תקני.",
+      "general": "מהגדרות הסיסמאות בכל דפדפן או מנהל סיסמאות, ייצאו את פרטי הכניסה כקובץ CSV או JSON לא מוצפן ובחרו בו כאן."
+    },
+    "pickFileButton": "בחר קובץ ייצוא (.csv או .json)",
+    "parsingFile": "מנתח קובץ בצורה מאובטחת...",
+    "statFormat": "פורמט שזוהה",
+    "statSelected": "מוכן לייבוא",
+    "statSkipped": "כפילויות שדולגו",
+    "accountsCount": "{{accounts}} חשבונות | {{services}} שירותים",
+    "duplicatesCount": "{{count}} כפילות",
+    "unsupportedSkippedNotice": "{{count}} פריטים שאינם התחברות (כגון הערות מאובטחות) דולגו אוטומטית.",
+    "badgeMergeExisting": "מזג לקיים: {{name}}",
+    "badgeNewService": "שירות חדש",
+    "badgePresetMatched": "הותאם",
+    "badgeEmail": "אימייל",
+    "badgeUsername": "שם משתמש",
+    "badgeDuplicateExisting": "כבר בכספת",
+    "badgeDuplicateInFile": "כפול בקובץ",
+    "autoClassifyEmailsLabel": "שמור אוטומטית שמות משתמש בפורמט אימייל בשדה האימייל",
+    "skipDuplicatesLabel": "דלג אוטומטית על חשבונות כפולים",
+    "selectAll": "בחר הכל",
+    "deselectAll": "נקה בחירה",
+    "backButton": "בחר קובץ אחר",
+    "importButton": "ייבא ({{count}}) חשבונות",
+    "importingButton": "מצפין ושומר...",
+    "successTitle": "הייבוא הושלם והוצפן",
+    "successDetail": "נוספו {{accounts}} חשבונות ({{services}} שירותים חדשים, {{merged}} שירותים קיימים עודכנו).",
+    "securityWarningTitle": "תזכורת אבטחה: מחק את קובץ הטקסט הפתוח",
+    "securityWarningDesc": "הקובץ ({{file}}) נשאר לא מוצפן על הדיסק. מומלץ למחוק אותו לצמיתות כעת.",
+    "openSourceFolderButton": "פתח מיקום קובץ",
+    "doneButton": "סיום",
+    "failedGeneric": "עיבוד קובץ הייבוא נכשל",
+    "howToExportToggle": "איך מייצאים קובץ מהדפדפן או ממנהל הסיסמאות?",
+    "pickFileAction": "בחירת קובץ ייצוא",
+    "searchPlaceholder": "חיפוש לפי שם שירות או חשבון...",
+    "filterAll": "הכול ({{count}})",
+    "filterNew": "חדשים ({{count}})",
+    "filterDuplicates": "כפילויות ({{count}})",
+    "noFilterResults": "אין חשבונות התואמים לחיפוש או לסינון הנוכחי.",
+    "expandModal": "הרחבת תצוגה",
+    "collapseModal": "תצוגה מרוכזת",
+    "passwordIncluded": "הסיסמה כלולה ומוכנה לייבוא מוצפן"
   }
 }

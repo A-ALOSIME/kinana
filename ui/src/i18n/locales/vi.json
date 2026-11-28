@@ -115,19 +115,25 @@
     "selectionStart": "Chọn và xóa nhiều dịch vụ",
     "showTitlesHide": "Ẩn tên dịch vụ trên thẻ (giao diện tối giản)",
     "showTitlesShow": "Luôn hiện tên dịch vụ trên thẻ",
-    "zoomOut": "Thu nhỏ (Ctrl + -)",
-    "zoomReset": "Đặt lại thu phóng về 100% (Ctrl + 0)",
-    "zoomIn": "Phóng to (Ctrl + =)",
+    "zoomOut": "Thu nhỏ",
+    "zoomReset": "Đặt lại thu phóng về 100%",
+    "zoomIn": "Phóng to",
     "addService": "Thêm dịch vụ hoặc ứng dụng mới",
     "exportVault": "Xuất bản sao lưu két sắt đã mã hóa (.dat)",
     "importVault": "Nhập két sắt từ tệp (.dat)",
     "openVaultFolder": "Mở thư mục két sắt",
     "settings": "Cài đặt Bảo mật & Khôi phục Két",
-    "lock": "Khóa"
+    "lock": "Khóa",
+    "searchServices": "Tìm kiếm dịch vụ",
+    "searchPlaceholder": "Tìm theo tên dịch vụ hoặc ứng dụng...",
+    "searchEmptyTitle": "Không tìm thấy dịch vụ phù hợp",
+    "searchEmptyHint": "Hãy thử từ khóa khác hoặc xóa bộ lọc tìm kiếm.",
+    "externalImport": "Nhập tài khoản (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "Thêm dịch vụ mới",
-    "title": "Chưa có dịch vụ nào được thêm"
+    "title": "Chưa có dịch vụ nào được thêm",
+    "importExternalButton": "Nhập từ trình duyệt hoặc trình quản lý mật khẩu"
   },
   "services": {
     "pinnedTooltip": "Đã ghim lên đầu",
@@ -158,7 +164,7 @@
       "deselectAll": "Bỏ chọn tất cả",
       "selectAll": "Chọn tất cả",
       "deleteSelected": "Xóa các mục đã chọn ({{count}})",
-      "exitTooltip": "Thoát chế độ chọn (Esc)"
+      "exitTooltip": "Thoát chế độ chọn"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "Nhập két sắt từ tệp",
       "openFolderButton": "Mở thư mục két sắt",
       "exportSuccess": "Bản sao lưu két sắt đã mã hóa được xuất thành công tới:\n{{path}}",
-      "exportFailed": "Không thể xuất két sắt"
+      "exportFailed": "Không thể xuất két sắt",
+      "importExternalButton": "Nhập tài khoản (CSV / JSON)",
+      "importExternalHint": "Gộp các tài khoản đã xuất từ bất kỳ trình duyệt hoặc trình quản lý mật khẩu nào vào két hiện tại mà không ghi đè dữ liệu sẵn có."
+    },
+    "shortcuts": {
+      "title": "Hướng dẫn phím tắt",
+      "description": "Phím tắt nhanh giúp điều hướng và quản lý két an toàn trên mọi bố cục bàn phím.",
+      "editingHint": "Lưu ý: Các phím tắt chỉnh sửa văn bản chuẩn ({{mod}} + C / V / X / A / Z / Y) hoạt động bình thường trong mọi ô nhập liệu.",
+      "groups": {
+        "view": "Giao diện & Hiển thị",
+        "services": "Dịch vụ, Tài khoản & Lựa chọn",
+        "vault": "Két, Sao lưu & Bảo mật"
+      },
+      "items": {
+        "search": "Tìm nhanh dịch vụ",
+        "viewGrid": "Chuyển sang chế độ lưới",
+        "viewList": "Chuyển sang chế độ danh sách",
+        "toggleTitles": "Hiện / ẩn tên trên thẻ",
+        "toggleSort": "Sắp xếp theo bảng chữ cái (A - Z)",
+        "fullscreen": "Bật / tắt toàn màn hình",
+        "editService": "Chỉnh sửa dịch vụ đang mở",
+        "toggleSelection": "Bật / tắt chế độ chọn nhiều",
+        "selectAll": "Chọn tất cả dịch vụ hiển thị",
+        "deleteItem": "Xóa dịch vụ đang mở hoặc đã chọn",
+        "escapeClose": "Đóng hộp thoại / tìm kiếm / lựa chọn",
+        "settings": "Mở / đóng Cài đặt",
+        "exportVault": "Xuất bản sao lưu mã hóa",
+        "importVault": "Nhập bản sao lưu két (.dat)",
+        "externalImport": "Nhập tài khoản (CSV / JSON)",
+        "openFolder": "Mở thư mục chứa két",
+        "lock": "Khóa két ngay lập tức",
+        "zoomIn": "Phóng to giao diện",
+        "zoomOut": "Thu nhỏ giao diện",
+        "zoomReset": "Đặt lại thu phóng về 100%",
+        "newService": "Thêm dịch vụ mới (ở màn hình chính)",
+        "newAccount": "Thêm tài khoản mới (trong dịch vụ đang mở)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "Không thể tạo bản lưu trữ trước khi nhập ({{detail}}), nhưng bản sao lưu trước đó vẫn được giữ an toàn tại: {{path}}",
     "openBrowserFailed": "Không thể mở liên kết trong trình duyệt: {{detail}}",
     "credentialWriteFailed": "Không thể lưu mật mã vào trình quản lý thông tin xác thực OS (mã lỗi {{code}}).",
-    "credentialDeleteFailed": "Không thể xóa mật mã khỏi trình quản lý thông tin xác thực OS (mã lỗi {{code}})."
+    "credentialDeleteFailed": "Không thể xóa mật mã khỏi trình quản lý thông tin xác thực OS (mã lỗi {{code}}).",
+    "externalImportTooLarge": "Tệp đã chọn vượt quá giới hạn 10 MB cho nhập từ bên ngoài.",
+    "externalImportEmpty": "Tệp nhập đã chọn bị trống.",
+    "externalImportInvalidUtf8": "Tệp đã chọn không phải văn bản UTF-8 hợp lệ.",
+    "externalImportEncryptedJson": "Không thể nhập trực tiếp tệp JSON Bitwarden đã mã hóa. Hãy xuất tệp .json không mã hóa hoặc .csv.",
+    "externalImportUnrecognized": "Tệp không phải định dạng xuất từ trình duyệt hoặc trình quản lý mật khẩu (.csv hoặc .json).",
+    "externalImportNoEntries": "Không tìm thấy thông tin đăng nhập hợp lệ trong tệp đã chọn.",
+    "externalImportTooManyEntries": "Tệp vượt quá giới hạn tối đa ({{max}}) mục cho mỗi lần nhập.",
+    "externalImportExpired": "Phiên xem trước đã hết hạn. Vui lòng chọn lại tệp.",
+    "externalImportNoneSelected": "Vui lòng chọn ít nhất một tài khoản để nhập.",
+    "externalImportSourcePathGone": "Đường dẫn tệp nguồn không còn khả dụng trong phiên này."
   },
   "resetVault": {
     "recoveryNoticeTitle": "Mất cả mật khẩu và khóa khôi phục?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "Đặt lại kho lưu trữ thành công",
     "resetSuccessDetail": "Kho lưu trữ cục bộ trước đó đã được gỡ bỏ. Bây giờ bạn có thể tạo một kho lưu trữ mới với mật khẩu chính và khóa khôi phục mới.",
     "resetFailed": "Không thể đặt lại kho lưu trữ cục bộ: {{detail}}"
+  },
+  "externalImport": {
+    "title": "Nhập mật khẩu & tài khoản",
+    "description": "Nhập thông tin đăng nhập xuất từ trình duyệt web hoặc trình quản lý mật khẩu khác. Mọi xử lý diễn ra cục bộ bằng Rust.",
+    "sourceLabel": "Chọn nguồn (hoặc giữ Tự động nhận diện):",
+    "sources": {
+      "auto": "Tự động nhận diện (Khuyên dùng)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Mật khẩu Apple",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "Tự động nhận diện tệp xuất CSV và JSON không mã hóa từ các trình duyệt và trình quản lý phổ biến.",
+      "chromium": "Chrome, Edge hoặc Brave: Cài đặt -> Tự động điền -> Trình quản lý mật khẩu -> Xuất mật khẩu (.csv).",
+      "firefox": "Firefox: Menu -> Mật khẩu -> Tùy chọn (...) -> Xuất thông tin đăng nhập (.csv).",
+      "safari": "Safari hoặc Mật khẩu trên Mac: Tệp -> Xuất tất cả mật khẩu (.csv).",
+      "bitwarden": "Bitwarden: Công cụ -> Xuất kho -> Chọn .csv hoặc .json không mã hóa.",
+      "managers": "1Password, LastPass, Proton Pass, Dashlane hoặc KeePassXC: xuất dưới dạng tệp .csv tiêu chuẩn.",
+      "general": "Trong phần cài đặt mật khẩu của bất kỳ trình duyệt hoặc trình quản lý nào, hãy xuất tài khoản thành tệp CSV hoặc JSON không mã hóa rồi chọn tại đây."
+    },
+    "pickFileButton": "Chọn tệp xuất (.csv hoặc .json)",
+    "parsingFile": "Đang phân tích tệp an toàn...",
+    "statFormat": "Định dạng phát hiện",
+    "statSelected": "Sẵn sàng nhập",
+    "statSkipped": "Đã bỏ qua trùng lặp",
+    "accountsCount": "{{accounts}} tài khoản | {{services}} dịch vụ",
+    "duplicatesCount": "{{count}} trùng lặp",
+    "unsupportedSkippedNotice": "{{count}} mục không phải đăng nhập (như ghi chú bảo mật) đã tự động bỏ qua.",
+    "badgeMergeExisting": "Gộp vào hiện có: {{name}}",
+    "badgeNewService": "Dịch vụ mới",
+    "badgePresetMatched": "Khớp",
+    "badgeEmail": "Email",
+    "badgeUsername": "Tên đăng nhập",
+    "badgeDuplicateExisting": "Đã có trong két",
+    "badgeDuplicateInFile": "Trùng trong tệp",
+    "autoClassifyEmailsLabel": "Tự động lưu tên đăng nhập dạng email vào trường Email",
+    "skipDuplicatesLabel": "Tự động bỏ qua tài khoản trùng lặp",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Xóa lựa chọn",
+    "backButton": "Chọn tệp khác",
+    "importButton": "Nhập ({{count}}) tài khoản",
+    "importingButton": "Đang mã hóa & lưu...",
+    "successTitle": "Nhập hoàn tất & đã mã hóa",
+    "successDetail": "Đã thêm {{accounts}} tài khoản ({{services}} dịch vụ mới, cập nhật {{merged}} dịch vụ có sẵn).",
+    "securityWarningTitle": "Nhắc nhở bảo mật: Xóa tệp văn bản thuần",
+    "securityWarningDesc": "Tệp gốc ({{file}}) vẫn chưa được mã hóa trên ổ đĩa. Hãy xóa vĩnh viễn ngay sau khi xong.",
+    "openSourceFolderButton": "Mở vị trí tệp nguồn",
+    "doneButton": "Xong",
+    "failedGeneric": "Không thể xử lý tệp nhập",
+    "howToExportToggle": "Làm sao để xuất tệp từ trình duyệt hoặc trình quản lý mật khẩu?",
+    "pickFileAction": "Chọn tệp đã xuất",
+    "searchPlaceholder": "Tìm theo tên dịch vụ hoặc tài khoản...",
+    "filterAll": "Tất cả ({{count}})",
+    "filterNew": "Mới ({{count}})",
+    "filterDuplicates": "Trùng lặp ({{count}})",
+    "noFilterResults": "Không có tài khoản nào khớp với tìm kiếm hoặc bộ lọc hiện tại.",
+    "expandModal": "Mở rộng khung nhìn",
+    "collapseModal": "Thu gọn khung nhìn",
+    "passwordIncluded": "Đã kèm mật khẩu và sẵn sàng nhập ở dạng mã hóa"
   }
 }

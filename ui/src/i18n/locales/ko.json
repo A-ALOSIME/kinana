@@ -115,19 +115,25 @@
     "selectionStart": "여러 서비스 선택 및 삭제",
     "showTitlesHide": "카드에서 서비스 이름 숨기기 (깔끔한 보기)",
     "showTitlesShow": "카드에 항상 서비스 이름 표시",
-    "zoomOut": "축소 (Ctrl + -)",
-    "zoomReset": "100%로 재설정 (Ctrl + 0)",
-    "zoomIn": "확대 (Ctrl + =)",
+    "zoomOut": "축소",
+    "zoomReset": "100%로 재설정",
+    "zoomIn": "확대",
     "addService": "새 서비스 또는 앱 추가",
     "exportVault": "암호화된 보관함 백업 내보내기 (.dat)",
     "importVault": "파일에서 보관함 가져오기 (.dat)",
     "openVaultFolder": "보관함 폴더 열기",
     "settings": "보안 및 보관함 복구 설정",
-    "lock": "잠금"
+    "lock": "잠금",
+    "searchServices": "서비스 검색",
+    "searchPlaceholder": "서비스 또는 앱 이름으로 검색...",
+    "searchEmptyTitle": "일치하는 서비스를 찾을 수 없습니다",
+    "searchEmptyHint": "다른 검색어를 입력하거나 검색 필터를 지워 보세요.",
+    "externalImport": "계정 가져오기 (CSV / JSON)"
   },
   "emptyVault": {
     "addServiceTitle": "새 서비스 추가",
-    "title": "아직 추가된 서비스가 없습니다"
+    "title": "아직 추가된 서비스가 없습니다",
+    "importExternalButton": "브라우저 또는 비밀번호 관리자에서 가져오기"
   },
   "services": {
     "pinnedTooltip": "상단에 고정됨",
@@ -158,7 +164,7 @@
       "deselectAll": "선택 모두 해제",
       "selectAll": "모두 선택",
       "deleteSelected": "선택 항목 삭제 ({{count}})",
-      "exitTooltip": "선택 모드 종료 (Esc)"
+      "exitTooltip": "선택 모드 종료"
     }
   },
   "serviceDetail": {
@@ -420,7 +426,43 @@
       "importButton": "파일에서 보관함 가져오기",
       "openFolderButton": "보관함 폴더 열기",
       "exportSuccess": "암호화된 보관함 백업이 성공적으로 내보내졌습니다:\n{{path}}",
-      "exportFailed": "보관함 내보내기 실패"
+      "exportFailed": "보관함 내보내기 실패",
+      "importExternalButton": "계정 가져오기 (CSV / JSON)",
+      "importExternalHint": "모든 브라우저나 비밀번호 관리자에서 내보낸 계정을 기존 데이터를 대체하지 않고 현재 보관함에 병합합니다."
+    },
+    "shortcuts": {
+      "title": "키보드 단축키 안내",
+      "description": "모든 키보드 레이아웃에서 보관함을 빠르게 탐색하고 관리할 수 있는 단축키입니다.",
+      "editingHint": "참고: 입력 필드 내부에서는 기본 텍스트 편집 단축키({{mod}} + C / V / X / A / Z / Y)가 정상 작동합니다.",
+      "groups": {
+        "view": "화면 및 보기",
+        "services": "서비스, 계정 및 선택",
+        "vault": "보관함, 백업 및 보안"
+      },
+      "items": {
+        "search": "빠른 서비스 검색",
+        "viewGrid": "그리드 보기로 전환",
+        "viewList": "목록 보기로 전환",
+        "toggleTitles": "카드 제목 표시 / 숨기기",
+        "toggleSort": "가나다 / A - Z 정렬 전환",
+        "fullscreen": "전체 화면 전환",
+        "editService": "열린 서비스 편집",
+        "toggleSelection": "다중 선택 모드 전환",
+        "selectAll": "표시된 모든 서비스 선택",
+        "deleteItem": "열려 있거나 선택한 서비스 삭제",
+        "escapeClose": "창 / 검색 / 선택 닫기",
+        "settings": "설정 열기 / 닫기",
+        "exportVault": "암호화된 보관함 백업 내보내기",
+        "importVault": "보관함 백업 가져오기 (.dat)",
+        "externalImport": "계정 가져오기 (CSV / JSON)",
+        "openFolder": "보관함 폴더 열기",
+        "lock": "보관함 즉시 잠금",
+        "zoomIn": "화면 확대",
+        "zoomOut": "화면 축소",
+        "zoomReset": "배율을 100%로 재설정",
+        "newService": "새 서비스 추가 (기본 화면)",
+        "newAccount": "새 계정 추가 (열린 서비스 내부)"
+      }
     }
   },
   "autoUnlockModal": {
@@ -539,7 +581,17 @@
     "importArchiveWarning": "가져오기 전 아카이브를 생성하지 못했으나({{detail}}), 이전 백업은 안전하게 유지되었습니다: {{path}}",
     "openBrowserFailed": "브라우저에서 링크를 열지 못했습니다: {{detail}}",
     "credentialWriteFailed": "OS 자격 증명 저장소에 암호 저장 실패 (오류 코드 {{code}}).",
-    "credentialDeleteFailed": "OS 자격 증명 저장소에서 암호 삭제 실패 (오류 코드 {{code}})."
+    "credentialDeleteFailed": "OS 자격 증명 저장소에서 암호 삭제 실패 (오류 코드 {{code}}).",
+    "externalImportTooLarge": "선택한 파일이 외부 가져오기 제한(10MB)을 초과합니다.",
+    "externalImportEmpty": "선택한 가져오기 파일이 비어 있습니다.",
+    "externalImportInvalidUtf8": "선택한 파일이 유효한 UTF-8 텍스트가 아닙니다.",
+    "externalImportEncryptedJson": "암호화된 Bitwarden JSON 파일은 직접 가져올 수 없습니다. 암호화되지 않은 .json 또는 .csv 파일을 내보내세요.",
+    "externalImportUnrecognized": "인식할 수 있는 브라우저 또는 비밀번호 관리자 내보내기 파일(.csv / .json)이 아닙니다.",
+    "externalImportNoEntries": "선택한 파일에서 유효한 로그인 정보를 찾을 수 없습니다.",
+    "externalImportTooManyEntries": "파일 항목 수가 최대 가져오기 한도({{max}})를 초과합니다.",
+    "externalImportExpired": "가져오기 미리 보기가 만료되었습니다. 파일을 다시 선택하세요.",
+    "externalImportNoneSelected": "가져올 계정을 하나 이상 선택하세요.",
+    "externalImportSourcePathGone": "이 세션에서 원본 파일 경로를 더 이상 사용할 수 없습니다."
   },
   "resetVault": {
     "recoveryNoticeTitle": "마스터 비밀번호와 복구 키를 모두 분실하셨습니까?",
@@ -555,5 +607,66 @@
     "resetSuccessTitle": "금고 재설정 완료",
     "resetSuccessDetail": "이전 로컬 금고가 성공적으로 제거되었습니다. 이제 새로운 마스터 비밀번호와 복구 키로 새 금고를 만들 수 있습니다.",
     "resetFailed": "로컬 금고 재설정 실패: {{detail}}"
+  },
+  "externalImport": {
+    "title": "비밀번호 및 계정 가져오기",
+    "description": "웹 브라우저나 다른 비밀번호 관리자에서 내보낸 자격 증명을 가져옵니다. 모든 분석과 병합은 로컬 Rust 환경에서 처리됩니다.",
+    "sourceLabel": "원본 선택 (또는 자동 감지 유지):",
+    "sources": {
+      "auto": "자동 감지 (권장)",
+      "chromium": "Chrome / Edge / Brave",
+      "firefox": "Firefox",
+      "safari": "Safari / Apple 암호",
+      "bitwarden": "Bitwarden (CSV / JSON)",
+      "managers": "1Password / LastPass / KeePass"
+    },
+    "guides": {
+      "auto": "주요 브라우저 및 비밀번호 관리자의 CSV 및 암호화되지 않은 JSON 파일을 자동으로 감지합니다.",
+      "chromium": "Chrome / Edge / Brave: 설정 -> 자동 완성 및 비밀번호 -> 비밀번호 관리자 -> 비밀번호 내보내기(.csv).",
+      "firefox": "Firefox: 메뉴 -> 비밀번호 -> 옵션(...) -> 로그인 정보 내보내기(.csv).",
+      "safari": "Mac용 Safari / 암호 앱: 파일 -> 모든 암호 내보내기(.csv).",
+      "bitwarden": "Bitwarden: 도구 -> 보관함 내보내기 -> .csv 또는 암호화되지 않은 .json 선택.",
+      "managers": "1Password / LastPass / Proton Pass / Dashlane / KeePassXC: 표준 .csv 파일로 내보내세요.",
+      "general": "모든 브라우저 또는 비밀번호 관리자의 비밀번호 설정에서 암호화되지 않은 CSV 또는 JSON 파일로 내보낸 뒤 여기에서 선택하세요."
+    },
+    "pickFileButton": "내보내기 파일 선택 (.csv 또는 .json)",
+    "parsingFile": "파일을 안전하게 분석하는 중...",
+    "statFormat": "감지된 형식",
+    "statSelected": "가져올 항목",
+    "statSkipped": "건너뛴 중복",
+    "accountsCount": "{{accounts}}개 계정 | {{services}}개 서비스",
+    "duplicatesCount": "{{count}}개 중복",
+    "unsupportedSkippedNotice": "로그인이 아닌 {{count}}개 항목(보안 메모 등)은 자동으로 건너뛰었습니다.",
+    "badgeMergeExisting": "기존 서비스에 병합: {{name}}",
+    "badgeNewService": "새 서비스",
+    "badgePresetMatched": "일치함",
+    "badgeEmail": "이메일",
+    "badgeUsername": "사용자 이름",
+    "badgeDuplicateExisting": "이미 보관함에 있음",
+    "badgeDuplicateInFile": "파일 내 중복",
+    "autoClassifyEmailsLabel": "이메일 형식의 사용자 이름을 자동으로 이메일 필드에 분류",
+    "skipDuplicatesLabel": "중복 계정 자동 건너뛰기",
+    "selectAll": "모두 선택",
+    "deselectAll": "선택 해제",
+    "backButton": "다른 파일 선택",
+    "importButton": "({{count}})개 계정 가져오기",
+    "importingButton": "암호화 및 저장 중...",
+    "successTitle": "가져오기 및 암호화 완료",
+    "successDetail": "{{accounts}}개 계정을 추가했습니다(새 서비스 {{services}}개, 기존 서비스 {{merged}}개 업데이트).",
+    "securityWarningTitle": "보안 알림: 평문 내보내기 파일 삭제",
+    "securityWarningDesc": "원본 파일({{file}})이 디스크에 암호화되지 않은 상태로 남아 있습니다. 완료 후 영구적으로 삭제하세요.",
+    "openSourceFolderButton": "파일 위치 열기",
+    "doneButton": "완료",
+    "failedGeneric": "가져오기 파일 처리 실패",
+    "howToExportToggle": "브라우저나 비밀번호 관리자에서 파일을 내보내는 방법",
+    "pickFileAction": "내보내기 파일 선택",
+    "searchPlaceholder": "서비스 이름 또는 계정으로 검색...",
+    "filterAll": "전체 ({{count}})",
+    "filterNew": "신규 ({{count}})",
+    "filterDuplicates": "중복 ({{count}})",
+    "noFilterResults": "현재 검색 또는 필터와 일치하는 계정이 없습니다.",
+    "expandModal": "창 크게 보기",
+    "collapseModal": "기본 크기로 보기",
+    "passwordIncluded": "비밀번호가 포함되어 있으며 암호화된 가져오기가 준비되었습니다"
   }
 }
