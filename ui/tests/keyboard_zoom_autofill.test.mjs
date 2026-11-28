@@ -5,10 +5,15 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  KEYBOARD_SHORTCUT_GROUPS,
   getDestructiveDialogArrowTarget,
+  getKinanaGlobalShortcut,
   getZoomActionFromKeyboardEvent,
+  isApplePlatform,
   isEditableTarget,
+  resolveShortcutKeyTokens,
   shouldActivateServiceCard,
+  shouldBlockBrowserShortcut,
   shouldHandleDeleteSelectionShortcut,
   shouldHandleSelectAllShortcut,
   shouldHandleSelectionEscape,
@@ -129,6 +134,98 @@ test("Keyboard shortcuts scope strictly to unlocked selection mode and never int
     shouldActivateServiceCard({ key: "Enter", target: innerButton, currentTarget: cardEl }),
     false
   );
+
+  // Kinana global desktop shortcuts across all keyboard layouts (Windows/macOS/Linux/Arabic)
+  assert.equal(getKinanaGlobalShortcut({ key: "f", ctrlKey: true }), "search");
+  assert.equal(getKinanaGlobalShortcut({ key: "ب", code: "KeyF", metaKey: true }), "search");
+  assert.equal(getKinanaGlobalShortcut({ key: "l", ctrlKey: true }), "lock");
+  assert.equal(getKinanaGlobalShortcut({ key: "n", metaKey: true }), "new-item");
+  assert.equal(getKinanaGlobalShortcut({ key: ",", ctrlKey: true }), "settings");
+  assert.equal(getKinanaGlobalShortcut({ key: "و", code: "Comma", ctrlKey: true }), "settings");
+  assert.equal(getKinanaGlobalShortcut({ key: "1", ctrlKey: true }), "view-grid");
+  assert.equal(getKinanaGlobalShortcut({ key: "٢", code: "Digit2", metaKey: true }), "view-list");
+  assert.equal(getKinanaGlobalShortcut({ key: "t", ctrlKey: true }), "toggle-titles");
+  assert.equal(getKinanaGlobalShortcut({ key: "S", code: "KeyS", ctrlKey: true, shiftKey: true }), "toggle-sort");
+  assert.equal(getKinanaGlobalShortcut({ key: "b", ctrlKey: true }), "toggle-selection");
+  assert.equal(getKinanaGlobalShortcut({ key: "e", ctrlKey: true }), "export-vault");
+  assert.equal(getKinanaGlobalShortcut({ key: "o", ctrlKey: true }), "import-vault");
+  assert.equal(getKinanaGlobalShortcut({ key: "i", ctrlKey: true }), "external-import");
+  assert.equal(getKinanaGlobalShortcut({ key: "O", code: "KeyO", metaKey: true, shiftKey: true }), "open-folder");
+  assert.equal(getKinanaGlobalShortcut({ key: "F2", target: { tagName: "DIV" } }), "edit-service");
+  assert.equal(getKinanaGlobalShortcut({ key: "F2", target: { tagName: "INPUT" } }), null);
+  assert.equal(getKinanaGlobalShortcut({ key: "f", ctrlKey: true, shiftKey: true }), null);
+
+  // Active Kinana shortcuts must never overlap with browser shortcut blocking
+  for (const activeShortcutEvent of [
+    { key: "f", ctrlKey: true },
+    { key: "n", ctrlKey: true },
+    { key: "l", ctrlKey: true },
+    { key: ",", ctrlKey: true },
+    { key: "1", ctrlKey: true },
+    { key: "2", ctrlKey: true },
+    { key: "t", ctrlKey: true },
+    { key: "s", ctrlKey: true, shiftKey: true },
+    { key: "b", ctrlKey: true },
+    { key: "e", ctrlKey: true },
+    { key: "o", ctrlKey: true },
+    { key: "i", ctrlKey: true },
+    { key: "o", ctrlKey: true, shiftKey: true },
+    { key: "F2" },
+  ]) {
+    assert.ok(getKinanaGlobalShortcut(activeShortcutEvent) !== null);
+    assert.equal(
+      shouldBlockBrowserShortcut(activeShortcutEvent),
+      false,
+      `Active Kinana shortcut must not be blocked: ${JSON.stringify(activeShortcutEvent)}`
+    );
+  }
+
+  // Shortcut guide definitions resolve OS modifier cleanly and keep each shortcut on its own row
+  assert.equal(isApplePlatform("MacIntel"), true);
+  assert.equal(isApplePlatform("Win32"), false);
+  assert.deepEqual(resolveShortcutKeyTokens(["MOD", ","], false), ["Ctrl", ","]);
+  assert.deepEqual(resolveShortcutKeyTokens(["MOD", ","], true), ["Cmd", ","]);
+  assert.equal(KEYBOARD_SHORTCUT_GROUPS.length, 3);
+  for (const group of KEYBOARD_SHORTCUT_GROUPS) {
+    for (const item of group.items) {
+      assert.equal(
+        item.combos.length,
+        1,
+        `Shortcut guide row "${item.id}" must keep a single clean combo instead of cramping multiple combos`
+      );
+    }
+  }
+
+  // Browser shortcuts blocked while preserving standard text editing combos (C/V/X/A/Z/Y)
+  for (const blocked of [
+    { key: "F5" },
+    { key: "F3" },
+    { key: "F7" },
+    { key: "F12" },
+    { key: "r", ctrlKey: true },
+    { key: "ق", code: "KeyR", metaKey: true },
+    { key: "r", ctrlKey: true, shiftKey: true },
+    { key: "p", ctrlKey: true },
+    { key: "s", metaKey: true },
+    { key: "u", ctrlKey: true },
+    { key: "I", ctrlKey: true, shiftKey: true },
+    { key: "ArrowLeft", altKey: true },
+  ]) {
+    assert.equal(shouldBlockBrowserShortcut(blocked), true, `Expected blocked: ${JSON.stringify(blocked)}`);
+  }
+  for (const preserved of [
+    { key: "c", ctrlKey: true },
+    { key: "v", ctrlKey: true },
+    { key: "x", ctrlKey: true },
+    { key: "a", ctrlKey: true },
+    { key: "z", ctrlKey: true },
+    { key: "z", ctrlKey: true, shiftKey: true },
+    { key: "y", ctrlKey: true },
+    { key: "v", metaKey: true },
+  ]) {
+    assert.equal(shouldBlockBrowserShortcut(preserved), false, `Must preserve: ${JSON.stringify(preserved)}`);
+    assert.equal(getKinanaGlobalShortcut(preserved), null);
+  }
 });
 
 test("English Kinana identity, NSIS upgrade hooks, destructive dialog RTL ordering, masked edit passwords, and autofill disabling invariants", () => {
@@ -162,6 +259,8 @@ test("English Kinana identity, NSIS upgrade hooks, destructive dialog RTL orderi
   );
   assert.ok(mainRs.includes("SetIsGeneralAutofillEnabled(false)"));
   assert.ok(mainRs.includes("SetIsPasswordAutosaveEnabled(false)"));
+  assert.ok(mainRs.includes("SetAreBrowserAcceleratorKeysEnabled(false)"));
+  assert.ok(mainRs.includes("SetAreDevToolsEnabled(false)"));
   assert.ok(mainRs.includes("account_kind: Option<AccountKind>"));
   assert.ok(mainRs.includes("COREWEBVIEW2_BROWSING_DATA_KINDS_PASSWORD_AUTOSAVE"));
 
@@ -238,7 +337,12 @@ test("English Kinana identity, NSIS upgrade hooks, destructive dialog RTL orderi
   );
 
   const appSrc = fs.readFileSync(path.join(uiRoot, "src/App.tsx"), "utf8");
+  const tooltipSrc = fs.readFileSync(path.join(uiRoot, "src/components/ui/tooltip.tsx"), "utf8");
   assert.ok(!appSrc.includes("isBankOrCardService(serviceName)"));
   assert.ok(appSrc.includes("DestructiveConfirmDialog"));
   assert.ok(appSrc.includes("handleToggleEditPasswordReveal"));
+  assert.ok(appSrc.includes("KEYBOARD_SHORTCUT_GROUPS"));
+  assert.ok(appSrc.includes('t("settings.shortcuts.title")'));
+  assert.ok(appSrc.includes("<TooltipProvider") && appSrc.includes("<ActionTooltip"));
+  assert.ok(tooltipSrc.includes("@base-ui/react/tooltip") && tooltipSrc.includes("resolveShortcutKeyTokens"));
 });

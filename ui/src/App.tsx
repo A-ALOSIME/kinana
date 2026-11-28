@@ -90,15 +90,25 @@ import {
   PinOff,
   Info,
   RotateCcw,
+  FileSpreadsheet,
+  Keyboard,
 } from "lucide-react";
 import { PasswordStrengthIndicator } from "@/components/ui/password-strength-indicator";
 import { AccountFormFields } from "@/components/AccountFormFields";
 import { DestructiveConfirmDialog } from "@/components/ui/destructive-confirm-dialog";
+import { ExternalImportDialog } from "@/components/ExternalImportDialog";
+import { ActionTooltip, TooltipProvider } from "@/components/ui/tooltip";
 import { validateMasterPasswordForm } from "./passwordValidation";
 import {
+  KEYBOARD_SHORTCUT_GROUPS,
   clearNonEditableDocumentSelection,
+  getKinanaGlobalShortcut,
   getZoomActionFromKeyboardEvent,
+  isApplePlatform,
+  isEditableTarget,
+  resolveShortcutKeyTokens,
   shouldActivateServiceCard,
+  shouldBlockBrowserShortcut,
   shouldHandleDeleteSelectionShortcut,
   shouldHandleSelectAllShortcut,
   shouldHandleSelectionEscape,
@@ -393,6 +403,7 @@ export default function App() {
   });
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [showImportModal, setShowImportModal] = useState<boolean>(false);
+  const [showExternalImportModal, setShowExternalImportModal] = useState<boolean>(false);
   const [importPassword, setImportPassword] = useState<string>("");
   const [showImportPassword, setShowImportPassword] = useState<boolean>(false);
   const [importModalError, setImportModalError] = useState<string | null>(null);
@@ -536,7 +547,57 @@ export default function App() {
   const [showResetConfirmModal, setShowResetConfirmModal] = useState<boolean>(false);
   const [resetConfirmationInput, setResetConfirmationInput] = useState<string>("");
   const [isResetting, setIsResetting] = useState<boolean>(false);
+  const isResettingRef = useRef<boolean>(false);
+  useEffect(() => {
+    isResettingRef.current = isResetting;
+  }, [isResetting]);
   const resetCancelButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  // Quick vault search state (toggled via Ctrl/Cmd+F or toolbar icon)
+  const [showServiceSearch, setShowServiceSearch] = useState<boolean>(false);
+  const [serviceSearchQuery, setServiceSearchQuery] = useState<string>("");
+  const serviceSearchInputRef = useRef<HTMLInputElement | null>(null);
+  const showServiceSearchRef = useRef<boolean>(false);
+  useEffect(() => {
+    showServiceSearchRef.current = showServiceSearch;
+  }, [showServiceSearch]);
+  const serviceSearchQueryRef = useRef<string>("");
+  useEffect(() => {
+    serviceSearchQueryRef.current = serviceSearchQuery;
+  }, [serviceSearchQuery]);
+
+  const openServiceSearch = () => {
+    setShowServiceSearch(true);
+    requestAnimationFrame(() => {
+      serviceSearchInputRef.current?.focus();
+      serviceSearchInputRef.current?.select();
+    });
+  };
+  const closeServiceSearch = () => {
+    setServiceSearchQuery("");
+    setShowServiceSearch(false);
+  };
+  const applePlatform = useMemo(() => isApplePlatform(), []);
+  const handleLockRef = useRef<(() => Promise<void>) | null>(null);
+  const shortcutHandlersRef = useRef<{
+    openSettingsModal: () => void;
+    closeSettingsModal: () => void;
+    openNewService: () => void;
+    openAddAccountInSelectedService: () => void;
+    editSelectedService: () => void;
+    deleteSelectedService: () => void;
+    setViewModeNetflix: () => void;
+    setViewModeList: () => void;
+    toggleCardTitles: () => void;
+    toggleSortAlpha: () => void;
+    toggleSelection: () => void;
+    exportVault: () => void;
+    importVault: () => void;
+    openExternalImport: () => void;
+    openVaultFolder: () => void;
+    isServiceDetailReady: () => boolean;
+    isSettingsReadyToClose: () => boolean;
+  } | null>(null);
 
   // Zoom level state & HUD indicator
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -845,15 +906,21 @@ export default function App() {
 
   const selectedService = summary?.services.find((s) => s.id === selectedServiceId) || null;
 
-  // Displayed services with pinned services always at the top
+  // Displayed services with pinned services always at the top, narrowed by quick search
   const displayedServices = useMemo(() => {
     if (!summary?.services) return [];
-    if (pinnedServiceIds.length === 0) return summary.services;
     const pinnedSet = new Set(pinnedServiceIds);
-    const pinned = summary.services.filter((s) => pinnedSet.has(s.id));
-    const unpinned = summary.services.filter((s) => !pinnedSet.has(s.id));
-    return [...pinned, ...unpinned];
-  }, [summary?.services, pinnedServiceIds]);
+    const ordered =
+      pinnedServiceIds.length === 0
+        ? summary.services
+        : [
+            ...summary.services.filter((s) => pinnedSet.has(s.id)),
+            ...summary.services.filter((s) => !pinnedSet.has(s.id)),
+          ];
+    const normalizedQuery = normalizeArabicSearch(serviceSearchQuery.trim());
+    if (!normalizedQuery) return ordered;
+    return ordered.filter((s) => normalizeArabicSearch(s.name).includes(normalizedQuery));
+  }, [summary?.services, pinnedServiceIds, serviceSearchQuery]);
 
   const unlockedRef = useRef<boolean>(false);
   useEffect(() => {
@@ -879,6 +946,7 @@ export default function App() {
     showRecoveryModal ||
     showResetConfirmModal ||
     showImportModal ||
+    showExternalImportModal ||
     showAutoUnlockModal;
   useEffect(() => {
     hasOpenDialogRef.current = isAnyDialogOpen;
@@ -1102,6 +1170,9 @@ export default function App() {
     setShowRecoveryModal(false);
     setShowAutoUnlockModal(false);
     setShowImportModal(false);
+    setShowExternalImportModal(false);
+    setShowServiceSearch(false);
+    setServiceSearchQuery("");
     setImportPassword("");
     setImportModalError(null);
     setServiceToDelete(null);
@@ -1168,10 +1239,107 @@ export default function App() {
         return;
       }
 
+      if (
+        e.key === "Delete" &&
+        !e.defaultPrevented &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.shiftKey &&
+        shortcutCtx.unlocked &&
+        !isEditableTarget(e.target) &&
+        shortcutHandlersRef.current?.isServiceDetailReady()
+      ) {
+        e.preventDefault();
+        shortcutHandlersRef.current.deleteSelectedService();
+        return;
+      }
+
       if (shouldHandleSelectionEscape(e, shortcutCtx)) {
         e.preventDefault();
         setSelectionMode(false);
         setSelectedServiceIds([]);
+        return;
+      }
+
+      const kinanaShortcut = getKinanaGlobalShortcut(e);
+      if (kinanaShortcut) {
+        e.preventDefault();
+        const handlers = shortcutHandlersRef.current;
+        if (!shortcutCtx.unlocked || !handlers) return;
+
+        if (kinanaShortcut === "lock") {
+          if (!isResettingRef.current) {
+            void handleLockRef.current?.();
+          }
+          return;
+        }
+
+        if (kinanaShortcut === "settings") {
+          if (handlers.isSettingsReadyToClose()) {
+            handlers.closeSettingsModal();
+          } else if (!shortcutCtx.hasOpenDialog) {
+            handlers.openSettingsModal();
+          }
+          return;
+        }
+
+        if (kinanaShortcut === "new-item") {
+          if (handlers.isServiceDetailReady()) {
+            handlers.openAddAccountInSelectedService();
+          } else if (!shortcutCtx.hasOpenDialog) {
+            handlers.openNewService();
+          }
+          return;
+        }
+
+        if (kinanaShortcut === "edit-service") {
+          if (handlers.isServiceDetailReady()) {
+            handlers.editSelectedService();
+          }
+          return;
+        }
+
+        if (shortcutCtx.hasOpenDialog) return;
+
+        switch (kinanaShortcut) {
+          case "search":
+            openServiceSearch();
+            break;
+          case "view-grid":
+            handlers.setViewModeNetflix();
+            break;
+          case "view-list":
+            handlers.setViewModeList();
+            break;
+          case "toggle-titles":
+            handlers.toggleCardTitles();
+            break;
+          case "toggle-sort":
+            handlers.toggleSortAlpha();
+            break;
+          case "toggle-selection":
+            handlers.toggleSelection();
+            break;
+          case "export-vault":
+            handlers.exportVault();
+            break;
+          case "import-vault":
+            handlers.importVault();
+            break;
+          case "external-import":
+            handlers.openExternalImport();
+            break;
+          case "open-folder":
+            handlers.openVaultFolder();
+            break;
+        }
+        return;
+      }
+
+      if (shouldBlockBrowserShortcut(e)) {
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
 
@@ -1188,6 +1356,11 @@ export default function App() {
 
       if (e.key === "Escape") {
         if (shortcutCtx.hasOpenDialog) return;
+        if (showServiceSearchRef.current) {
+          e.preventDefault();
+          closeServiceSearch();
+          return;
+        }
         try {
           const isFull = await invoke<boolean>("is_fullscreen");
           if (isFull) {
@@ -1228,13 +1401,13 @@ export default function App() {
       e.preventDefault();
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, { capture: true });
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("contextmenu", handleContextMenu);
 
     return () => {
       unlistenPromise.then((unlisten) => unlisten());
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown, { capture: true });
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("contextmenu", handleContextMenu);
       window.removeEventListener("resize", syncFullscreen);
@@ -1325,7 +1498,8 @@ export default function App() {
     showSettings ||
     showRecoveryModal ||
     showResetConfirmModal ||
-    showImportModal;
+    showImportModal ||
+    showExternalImportModal;
 
   useEffect(() => {
     if (!unlocked || !isAnyModalActive) return;
@@ -1412,7 +1586,7 @@ export default function App() {
           longPressTimerRef.current = null;
         }
 
-        // Do not reorder if currently in selection mode
+        // Do not reorder if currently in selection mode or live search filtering is active
         if (selectionMode) {
           const elemUnder = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
           const cardTarget = elemUnder?.closest("[data-service-id]");
@@ -1425,6 +1599,10 @@ export default function App() {
               });
             }
           }
+          return;
+        }
+
+        if (serviceSearchQueryRef.current.trim().length > 0) {
           return;
         }
 
@@ -1751,6 +1929,7 @@ export default function App() {
       setError(mapBackendErr(err, "notifications.lockVaultFailed"));
     }
   };
+  handleLockRef.current = handleLock;
 
   // Toggle Auto-Unlock (OS Credential Store)
   const handleToggleAutoUnlock = async () => {
@@ -2553,6 +2732,89 @@ export default function App() {
     }
   };
 
+  const openSettingsModal = () => {
+    setSettingsFeedback(null);
+    dismissPasswordChangeFeedback();
+    dismissExportImportStatus();
+    setShowVaultRecoveryKey(false);
+    setRecoveryKey(null);
+    setCopiedRecoveryKey(false);
+    setShowSettings(true);
+  };
+
+  const openAddAccountInSelectedService = () => {
+    if (!selectedService) return;
+    resetAccountFormFields();
+    setAddAccountError(null);
+    const isCard = isBankOrCardService(selectedService.name);
+    setAccountFormMode(isCard ? "card" : "login");
+    setShowAddAccount(true);
+  };
+
+  shortcutHandlersRef.current = {
+    openSettingsModal,
+    closeSettingsModal: () => setShowSettings(false),
+    openNewService: () => {
+      setAddServiceError(null);
+      setShowAddService(true);
+    },
+    openAddAccountInSelectedService,
+    editSelectedService: () => {
+      if (selectedService) openEditServiceModal(selectedService);
+    },
+    deleteSelectedService: () => {
+      if (selectedService) setServiceToDelete(selectedService);
+    },
+    setViewModeNetflix: () => toggleViewMode("netflix"),
+    setViewModeList: () => toggleViewMode("list"),
+    toggleCardTitles: () => toggleShowCardTitles(),
+    toggleSortAlpha: () => {
+      void handleToggleSortAlphabetically();
+    },
+    toggleSelection: () => {
+      if (selectionMode) {
+        setSelectionMode(false);
+        setSelectedServiceIds([]);
+      } else if (summary && summary.services.length > 0) {
+        setSelectionMode(true);
+      }
+    },
+    exportVault: () => {
+      if (!isProcessingBackup) void handleExportVault();
+    },
+    importVault: () => {
+      if (!isProcessingBackup) handleOpenImportModal();
+    },
+    openExternalImport: () => {
+      if (!isProcessingBackup) setShowExternalImportModal(true);
+    },
+    openVaultFolder: () => {
+      void handleOpenVaultFolder();
+    },
+    isServiceDetailReady: () =>
+      Boolean(selectedService) &&
+      !showEditService &&
+      !showAddAccount &&
+      !editingAccount &&
+      !serviceToDelete &&
+      !accountToDelete &&
+      !showSettings &&
+      !showBatchDeleteModal &&
+      !showImportModal &&
+      !showExternalImportModal &&
+      !showAutoUnlockModal &&
+      !showRecoveryModal &&
+      !showResetConfirmModal,
+    isSettingsReadyToClose: () =>
+      showSettings &&
+      !showBatchDeleteModal &&
+      !showImportModal &&
+      !showExternalImportModal &&
+      !showAutoUnlockModal &&
+      !showRecoveryModal &&
+      !showResetConfirmModal,
+  };
+
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center font-sans bg-background text-muted-foreground" dir={activeDir}>
@@ -2572,6 +2834,7 @@ export default function App() {
   }
 
   return (
+    <TooltipProvider delay={350} timeout={400}>
     <div
       className="min-h-screen bg-background text-foreground font-sans flex flex-col selection:bg-primary selection:text-primary-foreground relative"
       dir={activeDir}
@@ -2607,7 +2870,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="bg-card/95 backdrop-blur-md border border-border/80 text-foreground px-5 py-2 rounded-full shadow-2xl flex items-center gap-2.5 text-xs font-bold hover:bg-muted hover:border-primary/50 transition-all cursor-pointer"
+            className="bg-card border border-border/90 text-foreground px-5 py-2 rounded-full shadow-2xl flex items-center gap-2.5 text-xs font-bold hover:bg-muted hover:border-primary/50 transition-all cursor-pointer"
           >
             <Minimize2 className="w-4 h-4 text-primary" />
             <span>{t("status.exitFullscreen")}</span>
@@ -2913,208 +3176,278 @@ export default function App() {
               </div>
 
               {/* Center: Toolbar (Icons Only) */}
-              <div className="flex items-center gap-2 bg-muted/60 p-1.5 rounded-2xl border border-border/70 shadow-sm backdrop-blur-md">
+              <div className="flex items-center gap-2 bg-muted/85 p-1.5 rounded-2xl border border-border/80 shadow-sm">
                 {/* View options menu / toggle & Sort A-Z */}
                 <div className="flex items-center bg-card rounded-xl p-0.5 border border-border/50 shadow-sm">
-                  <Button
-                    variant={viewMode === "netflix" ? "default" : "ghost"}
-                    size="icon"
-                    onClick={() => toggleViewMode("netflix")}
-                    className={`h-9 w-9 rounded-lg ${
-                      viewMode === "netflix"
-                        ? "shadow-sm text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title={t("toolbar.gridView")}
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "ghost"}
-                    size="icon"
-                    onClick={() => toggleViewMode("list")}
-                    className={`h-9 w-9 rounded-lg ${
-                      viewMode === "list"
-                        ? "shadow-sm text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title={t("toolbar.listView")}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={isAlphabeticallySorted ? "default" : "ghost"}
-                    size="icon"
-                    onClick={handleToggleSortAlphabetically}
-                    className={`h-9 w-9 rounded-lg transition-all ${
-                      isAlphabeticallySorted
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                    }`}
-                    title={
+                  <ActionTooltip label={t("toolbar.gridView")} shortcut={["MOD", "1"]}>
+                    <Button
+                      variant={viewMode === "netflix" ? "default" : "ghost"}
+                      size="icon"
+                      onClick={() => toggleViewMode("netflix")}
+                      aria-label={t("toolbar.gridView")}
+                      className={`h-9 w-9 rounded-lg ${
+                        viewMode === "netflix"
+                          ? "shadow-sm text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <LayoutGrid className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip label={t("toolbar.listView")} shortcut={["MOD", "2"]}>
+                    <Button
+                      variant={viewMode === "list" ? "default" : "ghost"}
+                      size="icon"
+                      onClick={() => toggleViewMode("list")}
+                      aria-label={t("toolbar.listView")}
+                      className={`h-9 w-9 rounded-lg ${
+                        viewMode === "list"
+                          ? "shadow-sm text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <List className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip
+                    label={
                       isAlphabeticallySorted
                         ? t("toolbar.sortAlphaCancel")
                         : t("toolbar.sortAlpha")
                     }
+                    shortcut={["MOD", "Shift", "S"]}
                   >
-                    <ArrowDownAZ className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={selectionMode ? "default" : "ghost"}
-                    size="icon"
-                    onClick={() => {
-                      if (selectionMode) {
-                        setSelectionMode(false);
-                        setSelectedServiceIds([]);
-                      } else {
-                        setSelectionMode(true);
+                    <Button
+                      variant={isAlphabeticallySorted ? "default" : "ghost"}
+                      size="icon"
+                      onClick={handleToggleSortAlphabetically}
+                      aria-label={
+                        isAlphabeticallySorted
+                          ? t("toolbar.sortAlphaCancel")
+                          : t("toolbar.sortAlpha")
                       }
-                    }}
-                    className={`h-9 w-9 rounded-lg transition-all ${
-                      selectionMode
-                        ? "bg-amber-500 text-black font-bold shadow-sm"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                    }`}
-                    title={selectionMode ? t("toolbar.selectionCancel") : t("toolbar.selectionStart")}
+                      className={`h-9 w-9 rounded-lg transition-all ${
+                        isAlphabeticallySorted
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      <ArrowDownAZ className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip
+                    label={selectionMode ? t("toolbar.selectionCancel") : t("toolbar.selectionStart")}
+                    shortcut={["MOD", "B"]}
                   >
-                    <CheckSquare className="w-4 h-4" />
-                  </Button>
+                    <Button
+                      variant={selectionMode ? "default" : "ghost"}
+                      size="icon"
+                      onClick={() => {
+                        if (selectionMode) {
+                          setSelectionMode(false);
+                          setSelectedServiceIds([]);
+                        } else {
+                          setSelectionMode(true);
+                        }
+                      }}
+                      aria-label={
+                        selectionMode ? t("toolbar.selectionCancel") : t("toolbar.selectionStart")
+                      }
+                      className={`h-9 w-9 rounded-lg transition-all ${
+                        selectionMode
+                          ? "bg-amber-500 text-black font-bold shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      <CheckSquare className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
                 </div>
+
+                {/* Quick Service Search Toggle */}
+                <ActionTooltip label={t("toolbar.searchServices")} shortcut={["MOD", "F"]}>
+                  <Button
+                    variant={showServiceSearch ? "secondary" : "ghost"}
+                    size="icon"
+                    onClick={() => (showServiceSearch ? closeServiceSearch() : openServiceSearch())}
+                    aria-label={t("toolbar.searchServices")}
+                    className="h-9 w-9 rounded-xl border border-border/50 shadow-sm bg-card hover:bg-muted"
+                  >
+                    <Search
+                      className={`w-4 h-4 ${
+                        showServiceSearch ? "text-primary" : "text-muted-foreground"
+                      }`}
+                    />
+                  </Button>
+                </ActionTooltip>
 
                 {/* Netflix Card Title Visibility Toggle - Icon Only */}
                 {viewMode === "netflix" && (
-                  <Button
-                    variant={showCardTitles ? "secondary" : "ghost"}
-                    size="icon"
-                    onClick={toggleShowCardTitles}
-                    className="h-9 w-9 rounded-xl border border-border/50 shadow-sm bg-card hover:bg-muted"
-                    title={
+                  <ActionTooltip
+                    label={
                       showCardTitles
                         ? t("toolbar.showTitlesHide")
                         : t("toolbar.showTitlesShow")
                     }
+                    shortcut={["MOD", "T"]}
                   >
-                    {showCardTitles ? (
-                      <Eye className="w-4 h-4 text-primary" />
-                    ) : (
-                      <EyeOff className="w-4 h-4 text-muted-foreground" />
-                    )}
-                  </Button>
+                    <Button
+                      variant={showCardTitles ? "secondary" : "ghost"}
+                      size="icon"
+                      onClick={toggleShowCardTitles}
+                      aria-label={
+                        showCardTitles
+                          ? t("toolbar.showTitlesHide")
+                          : t("toolbar.showTitlesShow")
+                      }
+                      className="h-9 w-9 rounded-xl border border-border/50 shadow-sm bg-card hover:bg-muted"
+                    >
+                      {showCardTitles ? (
+                        <Eye className="w-4 h-4 text-primary" />
+                      ) : (
+                        <EyeOff className="w-4 h-4 text-muted-foreground" />
+                      )}
+                    </Button>
+                  </ActionTooltip>
                 )}
 
                 <div className="w-px h-5 bg-border/80" />
 
                 {/* Zoom Controls */}
                 <div className="flex items-center bg-card rounded-xl p-0.5 border border-border/50 shadow-sm" dir="ltr">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => applyZoom(zoomLevel - 0.1)}
-                    className="h-9 w-9 rounded-lg hover:bg-muted"
-                    title={t("toolbar.zoomOut")}
-                  >
-                    <ZoomOut className="w-4 h-4" />
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={() => applyZoom(1.0)}
-                    className="px-2 font-bold text-xs hover:text-primary transition-colors"
-                    title={t("toolbar.zoomReset")}
-                  >
-                    {Math.round(zoomLevel * 100)}%
-                  </button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => applyZoom(zoomLevel + 0.1)}
-                    className="h-9 w-9 rounded-lg hover:bg-muted"
-                    title={t("toolbar.zoomIn")}
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                  </Button>
+                  <ActionTooltip label={t("toolbar.zoomOut")} shortcut={["MOD", "-"]}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => applyZoom(zoomLevel - 0.1)}
+                      aria-label={t("toolbar.zoomOut")}
+                      className="h-9 w-9 rounded-lg hover:bg-muted"
+                    >
+                      <ZoomOut className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip label={t("toolbar.zoomReset")} shortcut={["MOD", "0"]}>
+                    <button
+                      type="button"
+                      onClick={() => applyZoom(1.0)}
+                      aria-label={t("toolbar.zoomReset")}
+                      className="px-2 font-bold text-xs hover:text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50 rounded-md"
+                    >
+                      {Math.round(zoomLevel * 100)}%
+                    </button>
+                  </ActionTooltip>
+                  <ActionTooltip label={t("toolbar.zoomIn")} shortcut={["MOD", "="]}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => applyZoom(zoomLevel + 0.1)}
+                      aria-label={t("toolbar.zoomIn")}
+                      className="h-9 w-9 rounded-lg hover:bg-muted"
+                    >
+                      <ZoomIn className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
                 </div>
 
                 <div className="w-px h-5 bg-border/80" />
 
                 {/* Add Service Button - Icon Only */}
-                <Button
-                  size="icon"
-                  onClick={() => {
-                    setAddServiceError(null);
-                    setShowAddService(true);
-                  }}
-                  className="h-9 w-9 rounded-xl shadow-md bg-primary hover:bg-primary/90 text-primary-foreground"
-                  title={t("toolbar.addService")}
-                >
-                  <Plus className="w-4 h-4" />
-                </Button>
+                <ActionTooltip label={t("toolbar.addService")} shortcut={["MOD", "N"]}>
+                  <Button
+                    size="icon"
+                    onClick={() => {
+                      setAddServiceError(null);
+                      setShowAddService(true);
+                    }}
+                    aria-label={t("toolbar.addService")}
+                    className="h-9 w-9 rounded-xl shadow-md bg-primary hover:bg-primary/90 text-primary-foreground"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </ActionTooltip>
               </div>
 
               {/* End: Action Buttons (Fullscreen button removed, F11 shortcut works) */}
               <div className="flex items-center gap-2 shrink-0">
                 {/* Quick Export Vault */}
-                <Button
-                  variant="outline"
-                  size="icon"
-                  disabled={isProcessingBackup}
-                  onClick={handleExportVault}
-                  className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
-                  title={t("toolbar.exportVault")}
-                >
-                  <Download className="w-4 h-4 text-white" />
-                </Button>
+                <ActionTooltip label={t("toolbar.exportVault")} shortcut={["MOD", "E"]}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    disabled={isProcessingBackup}
+                    onClick={handleExportVault}
+                    aria-label={t("toolbar.exportVault")}
+                    className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
+                  >
+                    <Download className="w-4 h-4 text-white" />
+                  </Button>
+                </ActionTooltip>
 
                 {/* Quick Import Vault */}
-                <Button
-                  variant="outline"
-                  size="icon"
-                  disabled={isProcessingBackup}
-                  onClick={handleOpenImportModal}
-                  className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
-                  title={t("toolbar.importVault")}
-                >
-                  <Upload className="w-4 h-4 text-white" />
-                </Button>
+                <ActionTooltip label={t("toolbar.importVault")} shortcut={["MOD", "O"]}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    disabled={isProcessingBackup}
+                    onClick={handleOpenImportModal}
+                    aria-label={t("toolbar.importVault")}
+                    className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
+                  >
+                    <Upload className="w-4 h-4 text-white" />
+                  </Button>
+                </ActionTooltip>
+
+                {/* Import Accounts (CSV / JSON) */}
+                <ActionTooltip label={t("toolbar.externalImport")} shortcut={["MOD", "I"]}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    disabled={isProcessingBackup}
+                    onClick={() => setShowExternalImportModal(true)}
+                    aria-label={t("toolbar.externalImport")}
+                    className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
+                  >
+                    <FileSpreadsheet className="w-4 h-4 text-white" />
+                  </Button>
+                </ActionTooltip>
 
                 {/* Open Vault Folder */}
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleOpenVaultFolder}
-                  className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
-                  title={t("toolbar.openVaultFolder")}
-                >
-                  <FolderOpen className="w-4 h-4 text-white" />
-                </Button>
+                <ActionTooltip label={t("toolbar.openVaultFolder")} shortcut={["MOD", "Shift", "O"]}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={handleOpenVaultFolder}
+                    aria-label={t("toolbar.openVaultFolder")}
+                    className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
+                  >
+                    <FolderOpen className="w-4 h-4 text-white" />
+                  </Button>
+                </ActionTooltip>
 
                 {/* Settings & Master Password Change */}
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={() => {
-                    setSettingsFeedback(null);
-                    dismissPasswordChangeFeedback();
-                    dismissExportImportStatus();
-                    setShowVaultRecoveryKey(false);
-                    setRecoveryKey(null);
-                    setCopiedRecoveryKey(false);
-                    setShowSettings(true);
-                  }}
-                  className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
-                  title={t("toolbar.settings")}
-                >
-                  <Settings className="w-4 h-4 text-white" />
-                </Button>
+                <ActionTooltip label={t("toolbar.settings")} shortcut={["MOD", ","]}>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={openSettingsModal}
+                    aria-label={t("toolbar.settings")}
+                    className="h-10 w-10 rounded-xl border-border/80 shadow-sm text-white hover:text-white hover:bg-muted transition-colors"
+                  >
+                    <Settings className="w-4 h-4 text-white" />
+                  </Button>
+                </ActionTooltip>
 
                 {/* Lock */}
-                <Button
-                  variant="destructive"
-                  onClick={handleLock}
-                  className="h-10 px-4 rounded-xl gap-2 font-bold shadow-sm text-xs"
-                >
-                  <Lock className="w-4 h-4" />
-                  <span>{t("toolbar.lock")}</span>
-                </Button>
+                <ActionTooltip label={t("toolbar.lock")} shortcut={["MOD", "L"]}>
+                  <Button
+                    variant="destructive"
+                    onClick={handleLock}
+                    className="h-10 px-4 rounded-xl gap-2 font-bold shadow-sm text-xs"
+                  >
+                    <Lock className="w-4 h-4" />
+                    <span>{t("toolbar.lock")}</span>
+                  </Button>
+                </ActionTooltip>
               </div>
             </header>
           )}
@@ -3123,11 +3456,39 @@ export default function App() {
           <main
             style={{
               "--vault-zoom": zoomLevel,
-              maxWidth: zoomMetrics.containerMaxWidthCss,
+              maxWidth:
+                summary && summary.services.length > 0 && viewMode === "netflix"
+                  ? zoomMetrics.gridContainerMaxWidthCss
+                  : zoomMetrics.containerMaxWidthCss,
               padding: `${zoomMetrics.mainPaddingPx}px`,
             } as React.CSSProperties}
             className="flex-1 mx-auto w-full min-h-[calc(100vh-80px)] select-none"
           >
+            {showServiceSearch && summary && summary.services.length > 0 && (
+              <div className="max-w-md mx-auto mb-5">
+                <div className="relative flex items-center rounded-xl bg-muted/60 border border-border/60 focus-within:border-white/20 shadow-sm px-3.5 py-1 transition-colors">
+                  <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <Input
+                    ref={serviceSearchInputRef}
+                    value={serviceSearchQuery}
+                    onChange={(e) => setServiceSearchQuery(e.target.value)}
+                    placeholder={t("toolbar.searchPlaceholder")}
+                    className="border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 min-h-0 h-9 py-0 bg-transparent text-sm flex-1"
+                  />
+                  <ActionTooltip label={t("common.close")} shortcut={["Esc"]}>
+                    <button
+                      type="button"
+                      onClick={closeServiceSearch}
+                      aria-label={t("common.close")}
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </ActionTooltip>
+                </div>
+              </div>
+            )}
+
             {summary && summary.services.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-28 space-y-5">
                 <button
@@ -3144,6 +3505,33 @@ export default function App() {
                 <h3 className="text-2xl font-bold font-thamaniah text-foreground">
                   {t("emptyVault.title")}
                 </h3>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowExternalImportModal(true)}
+                  className="min-h-11 h-auto py-2.5 px-5 rounded-xl font-bold gap-2.5 border-border/80 hover:bg-muted/80 text-foreground whitespace-normal leading-snug shadow-sm"
+                >
+                  <FileSpreadsheet className="w-4 h-4 text-primary shrink-0" />
+                  <span>{t("emptyVault.importExternalButton")}</span>
+                </Button>
+              </div>
+            ) : displayedServices.length === 0 && serviceSearchQuery.trim().length > 0 ? (
+              <div className="flex flex-col items-center justify-center py-24 space-y-3 text-center">
+                <Search className="w-10 h-10 text-muted-foreground/60" />
+                <h3 className="text-lg font-bold text-foreground">
+                  {t("toolbar.searchEmptyTitle")}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {t("toolbar.searchEmptyHint")}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={closeServiceSearch}
+                  className="mt-2 rounded-xl font-bold px-5"
+                >
+                  {t("common.close")}
+                </Button>
               </div>
             ) : viewMode === "netflix" ? (
               /* Option 1: Netflix Widescreen Cover Grid (Pointer Drag, Selection Checkbox, ContextMenu) */
@@ -3152,7 +3540,7 @@ export default function App() {
                   gridTemplateColumns: zoomMetrics.gridTemplateColumnsCss,
                   gap: `${zoomMetrics.gridGapPx}px`,
                 }}
-                className="grid w-full"
+                className="grid w-full justify-center"
               >
                 {displayedServices.map((service) => (
                   <ContextMenu key={service.id}>
@@ -3609,7 +3997,7 @@ export default function App() {
           {/* Floating Batch Selection Toolbar */}
           {selectionMode && (
             <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
-              <div className="bg-card/95 backdrop-blur-2xl border-2 border-primary/50 shadow-2xl rounded-2xl px-6 py-3.5 flex items-center gap-5 text-foreground">
+              <div className="bg-zinc-900 border border-border/60 shadow-2xl rounded-xl px-5 py-3 flex items-center gap-4 text-foreground">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <CheckSquare className="w-5 h-5 text-primary" />
                   <span>
@@ -3623,54 +4011,64 @@ export default function App() {
                 <div className="h-5 w-[1px] bg-border" />
 
                 <div className="flex items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      if (selectedServiceIds.length === (summary?.services.length || 0)) {
+                  <ActionTooltip label={t("services.selectionBar.selectAll")} shortcut={["MOD", "A"]} side="top">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (selectedServiceIds.length === (summary?.services.length || 0)) {
+                          setSelectedServiceIds([]);
+                        } else {
+                          setSelectedServiceIds(summary?.services.map((s) => s.id) || []);
+                        }
+                      }}
+                      className="h-9 px-3 rounded-xl gap-1.5 font-bold text-xs"
+                    >
+                      {selectedServiceIds.length === (summary?.services.length || 0) ? (
+                        <>
+                          <Square className="w-3.5 h-3.5" />
+                          <span>{t("services.selectionBar.deselectAll")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <CheckCheck className="w-3.5 h-3.5 text-primary" />
+                          <span>{t("services.selectionBar.selectAll")}</span>
+                        </>
+                      )}
+                    </Button>
+                  </ActionTooltip>
+
+                  <ActionTooltip
+                    label={t("services.selectionBar.deleteSelected", { count: selectedServiceIds.length })}
+                    shortcut={["Delete"]}
+                    side="top"
+                  >
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      disabled={selectedServiceIds.length === 0}
+                      onClick={() => setShowBatchDeleteModal(true)}
+                      className="h-9 px-4 rounded-xl gap-2 font-bold text-xs shadow-md"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>{t("services.selectionBar.deleteSelected", { count: selectedServiceIds.length })}</span>
+                    </Button>
+                  </ActionTooltip>
+
+                  <ActionTooltip label={t("services.selectionBar.exitTooltip")} shortcut={["Esc"]} side="top">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => {
+                        setSelectionMode(false);
                         setSelectedServiceIds([]);
-                      } else {
-                        setSelectedServiceIds(summary?.services.map((s) => s.id) || []);
-                      }
-                    }}
-                    className="h-9 px-3 rounded-xl gap-1.5 font-bold text-xs"
-                  >
-                    {selectedServiceIds.length === (summary?.services.length || 0) ? (
-                      <>
-                        <Square className="w-3.5 h-3.5" />
-                        <span>{t("services.selectionBar.deselectAll")}</span>
-                      </>
-                    ) : (
-                      <>
-                        <CheckCheck className="w-3.5 h-3.5 text-primary" />
-                        <span>{t("services.selectionBar.selectAll")}</span>
-                      </>
-                    )}
-                  </Button>
-
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    disabled={selectedServiceIds.length === 0}
-                    onClick={() => setShowBatchDeleteModal(true)}
-                    className="h-9 px-4 rounded-xl gap-2 font-bold text-xs shadow-md"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>{t("services.selectionBar.deleteSelected", { count: selectedServiceIds.length })}</span>
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      setSelectionMode(false);
-                      setSelectedServiceIds([]);
-                    }}
-                    className="h-9 w-9 rounded-xl hover:bg-muted"
-                    title={t("services.selectionBar.exitTooltip")}
-                  >
-                    <X className="w-4 h-4" />
-                  </Button>
+                      }}
+                      aria-label={t("services.selectionBar.exitTooltip")}
+                      className="h-9 w-9 rounded-xl hover:bg-muted"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
                 </div>
               </div>
             </div>
@@ -3718,6 +4116,14 @@ export default function App() {
         >
           <span>{t("services.contextMenu.importVault")} (<bdi dir="ltr">.dat</bdi>)</span>
           <Upload className="w-4 h-4 text-white" />
+        </ContextMenuItem>
+        <ContextMenuItem
+          onClick={() => setShowExternalImportModal(true)}
+          disabled={isProcessingBackup}
+          className="flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer hover:bg-muted transition-colors text-foreground gap-2"
+        >
+          <span>{t("settings.backup.importExternalButton")}</span>
+          <FileSpreadsheet className="w-4 h-4 text-white" />
         </ContextMenuItem>
         <ContextMenuSeparator className="my-1 bg-border/60" />
         <ContextMenuItem
@@ -3781,37 +4187,37 @@ export default function App() {
 
                 {/* Service Header Actions */}
                 <div className="flex items-center gap-3 shrink-0">
-                  <Button
-                    variant="outline"
-                    size="default"
-                    onClick={() => openEditServiceModal(selectedService)}
-                    className="h-11 px-4 rounded-xl gap-2 font-bold border-border/80 shadow-sm"
-                  >
-                    <Pencil className="w-4 h-4 text-primary" />
-                    <span>{t("serviceDetail.editServiceAndImage")}</span>
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      resetAccountFormFields();
-                      setAddAccountError(null);
-                      const isCard = isBankOrCardService(selectedService?.name);
-                      setAccountFormMode(isCard ? "card" : "login");
-                      setShowAddAccount(true);
-                    }}
-                    className="h-11 px-5 rounded-xl gap-2 font-bold shadow-md"
-                  >
-                    <Plus className="w-5 h-5" />
-                    <span>{t("serviceDetail.addAccount")}</span>
-                  </Button>
-                  <Button
-                    variant="destructive"
-                    size="icon"
-                    onClick={() => setServiceToDelete(selectedService)}
-                    className="h-11 w-11 rounded-xl shadow-sm"
-                    title={t("serviceDetail.deleteServiceTooltip")}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+                  <ActionTooltip label={t("serviceDetail.editServiceAndImage")} shortcut={["F2"]}>
+                    <Button
+                      variant="outline"
+                      size="default"
+                      onClick={() => openEditServiceModal(selectedService)}
+                      className="h-11 px-4 rounded-xl gap-2 font-bold border-border/80 shadow-sm"
+                    >
+                      <Pencil className="w-4 h-4 text-primary" />
+                      <span>{t("serviceDetail.editServiceAndImage")}</span>
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip label={t("serviceDetail.addAccount")} shortcut={["MOD", "N"]}>
+                    <Button
+                      onClick={openAddAccountInSelectedService}
+                      className="h-11 px-5 rounded-xl gap-2 font-bold shadow-md"
+                    >
+                      <Plus className="w-5 h-5" />
+                      <span>{t("serviceDetail.addAccount")}</span>
+                    </Button>
+                  </ActionTooltip>
+                  <ActionTooltip label={t("serviceDetail.deleteServiceTooltip")} shortcut={["Delete"]}>
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      onClick={() => setServiceToDelete(selectedService)}
+                      aria-label={t("serviceDetail.deleteServiceTooltip")}
+                      className="h-11 w-11 rounded-xl shadow-sm"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </ActionTooltip>
                 </div>
               </div>
 
@@ -6029,6 +6435,115 @@ export default function App() {
                   <span>{t("settings.backup.openFolderButton")}</span>
                 </Button>
               </div>
+
+              <div className="pt-4 border-t border-border/50 space-y-3">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {t("settings.backup.importExternalHint")}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={isProcessingBackup}
+                  onClick={() => {
+                    setShowSettings(false);
+                    setShowExternalImportModal(true);
+                  }}
+                  className="min-h-12 h-auto py-2.5 px-5 rounded-xl font-bold gap-2.5 border-border shadow-sm hover:bg-muted text-white whitespace-normal leading-snug"
+                >
+                  <FileSpreadsheet className="w-4 h-4 text-white shrink-0" />
+                  <span>{t("settings.backup.importExternalButton")}</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Section 5: Keyboard Shortcuts Guide */}
+            <div className="p-6 rounded-2xl bg-muted/40 border border-border/60 space-y-6">
+              <div className="flex items-start gap-3">
+                <Keyboard className="w-6 h-6 text-white shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1 text-start">
+                  <h4 className="text-lg font-bold text-foreground">
+                    {t("settings.shortcuts.title")}
+                  </h4>
+                  <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">
+                    {t("settings.shortcuts.description")}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {KEYBOARD_SHORTCUT_GROUPS.map((group) => (
+                  <div key={group.id} className="space-y-1">
+                    <div className="text-sm font-bold text-primary/90 pb-2 border-b border-border/60 text-start">
+                      {t(group.titleKey)}
+                    </div>
+                    <div className="divide-y divide-border/35">
+                      {group.items.map((item) => {
+                        const rawLabel = t(item.labelKey);
+                        const pctIdx = rawLabel.indexOf("100%");
+                        const labelNode =
+                          pctIdx === -1 ? (
+                            rawLabel
+                          ) : (
+                            <>
+                              {rawLabel.slice(0, pctIdx)}
+                              <bdi dir="ltr">100%</bdi>
+                              {rawLabel.slice(pctIdx + 4)}
+                            </>
+                          );
+                        const resolvedTokens = resolveShortcutKeyTokens(
+                          item.combos[0],
+                          applePlatform
+                        );
+
+                        return (
+                          <div
+                            key={item.id}
+                            className="flex items-center justify-between gap-4 py-3 px-2 -mx-2 rounded-lg hover:bg-muted/35 transition-colors"
+                          >
+                            <span className="text-sm sm:text-base font-medium text-foreground/95 leading-snug text-start min-w-0 flex-1">
+                              {labelNode}
+                            </span>
+                            <bdi
+                              dir="ltr"
+                              className="inline-flex items-center gap-2 shrink-0"
+                            >
+                              {resolvedTokens.map((tok, tokIdx) => (
+                                <React.Fragment key={tokIdx}>
+                                  {tokIdx > 0 && (
+                                    <span className="text-sm font-semibold text-muted-foreground/75">
+                                      +
+                                    </span>
+                                  )}
+                                  <kbd className="inline-flex items-center justify-center min-w-[38px] h-8 sm:h-9 px-3 rounded-lg bg-background/85 border border-border/75 font-mono text-xs sm:text-sm font-bold text-foreground shadow-sm">
+                                    {tok}
+                                  </kbd>
+                                </React.Fragment>
+                              ))}
+                            </bdi>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed text-start pt-3 border-t border-border/50">
+                {(() => {
+                  const mod = applePlatform ? "Cmd" : "Ctrl";
+                  const rawHint = t("settings.shortcuts.editingHint", { mod });
+                  const comboToken = `${mod} + C / V / X / A / Z / Y`;
+                  const comboIdx = rawHint.indexOf(comboToken);
+                  if (comboIdx === -1) return rawHint;
+                  return (
+                    <>
+                      {rawHint.slice(0, comboIdx)}
+                      <bdi dir="ltr">{comboToken}</bdi>
+                      {rawHint.slice(comboIdx + comboToken.length)}
+                    </>
+                  );
+                })()}
+              </p>
             </div>
 
             <div className="flex justify-end pt-2">
@@ -6441,6 +6956,15 @@ export default function App() {
           </form>
         </DialogContent>
       </Dialog>
+
+      <ExternalImportDialog
+        open={showExternalImportModal}
+        onOpenChange={setShowExternalImportModal}
+        onImportCommitted={(updatedSummary) => {
+          setSummary(updatedSummary as VaultSummary);
+        }}
+      />
     </div>
+    </TooltipProvider>
   );
 }

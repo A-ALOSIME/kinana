@@ -45,6 +45,7 @@ test("computeZoomMetrics scales container, grid tracks, and list metrics strictl
   const baseline = computeZoomMetrics(1.0);
   assert.equal(baseline.percentageLabel, "100%");
   assert.equal(baseline.containerMaxWidthCss, "80rem");
+  assert.equal(baseline.gridContainerMaxWidthCss, "144rem");
   assert.equal(baseline.gridMinColumnPx, 256);
   assert.equal(
     baseline.gridTemplateColumnsCss,
@@ -54,6 +55,7 @@ test("computeZoomMetrics scales container, grid tracks, and list metrics strictl
   const zoomedIn = computeZoomMetrics(2.0);
   assert.equal(zoomedIn.percentageLabel, "200%");
   assert.equal(zoomedIn.containerMaxWidthCss, "min(100%, 160.00rem)");
+  assert.equal(zoomedIn.gridContainerMaxWidthCss, "min(100%, 288.00rem)");
   assert.equal(zoomedIn.gridMinColumnPx, 512);
   assert.equal(
     zoomedIn.gridTemplateColumnsCss,

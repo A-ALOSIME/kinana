@@ -7,6 +7,7 @@ export interface ZoomMetrics {
   zoomLevel: number;
   percentageLabel: string;
   containerMaxWidthCss: string;
+  gridContainerMaxWidthCss: string;
   mainPaddingPx: number;
   gridMinColumnPx: number;
   gridGapPx: number;
@@ -46,6 +47,13 @@ export function computeZoomMetrics(rawLevel: number): ZoomMetrics {
       ? `min(100%, ${(80 * zoomLevel).toFixed(2)}rem)`
       : "80rem";
 
+  // Dedicated wide gallery cap for service cards so Full HD (5-6 cols) and 2K (7-8 cols)
+  // utilize horizontal space with balanced side margins while preserving fixed zoom card dimensions.
+  const gridContainerMaxWidthCss =
+    zoomLevel > 1
+      ? `min(100%, ${(144 * zoomLevel).toFixed(2)}rem)`
+      : "144rem";
+
   const mainPaddingPx = Math.round(32 * (0.75 + 0.35 * (zoomLevel - 0.7)));
 
   // Fixed proportional track width clamped solely by 100% container width for tiny viewports.
@@ -66,6 +74,7 @@ export function computeZoomMetrics(rawLevel: number): ZoomMetrics {
     zoomLevel,
     percentageLabel,
     containerMaxWidthCss,
+    gridContainerMaxWidthCss,
     mainPaddingPx,
     gridMinColumnPx,
     gridGapPx,

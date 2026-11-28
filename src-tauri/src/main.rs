@@ -5,6 +5,7 @@ mod clipboard;
 mod wincred;
 mod credential_store;
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::Duration;
@@ -13,6 +14,10 @@ use kinana_core::{
     account_ops::{
         apply_account_update, extract_pin_from_notes, generate_password_string, pack_account_notes,
         strip_pin_lines, unpack_account_notes, AccountUpdateInput,
+    },
+    external_import::{
+        apply_external_import, parse_and_preview_external_import, CommitExternalImportOptions,
+        ExternalImportPreview, PendingExternalImport, MAX_EXTERNAL_IMPORT_BYTES,
     },
     journal::{create_pre_import_archive, TransactionJournal},
     models::{Account, AccountKind, SecretString, Service, VaultSummary},
@@ -23,12 +28,28 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
 
+pub struct PendingImportHolder {
+    pub pending: PendingExternalImport,
+    pub source_path: PathBuf,
+}
+
 pub struct AppState {
     pub session: Mutex<Option<VaultSession>>,
     pub last_activity: Mutex<std::time::Instant>,
     pub auto_lock_timeout_secs: Mutex<Option<u64>>,
     pub current_recovery_key: Mutex<Option<SecretString>>,
     pub last_clipboard_seq: Mutex<Option<u32>>,
+    pub pending_external_import: Mutex<Option<PendingImportHolder>>,
+    pub last_external_import_path: Mutex<Option<PathBuf>>,
+}
+
+fn clear_external_import_state(state: &AppState) {
+    if let Ok(mut pending_lock) = state.pending_external_import.lock() {
+        *pending_lock = None;
+    }
+    if let Ok(mut path_lock) = state.last_external_import_path.lock() {
+        *path_lock = None;
+    }
 }
 
 pub struct TrayMenuState {
@@ -379,6 +400,7 @@ async fn unlock_vault(
 
 #[tauri::command]
 async fn lock_vault(state: State<'_, AppState>) -> Result<(), String> {
+    clear_external_import_state(&state);
     if let Ok(mut lock) = state.session.lock() {
         *lock = None;
     }
@@ -405,7 +427,8 @@ async fn reset_vault(app: AppHandle, state: State<'_, AppState>) -> Result<(), S
         }
     }
 
-    // 2. Clear any in-memory session, recovery keys, and clipboard
+    // 2. Clear any in-memory session, recovery keys, pending imports, and clipboard
+    clear_external_import_state(&state);
     if let Ok(mut lock) = state.session.lock() {
         *lock = None;
     }
@@ -1778,6 +1801,7 @@ async fn import_vault_backup(
 
         // تم الاستيراد بنجاح تام:
         // 1. أولاً: إلغاء قفل الجلسة القديمة ومزامنة حالة الذاكرة فوراً لمنع أي اختلاف بين الواجهة والقرص
+        clear_external_import_state(&state);
         if let Ok(mut lock) = state.session.lock() {
             *lock = None;
         }
@@ -1846,28 +1870,248 @@ async fn import_vault_backup(
     }
 }
 
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct CommitExternalImportPayload {
+    pub import_id: String,
+    pub selected_entry_ids: Vec<String>,
+    pub auto_classify_emails: bool,
+    pub skip_duplicates: bool,
+    #[serde(default)]
+    pub service_name_overrides: HashMap<String, String>,
+    #[serde(default)]
+    pub preset_icons: HashMap<String, String>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct CommitExternalImportResult {
+    pub added_accounts: usize,
+    pub added_services: usize,
+    pub merged_services: usize,
+    pub skipped_duplicates: usize,
+    pub source_file_name: String,
+    pub vault_summary: VaultSummary,
+}
+
+#[tauri::command]
+async fn pick_and_preview_external_import(
+    source_hint: Option<String>,
+    state: State<'_, AppState>,
+) -> Result<Option<ExternalImportPreview>, String> {
+    {
+        let lock = state.session.lock().map_err(|e| e.to_string())?;
+        if lock.is_none() {
+            return Err("No active vault session. Vault is locked.".to_string());
+        }
+    }
+
+    let file_picked = rfd::AsyncFileDialog::new()
+        .set_title("Kinana - Import Passwords (CSV / JSON)")
+        .add_filter("CSV / JSON (*.csv, *.json)", &["csv", "json"])
+        .pick_file()
+        .await;
+
+    let Some(file_handle) = file_picked else {
+        return Ok(None);
+    };
+
+    let source_path = file_handle.path().to_path_buf();
+    let file_meta = std::fs::metadata(&source_path)
+        .map_err(|e| format!("Failed to read file metadata: {}", e))?;
+    if file_meta.len() > MAX_EXTERNAL_IMPORT_BYTES as u64 {
+        return Err("External import file exceeds maximum size limit (10 MB)".to_string());
+    }
+
+    let raw_bytes = Zeroizing::new(
+        std::fs::read(&source_path)
+            .map_err(|e| format!("Failed to read selected import file: {}", e))?,
+    );
+
+    let file_name = source_path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "import.csv".to_string());
+
+    let (preview, pending) = {
+        let lock = state.session.lock().map_err(|e| e.to_string())?;
+        let session = lock
+            .as_ref()
+            .ok_or_else(|| "No active vault session. Vault is locked.".to_string())?;
+        parse_and_preview_external_import(
+            raw_bytes.as_slice(),
+            &file_name,
+            source_hint.as_deref(),
+            &session.data,
+        )?
+    };
+
+    if let Ok(mut pending_lock) = state.pending_external_import.lock() {
+        *pending_lock = Some(PendingImportHolder {
+            pending,
+            source_path,
+        });
+    }
+    if let Ok(mut last_path_lock) = state.last_external_import_path.lock() {
+        *last_path_lock = None;
+    }
+
+    update_activity(&state);
+    Ok(Some(preview))
+}
+
+#[tauri::command]
+async fn commit_external_import(
+    payload: CommitExternalImportPayload,
+    state: State<'_, AppState>,
+    app: AppHandle,
+) -> Result<CommitExternalImportResult, String> {
+    if payload.selected_entry_ids.is_empty() {
+        return Err("No accounts were selected for import.".to_string());
+    }
+
+    let vault_path = get_vault_path(&app)?;
+    let storage = VaultStorage::new(&vault_path);
+
+    let holder = {
+        let mut pending_lock = state.pending_external_import.lock().map_err(|e| e.to_string())?;
+        let Some(ref existing) = *pending_lock else {
+            return Err("No active external import preview or preview has expired. Please select the file again.".to_string());
+        };
+        if existing.pending.import_id != payload.import_id {
+            return Err("No active external import preview or preview has expired. Please select the file again.".to_string());
+        }
+        pending_lock.take().unwrap()
+    };
+
+    let source_path = holder.source_path;
+    let source_file_name = source_path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "import.csv".to_string());
+
+    let options = CommitExternalImportOptions {
+        selected_entry_ids: payload.selected_entry_ids,
+        auto_classify_emails: payload.auto_classify_emails,
+        skip_duplicates: payload.skip_duplicates,
+        service_name_overrides: payload.service_name_overrides,
+        preset_icons: payload.preset_icons,
+    };
+
+    let mut session_lock = state.session.lock().map_err(|e| e.to_string())?;
+    let session = session_lock
+        .as_mut()
+        .ok_or_else(|| "No active vault session. Vault is locked.".to_string())?;
+
+    let orig_services_len = session.data.services.len();
+    let orig_account_lens: Vec<usize> = session
+        .data
+        .services
+        .iter()
+        .map(|s| s.accounts.len())
+        .collect();
+    let orig_updated_at = session.data.updated_at;
+
+    let stats = apply_external_import(&mut session.data, holder.pending, options)?;
+    session.data.updated_at = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(orig_updated_at);
+
+    if let Err(save_err) = storage.save(session) {
+        // Restore in-memory state cleanly to stay consistent with on-disk vault.
+        session.data.services.truncate(orig_services_len);
+        for (svc, orig_len) in session.data.services.iter_mut().zip(orig_account_lens) {
+            svc.accounts.truncate(orig_len);
+        }
+        session.data.updated_at = orig_updated_at;
+        return Err(save_err.to_string());
+    }
+
+    let summary = session.data.to_summary();
+    drop(session_lock);
+
+    if let Ok(mut last_path_lock) = state.last_external_import_path.lock() {
+        *last_path_lock = Some(source_path);
+    }
+    update_activity(&state);
+
+    Ok(CommitExternalImportResult {
+        added_accounts: stats.added_accounts,
+        added_services: stats.added_services,
+        merged_services: stats.merged_services,
+        skipped_duplicates: stats.skipped_duplicates,
+        source_file_name,
+        vault_summary: summary,
+    })
+}
+
+#[tauri::command]
+async fn cancel_external_import(state: State<'_, AppState>) -> Result<(), String> {
+    clear_external_import_state(&state);
+    Ok(())
+}
+
+#[tauri::command]
+async fn reveal_last_external_import_file(
+    state: State<'_, AppState>,
+    app: AppHandle,
+) -> Result<(), String> {
+    {
+        let lock = state.session.lock().map_err(|e| e.to_string())?;
+        if lock.is_none() {
+            return Err("No active vault session. Vault is locked.".to_string());
+        }
+    }
+    let path = {
+        let lock = state
+            .last_external_import_path
+            .lock()
+            .map_err(|e| e.to_string())?;
+        lock.clone()
+    }
+    .ok_or_else(|| "Source import file path is no longer available.".to_string())?;
+
+    reveal_path_in_file_manager(&path, false, &app)
+}
+
 #[tauri::command]
 async fn open_vault_folder(app: AppHandle) -> Result<(), String> {
     let vault_path = get_vault_path(&app)?;
-    reveal_path_in_file_manager(&vault_path, &app)
+    reveal_path_in_file_manager(&vault_path, true, &app)
 }
 
-fn reveal_path_in_file_manager(vault_path: &Path, app: &AppHandle) -> Result<(), String> {
-    #[cfg(target_os = "windows")]
-    {
-        if vault_path.exists() {
-            std::process::Command::new("explorer")
-                .arg(format!("/select,{}", vault_path.to_string_lossy()))
-                .spawn()
-                .map_err(|e| format!("فشل فتح متصفح الملفات: {}", e))?;
-        } else {
+fn reveal_path_in_file_manager(
+    target_path: &Path,
+    fallback_to_app_data: bool,
+    app: &AppHandle,
+) -> Result<(), String> {
+    let resolved_fallback = || -> Result<PathBuf, String> {
+        if let Some(parent) = target_path.parent() {
+            if parent.exists() {
+                return Ok(parent.to_path_buf());
+            }
+        }
+        if fallback_to_app_data {
             let app_dir = app
                 .path()
                 .app_data_dir()
                 .map_err(|e| format!("فشل تحديد المجلد: {}", e))?;
             let _ = std::fs::create_dir_all(&app_dir);
+            return Ok(app_dir);
+        }
+        Err("تعذر العثور على مسار الملف على النظام.".to_string())
+    };
+
+    #[cfg(target_os = "windows")]
+    {
+        if target_path.exists() {
             std::process::Command::new("explorer")
-                .arg(&app_dir)
+                .arg(format!("/select,{}", target_path.to_string_lossy()))
+                .spawn()
+                .map_err(|e| format!("فشل فتح متصفح الملفات: {}", e))?;
+        } else {
+            let fallback_dir = resolved_fallback()?;
+            std::process::Command::new("explorer")
+                .arg(&fallback_dir)
                 .spawn()
                 .map_err(|e| format!("فشل فتح متصفح الملفات: {}", e))?;
         }
@@ -1875,19 +2119,15 @@ fn reveal_path_in_file_manager(vault_path: &Path, app: &AppHandle) -> Result<(),
 
     #[cfg(target_os = "macos")]
     {
-        if vault_path.exists() {
+        if target_path.exists() {
             std::process::Command::new("open")
-                .args(["-R", &vault_path.to_string_lossy()])
+                .args(["-R", &target_path.to_string_lossy()])
                 .spawn()
                 .map_err(|e| format!("فشل فتح Finder: {}", e))?;
         } else {
-            let app_dir = app
-                .path()
-                .app_data_dir()
-                .map_err(|e| format!("فشل تحديد المجلد: {}", e))?;
-            let _ = std::fs::create_dir_all(&app_dir);
+            let fallback_dir = resolved_fallback()?;
             std::process::Command::new("open")
-                .arg(&app_dir)
+                .arg(&fallback_dir)
                 .spawn()
                 .map_err(|e| format!("فشل فتح Finder: {}", e))?;
         }
@@ -1895,15 +2135,13 @@ fn reveal_path_in_file_manager(vault_path: &Path, app: &AppHandle) -> Result<(),
 
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
-        let target_dir: std::path::PathBuf = if vault_path.exists() {
-            vault_path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| vault_path.to_path_buf())
+        let target_dir: PathBuf = if target_path.exists() {
+            target_path
+                .parent()
+                .map(|p| p.to_path_buf())
+                .unwrap_or_else(|| target_path.to_path_buf())
         } else {
-            let app_dir = app
-                .path()
-                .app_data_dir()
-                .map_err(|e| format!("فشل تحديد المجلد: {}", e))?;
-            let _ = std::fs::create_dir_all(&app_dir);
-            app_dir
+            resolved_fallback()?
         };
 
         // 1. Try gio open (standard GLib/GIO desktop opener)
@@ -2174,6 +2412,8 @@ fn main() {
             auto_lock_timeout_secs: Mutex::new(Some(300)),
             current_recovery_key: Mutex::new(None),
             last_clipboard_seq: Mutex::new(None),
+            pending_external_import: Mutex::new(None),
+            last_external_import_path: Mutex::new(None),
         })
         .manage(TrayMenuState {
             open_item: Mutex::new(None),
@@ -2238,12 +2478,13 @@ fn main() {
                     }
                 }
 
-                // Disable WebView2 general form autofill & password autosave popups while keeping
-                // localStorage / UI preferences intact.
+                // Disable WebView2 browser accelerator keys, status bar, release devtools, general
+                // form autofill, and password autosave popups while keeping local preferences intact.
                 let _ = window.with_webview(|webview| unsafe {
                     use webview2_com::Microsoft::Web::WebView2::Win32::{
-                        ICoreWebView2Profile2, ICoreWebView2Profile6, ICoreWebView2Settings4,
-                        ICoreWebView2_13, COREWEBVIEW2_BROWSING_DATA_KINDS_GENERAL_AUTOFILL,
+                        ICoreWebView2Profile2, ICoreWebView2Profile6, ICoreWebView2Settings3,
+                        ICoreWebView2Settings4, ICoreWebView2_13,
+                        COREWEBVIEW2_BROWSING_DATA_KINDS_GENERAL_AUTOFILL,
                         COREWEBVIEW2_BROWSING_DATA_KINDS_PASSWORD_AUTOSAVE,
                     };
                     use webview2_com::ClearBrowsingDataCompletedHandler;
@@ -2251,6 +2492,12 @@ fn main() {
 
                     if let Ok(core) = webview.controller().CoreWebView2() {
                         if let Ok(settings) = core.Settings() {
+                            let _ = settings.SetIsStatusBarEnabled(false);
+                            #[cfg(not(debug_assertions))]
+                            let _ = settings.SetAreDevToolsEnabled(false);
+                            if let Ok(settings3) = settings.cast::<ICoreWebView2Settings3>() {
+                                let _ = settings3.SetAreBrowserAcceleratorKeysEnabled(false);
+                            }
                             if let Ok(settings4) = settings.cast::<ICoreWebView2Settings4>() {
                                 let _ = settings4.SetIsGeneralAutofillEnabled(false);
                                 let _ = settings4.SetIsPasswordAutosaveEnabled(false);
@@ -2371,6 +2618,7 @@ fn main() {
                     };
 
                     if should_lock {
+                        clear_external_import_state(&state);
                         if let Ok(mut session_guard) = state.session.lock() {
                             *session_guard = None;
                         }
@@ -2433,6 +2681,10 @@ fn main() {
             is_fullscreen,
             export_vault_backup,
             import_vault_backup,
+            pick_and_preview_external_import,
+            commit_external_import,
+            cancel_external_import,
+            reveal_last_external_import_file,
             open_vault_folder,
             open_url,
             trim_app_memory,

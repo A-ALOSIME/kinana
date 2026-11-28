@@ -50,8 +50,12 @@ export function isEditableTarget(target: EventTarget | null | undefined): boolea
   return false;
 }
 
+function isKeyCodeOrChar(e: KeyboardEventLike, code: string, char: string): boolean {
+  return e.code === code || e.key.toLowerCase() === char;
+}
+
 function isKeyA(e: KeyboardEventLike): boolean {
-  return e.code === "KeyA" || e.key.toLowerCase() === "a";
+  return isKeyCodeOrChar(e, "KeyA", "a");
 }
 
 export function shouldHandleSelectAllShortcut(
@@ -173,3 +177,212 @@ export function clearNonEditableDocumentSelection(doc?: Document | null): boolea
   sel.removeAllRanges();
   return true;
 }
+
+export type KinanaGlobalShortcut =
+  | "search"
+  | "new-item"
+  | "lock"
+  | "settings"
+  | "view-grid"
+  | "view-list"
+  | "toggle-titles"
+  | "toggle-sort"
+  | "toggle-selection"
+  | "export-vault"
+  | "import-vault"
+  | "external-import"
+  | "open-folder"
+  | "edit-service";
+
+function isDigitKey(e: KeyboardEventLike, digit: "1" | "2"): boolean {
+  const arabicDigit = digit === "1" ? "١" : "٢";
+  return (
+    e.code === `Digit${digit}` ||
+    e.code === `Numpad${digit}` ||
+    e.key === digit ||
+    e.key === arabicDigit
+  );
+}
+
+function isCommaKey(e: KeyboardEventLike): boolean {
+  return e.code === "Comma" || e.key === "," || e.key === "و";
+}
+
+/**
+ * Resolves intentional Kinana desktop shortcuts across Windows, macOS, Linux,
+ * and non-Latin (e.g. Arabic) keyboard layouts.
+ */
+export function getKinanaGlobalShortcut(
+  e: KeyboardEventLike
+): KinanaGlobalShortcut | null {
+  if (e.defaultPrevented || e.altKey) return null;
+
+  if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    if (e.key === "F2" || e.code === "F2") {
+      return isEditableTarget(e.target) ? null : "edit-service";
+    }
+    return null;
+  }
+
+  if (!(e.ctrlKey || e.metaKey)) return null;
+
+  if (e.shiftKey) {
+    if (isKeyCodeOrChar(e, "KeyS", "s")) return "toggle-sort";
+    if (isKeyCodeOrChar(e, "KeyO", "o")) return "open-folder";
+    return null;
+  }
+
+  if (isKeyCodeOrChar(e, "KeyF", "f")) return "search";
+  if (isKeyCodeOrChar(e, "KeyN", "n")) return "new-item";
+  if (isKeyCodeOrChar(e, "KeyL", "l")) return "lock";
+  if (isCommaKey(e)) return "settings";
+  if (isDigitKey(e, "1")) return "view-grid";
+  if (isDigitKey(e, "2")) return "view-list";
+  if (isKeyCodeOrChar(e, "KeyT", "t")) return "toggle-titles";
+  if (isKeyCodeOrChar(e, "KeyB", "b")) return "toggle-selection";
+  if (isKeyCodeOrChar(e, "KeyE", "e")) return "export-vault";
+  if (isKeyCodeOrChar(e, "KeyO", "o")) return "import-vault";
+  if (isKeyCodeOrChar(e, "KeyI", "i")) return "external-import";
+  return null;
+}
+
+/**
+ * Returns true for native browser/WebView shortcuts (reload, print, save, view source,
+ * browser find-next, history/tabs navigation, and devtools) that should be suppressed so
+ * Kinana behaves strictly as a secure desktop vault while preserving standard text editing
+ * shortcuts (`Ctrl/Cmd + C, V, X, A, Z, Y`) and active Kinana global shortcuts.
+ */
+export function shouldBlockBrowserShortcut(e: KeyboardEventLike): boolean {
+  if (e.defaultPrevented) return false;
+
+  const key = e.key;
+  if (
+    key === "F3" ||
+    key === "F5" ||
+    key === "F7" ||
+    key === "F12" ||
+    key === "BrowserBack" ||
+    key === "BrowserForward" ||
+    key === "BrowserRefresh"
+  ) {
+    return true;
+  }
+
+  if (e.altKey && (key === "ArrowLeft" || key === "ArrowRight")) {
+    return true;
+  }
+
+  if (
+    e.metaKey &&
+    e.altKey &&
+    (isKeyCodeOrChar(e, "KeyI", "i") ||
+      isKeyCodeOrChar(e, "KeyJ", "j") ||
+      isKeyCodeOrChar(e, "KeyC", "c") ||
+      isKeyCodeOrChar(e, "KeyU", "u"))
+  ) {
+    return true;
+  }
+
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return false;
+
+  if (e.shiftKey) {
+    return (
+      isKeyCodeOrChar(e, "KeyI", "i") ||
+      isKeyCodeOrChar(e, "KeyJ", "j") ||
+      isKeyCodeOrChar(e, "KeyC", "c") ||
+      isKeyCodeOrChar(e, "KeyR", "r") ||
+      isKeyCodeOrChar(e, "KeyP", "p") ||
+      isKeyCodeOrChar(e, "KeyF", "f") ||
+      isKeyCodeOrChar(e, "KeyG", "g") ||
+      isKeyCodeOrChar(e, "KeyN", "n") ||
+      isKeyCodeOrChar(e, "KeyT", "t") ||
+      isKeyCodeOrChar(e, "KeyW", "w") ||
+      isKeyCodeOrChar(e, "KeyB", "b") ||
+      key === "Delete"
+    );
+  }
+
+  return (
+    isKeyCodeOrChar(e, "KeyR", "r") ||
+    isKeyCodeOrChar(e, "KeyP", "p") ||
+    isKeyCodeOrChar(e, "KeyS", "s") ||
+    isKeyCodeOrChar(e, "KeyU", "u") ||
+    isKeyCodeOrChar(e, "KeyG", "g") ||
+    isKeyCodeOrChar(e, "KeyH", "h") ||
+    isKeyCodeOrChar(e, "KeyJ", "j") ||
+    isKeyCodeOrChar(e, "KeyW", "w") ||
+    isKeyCodeOrChar(e, "KeyD", "d") ||
+    isKeyCodeOrChar(e, "KeyK", "k")
+  );
+}
+
+export interface ShortcutGuideItem {
+  id: string;
+  labelKey: string;
+  combos: readonly (readonly string[])[];
+}
+
+export interface ShortcutGuideGroup {
+  id: "view" | "services" | "vault";
+  titleKey: string;
+  items: readonly ShortcutGuideItem[];
+}
+
+export function isApplePlatform(platformHint?: string): boolean {
+  const raw =
+    platformHint ??
+    (typeof navigator !== "undefined"
+      ? `${navigator.platform ?? ""} ${navigator.userAgent ?? ""}`
+      : "");
+  return /mac|iphone|ipad|ipod/i.test(raw);
+}
+
+export function resolveShortcutKeyTokens(
+  combo: readonly string[],
+  applePlatform: boolean
+): string[] {
+  return combo.map((token) => (token === "MOD" ? (applePlatform ? "Cmd" : "Ctrl") : token));
+}
+
+export const KEYBOARD_SHORTCUT_GROUPS: readonly ShortcutGuideGroup[] = [
+  {
+    id: "view",
+    titleKey: "settings.shortcuts.groups.view",
+    items: [
+      { id: "search", labelKey: "settings.shortcuts.items.search", combos: [["MOD", "F"]] },
+      { id: "viewGrid", labelKey: "settings.shortcuts.items.viewGrid", combos: [["MOD", "1"]] },
+      { id: "viewList", labelKey: "settings.shortcuts.items.viewList", combos: [["MOD", "2"]] },
+      { id: "toggleTitles", labelKey: "settings.shortcuts.items.toggleTitles", combos: [["MOD", "T"]] },
+      { id: "toggleSort", labelKey: "settings.shortcuts.items.toggleSort", combos: [["MOD", "Shift", "S"]] },
+      { id: "zoomIn", labelKey: "settings.shortcuts.items.zoomIn", combos: [["MOD", "="]] },
+      { id: "zoomOut", labelKey: "settings.shortcuts.items.zoomOut", combos: [["MOD", "-"]] },
+      { id: "zoomReset", labelKey: "settings.shortcuts.items.zoomReset", combos: [["MOD", "0"]] },
+      { id: "fullscreen", labelKey: "settings.shortcuts.items.fullscreen", combos: [["F11"]] },
+    ],
+  },
+  {
+    id: "services",
+    titleKey: "settings.shortcuts.groups.services",
+    items: [
+      { id: "newService", labelKey: "settings.shortcuts.items.newService", combos: [["MOD", "N"]] },
+      { id: "newAccount", labelKey: "settings.shortcuts.items.newAccount", combos: [["MOD", "N"]] },
+      { id: "editService", labelKey: "settings.shortcuts.items.editService", combos: [["F2"]] },
+      { id: "toggleSelection", labelKey: "settings.shortcuts.items.toggleSelection", combos: [["MOD", "B"]] },
+      { id: "selectAll", labelKey: "settings.shortcuts.items.selectAll", combos: [["MOD", "A"]] },
+      { id: "deleteItem", labelKey: "settings.shortcuts.items.deleteItem", combos: [["Delete"]] },
+      { id: "escapeClose", labelKey: "settings.shortcuts.items.escapeClose", combos: [["Esc"]] },
+    ],
+  },
+  {
+    id: "vault",
+    titleKey: "settings.shortcuts.groups.vault",
+    items: [
+      { id: "settings", labelKey: "settings.shortcuts.items.settings", combos: [["MOD", ","]] },
+      { id: "exportVault", labelKey: "settings.shortcuts.items.exportVault", combos: [["MOD", "E"]] },
+      { id: "importVault", labelKey: "settings.shortcuts.items.importVault", combos: [["MOD", "O"]] },
+      { id: "externalImport", labelKey: "settings.shortcuts.items.externalImport", combos: [["MOD", "I"]] },
+      { id: "openFolder", labelKey: "settings.shortcuts.items.openFolder", combos: [["MOD", "Shift", "O"]] },
+      { id: "lock", labelKey: "settings.shortcuts.items.lock", combos: [["MOD", "L"]] },
+    ],
+  },
+];
