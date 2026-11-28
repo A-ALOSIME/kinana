@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التثبيت | كنانة | Kinana</title>
+  <meta name="description" content="خطوات تثبيت كنانة على ويندوز وماك ولينكس والتحقق من سلامة الملفات عبر SHA-256." />
+  <link rel="icon" type="image/png" href="./assets/32x32.png" />
+  <link rel="preload" href="./assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("kinana_site_theme");
+        var theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        var savedLang = localStorage.getItem("kinana_site_lang");
+        var lang = savedLang === "en" || savedLang === "ar" ? savedLang : "ar";
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="installation">
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">تخطي إلى المحتوى</a>
+
+  <header class="navbar" id="navbar" dir="ltr">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <div class="nav-start">
+        <a href="./index.html" class="brand" aria-label="Kinana Home">
+          <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 420" role="img" aria-hidden="true">
+            <g fill="currentColor" shape-rendering="geometricPrecision">
+              <g transform="translate(535.84 30.00) scale(0.59900166)">
+                <path d="M 0 228 Q 0 164 4.5 151 Q 9 138 20 126 Q 31 114 117.5 60 Q 204 6 215 3 Q 226 0 233 4.5 Q 240 9 241 86 Q 242 163 234 175 Q 226 187 117.5 244 Q 9 301 4.5 296.5 Q 0 292 0 228 Z" />
+                <path d="M 260 91 Q 260 15 264.5 8.5 Q 269 2 279.5 2 Q 290 2 388 63.5 Q 486 125 493 137 Q 500 149 502.5 160.5 Q 505 172 505 214 Q 505 256 498 269.5 Q 491 283 435.5 315 Q 380 347 373 345 Q 366 343 330 275.5 Q 294 208 280.5 194.5 Q 267 181 263.5 174 Q 260 167 260 91 Z" />
+                <path d="M 0 393.5 Q 0 349 9.5 334.5 Q 19 320 98 278 Q 177 236 183 236.5 Q 189 237 189.5 240 Q 190 243 166 287 Q 142 331 140.5 347 Q 139 363 143.5 374 Q 148 385 156.5 393.5 Q 165 402 177 406 Q 189 410 209.5 410 Q 230 410 235.5 416 Q 241 422 241.5 504 Q 242 586 239 591.5 Q 236 597 230.5 599 Q 225 601 216.5 599 Q 208 597 112.5 536 Q 17 475 8.5 456.5 Q 0 438 0 393.5 Z" />
+                <path d="M 260 506 Q 260 425 266 417.5 Q 272 410 303 408 Q 334 406 348 392.5 Q 362 379 418.5 346 Q 475 313 482 309.5 Q 489 306 496 309 Q 503 312 504 370.5 Q 505 429 502.5 440.5 Q 500 452 493 464 Q 486 476 422.5 517 Q 359 558 320 579.5 Q 281 601 274 599.5 Q 267 598 263.5 592.5 Q 260 587 260 506 Z" />
+              </g>
+              <g transform="translate(50.56 260.96) scale(0.16000000 -0.16000000)">
+                <path d="M385 590H365L307 465L215 420C68 348 34 249 34 176C34 77 97 33 173 33C213 33 257 44 298 59L352 215C370 114 376 57 431 25H490V203C443 230 433 242 420 338ZM354 703C355 704 355 717 354 718L270 802L195 727L120 802L35 717V704L120 619L195 694L270 619ZM205 210C147 210 91 220 64 253V258L329 339L350 224C309 217 257 210 205 210Z" transform="translate(0 0)" />
+                <path d="M-11 25C41 -5 118 -19 201 -19C306 -19 422 4 511 47C516 49 530 56 534 58L581 184C596 224 603 265 602 306L625 362L537 487H517L447 321C489 288 530 251 570 205C539 199 488 190 413 176C363 167 312 163 264 163C171 163 90 178 48 203H-11ZM572 650C573 651 573 666 572 667L475 764L377 666V651L475 553Z" transform="translate(442 0)" />
+                <path d="M172 756H152L51 616L76 234C83 126 96 62 161 25H220V203C180 227 172 250 172 296Z" transform="translate(1089 0)" />
+                <path d="M-11 25C41 -5 118 -19 201 -19C306 -19 422 4 511 47L551 160C548 35 619 0 699 0C731 0 748 17 748 49V189C669 189 617 217 612 291L608 354H588L567 269C562 249 558 231 556 214C467 180 359 163 264 163C171 163 90 178 48 203H-11ZM689 530C690 531 690 546 689 547L592 644L494 546V531L592 433Z" transform="translate(1261 0)" />
+                <path d="M69 -69C76 -67 81 -63 85 -58L111 -22L107 -17L-74 -72C-81 -74 -86 -78 -91 -82L-115 -111L-112 -115Z" transform="translate(2095 -50)" />
+                <path d="M47 189C16 189 0 173 0 142V0H70C169 0 262 12 340 44L376 135C448 316 352 414 181 499L117 531L529 613L622 773L611 789L157 687L52 402L116 371C226 318 384 241 379 205C283 194 186 189 77 189Z" transform="translate(1961 0)" />
+              </g>
+            </g>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="./index.html#features" data-i18n="nav.features">المزايا</a></li>
+        <li><a href="./index.html#security" data-i18n="nav.security">الأمان</a></li>
+        <li><a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a></li>
+        <li><a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a
+          href="https://github.com/A-ALOSIME/kinana"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gh-pill"
+          aria-label="A-ALOSIME/kinana on GitHub"
+        >
+          <svg class="icon-sm gh-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span class="gh-divider" aria-hidden="true"></span>
+          <svg class="icon-xs star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.4l2.92 6.08 6.68.93-4.86 4.68 1.18 6.64L12 17.56l-5.92 3.17 1.18-6.64L2.4 9.41l6.68-.93L12 2.4z"/>
+          </svg>
+          <span class="gh-stars-count" id="gh-stars-count">3</span>
+        </a>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-opt active" data-set-lang="ar">AR</button>
+          <button type="button" class="lang-opt" data-set-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-sm theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="./index.html#features" data-i18n="nav.features">المزايا</a>
+      <a href="./index.html#security" data-i18n="nav.security">الأمان</a>
+      <a href="./downloads.html" data-i18n="nav.downloads">التنزيل</a>
+      <a href="./faq.html" data-i18n="nav.faq">الأسئلة الشائعة</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="subpage-main">
+    <div data-lang-block="ar">
+      <section class="page-header">
+        <div class="container doc-container">
+          <h1 class="page-title">دليل التثبيت والتحقق</h1>
+          <p class="page-lead">خطوات تثبيت كنانة على أنظمة ويندوز وماك ولينكس، والتحقق من سلامة الملفات عبر SHA-256.</p>
+        </div>
+      </section>
+
+      <div class="container doc-container">
+        <section class="doc-section">
+          <h2>التثبيت على ويندوز</h2>
+          <ul class="doc-list">
+            <li><strong>المتطلبات:</strong> Windows 10 أو Windows 11 (نسخة 64 بت)، وWebView2 (يأتي مثبتاً مسبقاً أو يثبته المثبت تلقائياً).</li>
+            <li>حمّل <code class="doc-inline-code">kinana-windows-x64-setup.exe</code> من صفحة <a href="./downloads.html" class="text-link">التنزيل</a>.</li>
+            <li>تحقق من البصمة عبر PowerShell ومطابقتها مع <code class="doc-inline-code">SHA256SUMS.txt</code>:</li>
+          </ul>
+          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
+          <div class="doc-callout">
+            <strong>ملاحظة Windows SmartScreen:</strong> لأن الملفات التنفيذية لا تحمل شهادة توقيع تجارية مدفوعة، قد يظهر تنبيه "Windows protected your PC". بعد التأكد من مطابقة SHA-256 اختر <strong>More info</strong> ثم <strong>Run anyway</strong>، ولا تعطّل حماية النظام.
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2>التثبيت على ماك (macOS)</h2>
+          <ul class="doc-list">
+            <li><strong>المتطلبات:</strong> macOS 10.15 أو أحدث (نسخة <code class="doc-inline-code">arm64.dmg</code> لمعالجات M1-M4 و<code class="doc-inline-code">x64.dmg</code> لمعالجات Intel).</li>
+            <li>افتح ملف <code class="doc-inline-code">.dmg</code> واسحب أيقونة <strong>Kinana</strong> إلى مجلد <strong>Applications</strong>، ثم أخرج صورة القرص.</li>
+          </ul>
+          <div class="doc-callout">
+            <strong>مهم:</strong> لا تشغّل التطبيق من داخل نافذة <code class="doc-inline-code">.dmg</code> مباشرة لأن نظام القراءة فقط يؤدي لرسالة خطأ مضللة تفيد أن التطبيق تالف. شغّله من مجلد Applications بالضغط بالزر الأيمن ثم <strong>Open</strong>، أو عبر System Settings → Privacy & Security → Open Anyway.
+          </div>
+          <p>يمكن للمستخدمين المتقدمين إزالة علامة الحجر عن حزمة التطبيق فقط عبر الطرفية:</p>
+          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>التثبيت على لينكس (Linux)</h2>
+          <h3>حزم Debian وUbuntu (<code class="doc-inline-code">.deb</code>)</h3>
+          <p>تتطلب مكتبات <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (أو 4.0) و<code class="doc-inline-code">libayatana-appindicator3-1</code>، ويُنصح بالتثبيت عبر الطرفية (خاصة على Linux Mint لتجنب تعليق نافذة gdebi-gtk):</p>
+          <code class="doc-code" dir="ltr">sudo apt install ./kinana-linux-x64.deb</code>
+
+          <h3>النسخة المستقلة (<code class="doc-inline-code">.AppImage</code>)</h3>
+          <p>تعمل مباشرة على أغلب توزيعات 64 بت الحديثة بدون تثبيت (تحتاج <code class="doc-inline-code">libfuse2</code> على Ubuntu 22.04+):</p>
+          <code class="doc-code" dir="ltr">chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>أوامر التحقق من بصمة SHA-256</h2>
+          <code class="doc-code" dir="ltr">shasum -a 256 kinana-macos-arm64.dmg</code>
+          <code class="doc-code" dir="ltr">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+        </section>
+      </div>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <section class="page-header">
+        <div class="container doc-container">
+          <h1 class="page-title">Installation & Verification Guide</h1>
+          <p class="page-lead">Step-by-step setup and SHA-256 verification across Windows, macOS, and Linux.</p>
+        </div>
+      </section>
+
+      <div class="container doc-container">
+        <section class="doc-section">
+          <h2>Windows Installation</h2>
+          <ul class="doc-list">
+            <li><strong>Requirements:</strong> Windows 10 or Windows 11 (64-bit) with Edge WebView2 Runtime (auto-installed if missing).</li>
+            <li>Download <code class="doc-inline-code">kinana-windows-x64-setup.exe</code> from the <a href="./downloads.html" class="text-link">Downloads</a> page.</li>
+            <li>Verify the SHA-256 checksum in PowerShell against <code class="doc-inline-code">SHA256SUMS.txt</code>:</li>
+          </ul>
+          <code class="doc-code" dir="ltr">Get-FileHash -Algorithm SHA256 .\kinana-windows-x64-setup.exe</code>
+          <div class="doc-callout">
+            <strong>SmartScreen Notice:</strong> Because Kinana is an independent open-source project without a commercial code-signing certificate, Windows may show "Windows protected your PC". Verify the SHA-256 hash, then click <strong>More info</strong> followed by <strong>Run anyway</strong>. Never disable system antivirus protection.
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2>macOS Installation</h2>
+          <ul class="doc-list">
+            <li><strong>Requirements:</strong> macOS 10.15+ (<code class="doc-inline-code">arm64.dmg</code> for Apple Silicon M1-M4, <code class="doc-inline-code">x64.dmg</code> for Intel).</li>
+            <li>Open the downloaded <code class="doc-inline-code">.dmg</code>, drag <strong>Kinana</strong> into <strong>Applications</strong>, then eject the disk image.</li>
+          </ul>
+          <div class="doc-callout">
+            <strong>Important:</strong> Never launch Kinana directly from inside the mounted read-only <code class="doc-inline-code">.dmg</code> window, as App Translocation triggers a misleading "damaged" dialog. Launch from Applications via right-click → <strong>Open</strong> or System Settings → Privacy & Security → Open Anyway.
+          </div>
+          <p>Advanced users may clear the quarantine attribute on the Kinana bundle only:</p>
+          <code class="doc-code" dir="ltr">xattr -d com.apple.quarantine /Applications/Kinana.app</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>Linux Installation</h2>
+          <h3>Debian & Ubuntu (<code class="doc-inline-code">.deb</code>)</h3>
+          <p>Requires <code class="doc-inline-code">libwebkit2gtk-4.1-0</code> (or 4.0) and <code class="doc-inline-code">libayatana-appindicator3-1</code>. Installing via terminal is recommended (and avoids upstream <code class="doc-inline-code">gdebi-gtk</code> hangs on Linux Mint):</p>
+          <code class="doc-code" dir="ltr">sudo apt install ./kinana-linux-x64.deb</code>
+
+          <h3>Universal Executable (<code class="doc-inline-code">.AppImage</code>)</h3>
+          <p>Runs on modern 64-bit distributions without installing (install <code class="doc-inline-code">libfuse2</code> on Ubuntu 22.04+ if needed):</p>
+          <code class="doc-code" dir="ltr">chmod +x kinana-linux-x64.AppImage && ./kinana-linux-x64.AppImage</code>
+        </section>
+
+        <section class="doc-section">
+          <h2>SHA-256 Verification Commands</h2>
+          <code class="doc-code" dir="ltr">shasum -a 256 kinana-macos-arm64.dmg</code>
+          <code class="doc-code" dir="ltr">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand" aria-label="Kinana">
+            <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 420" role="img" aria-hidden="true">
+              <g fill="currentColor" shape-rendering="geometricPrecision">
+                <g transform="translate(535.84 30.00) scale(0.59900166)">
+                  <path d="M 0 228 Q 0 164 4.5 151 Q 9 138 20 126 Q 31 114 117.5 60 Q 204 6 215 3 Q 226 0 233 4.5 Q 240 9 241 86 Q 242 163 234 175 Q 226 187 117.5 244 Q 9 301 4.5 296.5 Q 0 292 0 228 Z" />
+                  <path d="M 260 91 Q 260 15 264.5 8.5 Q 269 2 279.5 2 Q 290 2 388 63.5 Q 486 125 493 137 Q 500 149 502.5 160.5 Q 505 172 505 214 Q 505 256 498 269.5 Q 491 283 435.5 315 Q 380 347 373 345 Q 366 343 330 275.5 Q 294 208 280.5 194.5 Q 267 181 263.5 174 Q 260 167 260 91 Z" />
+                  <path d="M 0 393.5 Q 0 349 9.5 334.5 Q 19 320 98 278 Q 177 236 183 236.5 Q 189 237 189.5 240 Q 190 243 166 287 Q 142 331 140.5 347 Q 139 363 143.5 374 Q 148 385 156.5 393.5 Q 165 402 177 406 Q 189 410 209.5 410 Q 230 410 235.5 416 Q 241 422 241.5 504 Q 242 586 239 591.5 Q 236 597 230.5 599 Q 225 601 216.5 599 Q 208 597 112.5 536 Q 17 475 8.5 456.5 Q 0 438 0 393.5 Z" />
+                  <path d="M 260 506 Q 260 425 266 417.5 Q 272 410 303 408 Q 334 406 348 392.5 Q 362 379 418.5 346 Q 475 313 482 309.5 Q 489 306 496 309 Q 503 312 504 370.5 Q 505 429 502.5 440.5 Q 500 452 493 464 Q 486 476 422.5 517 Q 359 558 320 579.5 Q 281 601 274 599.5 Q 267 598 263.5 592.5 Q 260 587 260 506 Z" />
+                </g>
+                <g transform="translate(50.56 260.96) scale(0.16000000 -0.16000000)">
+                  <path d="M385 590H365L307 465L215 420C68 348 34 249 34 176C34 77 97 33 173 33C213 33 257 44 298 59L352 215C370 114 376 57 431 25H490V203C443 230 433 242 420 338ZM354 703C355 704 355 717 354 718L270 802L195 727L120 802L35 717V704L120 619L195 694L270 619ZM205 210C147 210 91 220 64 253V258L329 339L350 224C309 217 257 210 205 210Z" transform="translate(0 0)" />
+                  <path d="M-11 25C41 -5 118 -19 201 -19C306 -19 422 4 511 47C516 49 530 56 534 58L581 184C596 224 603 265 602 306L625 362L537 487H517L447 321C489 288 530 251 570 205C539 199 488 190 413 176C363 167 312 163 264 163C171 163 90 178 48 203H-11ZM572 650C573 651 573 666 572 667L475 764L377 666V651L475 553Z" transform="translate(442 0)" />
+                  <path d="M172 756H152L51 616L76 234C83 126 96 62 161 25H220V203C180 227 172 250 172 296Z" transform="translate(1089 0)" />
+                  <path d="M-11 25C41 -5 118 -19 201 -19C306 -19 422 4 511 47L551 160C548 35 619 0 699 0C731 0 748 17 748 49V189C669 189 617 217 612 291L608 354H588L567 269C562 249 558 231 556 214C467 180 359 163 264 163C171 163 90 178 48 203H-11ZM689 530C690 531 690 546 689 547L592 644L494 546V531L592 433Z" transform="translate(1261 0)" />
+                  <path d="M69 -69C76 -67 81 -63 85 -58L111 -22L107 -17L-74 -72C-81 -74 -86 -78 -91 -82L-115 -111L-112 -115Z" transform="translate(2095 -50)" />
+                  <path d="M47 189C16 189 0 173 0 142V0H70C169 0 262 12 340 44L376 135C448 316 352 414 181 499L117 531L529 613L622 773L611 789L157 687L52 402L116 371C226 318 384 241 379 205C283 194 186 189 77 189Z" transform="translate(1961 0)" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          <p data-i18n="footer.desc">مدير كلمات مرور محلي بالكامل، مفتوح المصدر، يحفظ خصوصية بياناتك على جهازك.</p>
+        </div>
+
+        <div class="footer-cols footer-cols-two">
+          <div class="footer-col">
+            <h4 data-i18n="footer.colDocs">المستندات</h4>
+            <ul>
+              <li><a href="./security.html" data-i18n="footer.securityDoc">بنية الأمان</a></li>
+              <li><a href="./benchmarks.html" data-i18n="footer.benchmarksDoc">اختبارات الأداء</a></li>
+              <li><a href="./installation.html" data-i18n="footer.installDoc">دليل التثبيت</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.colRepo">المشروع</h4>
+            <ul>
+              <li><a href="https://github.com/A-ALOSIME/kinana/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.changelog">سجل التغييرات</a></li>
+              <li><a href="https://github.com/A-ALOSIME/kinana/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">جميع الإصدارات</a></li>
+              <li><a href="https://github.com/A-ALOSIME/kinana/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">الإبلاغ عن مشكلة</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footer-bottom-text"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
